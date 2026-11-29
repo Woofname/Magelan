@@ -1,65 +1,268 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monster Hunter 5e - 武器裝備、彈藥音符與規則資料庫</title>
+  <title>武器圖鑑與規則典籍 | D&amp;D × Monster Hunter</title>
+  <script>
+    // 預先套用已儲存的明暗主題（與全站共用 dnd_mh_theme，預設明亮羊皮紙風，避免載入閃爍）
+    (function () {
+      try {
+        const saved = localStorage.getItem("dnd_mh_theme") || "light";
+        if (saved === "light") {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.classList.add("light-theme");
+        } else {
+          document.documentElement.classList.add("dark");
+          document.documentElement.classList.remove("light-theme");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+
     :root {
-      --bg-main: #121418;
-      --bg-card: #1c2027;
-      --bg-card-hover: #242b35;
-      --border-color: #2e3746;
+      /* Dark Obsidian & Gold Theme */
+      --bg-main: #120f0d;
+      --bg-grad: radial-gradient(circle at top right, #231813 0%, #120f0d 65%);
+      --bg-header-grad: linear-gradient(180deg, #1f1713 0%, #120f0d 100%);
+      --bg-panel: #1d1714;
+      --bg-card: #1d1714;
+      --bg-card-hover: #261e1a;
+      --bg-inset: #15110e;
+      --bg-inset-alt: #191410;
+      --border-color: #4a3a2d;
       --accent: #e5a93c;
       --accent-hover: #f5be5e;
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      
-      --rarity-common: #94a3b8;
-      --rarity-uncommon: #22c55e;
-      --rarity-rare: #3b82f6;
-      --rarity-very-rare: #a855f7;
-      --rarity-legendary: #f97316;
-      
-      --status-tag: #f43f5e;
+      --crimson: #a82c20;
+      --text-main: #ebe2d3;
+      --text-heading: #faf3e1;
+      --text-body-soft: #d6cbb9;
+      --text-muted: #b3a492;
+
+      --rarity-common: #a8b3c2;
+      --rarity-uncommon: #4ade80;
+      --rarity-rare: #60a5fa;
+      --rarity-very-rare: #c084fc;
+      --rarity-legendary: #fb923c;
+
+      --status-tag: #fb7185;
+      --scroll-track: #16120f;
+      --scroll-thumb: #534031;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+    html.light-theme {
+      /* Light Parchment D&D 5e Monster Manual Theme */
+      --bg-main: #efe3c8;
+      --bg-grad: radial-gradient(circle at top center, #f7eed9 0%, #eadbc0 65%, #e3d0af 100%);
+      --bg-header-grad: linear-gradient(180deg, #f6ecd5 0%, #eadbc0 100%);
+      --bg-panel: #faf3e1;
+      --bg-card: #faf3e1;
+      --bg-card-hover: #f3e8ce;
+      --bg-inset: #f3e8ce;
+      --bg-inset-alt: #efe2c4;
+      --border-color: #cbb78e;
+      --accent: #822000;
+      --accent-hover: #a82c20;
+      --crimson: #822000;
+      --text-main: #261b14;
+      --text-heading: #261b14;
+      --text-body-soft: #3a2b20;
+      --text-muted: #614d3d;
 
-    header {
-      background: linear-gradient(180deg, #1e2430 0%, #121418 100%);
-      padding: 2rem 1.5rem 1rem;
+      --rarity-common: #57534e;
+      --rarity-uncommon: #15803d;
+      --rarity-rare: #1d4ed8;
+      --rarity-very-rare: #7e22ce;
+      --rarity-legendary: #c2410c;
+
+      --status-tag: #9f1239;
+      --scroll-track: #e8dab9;
+      --scroll-thumb: #bda478;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .font-serif-title {
+      font-family: 'Cinzel', 'Noto Serif TC', serif;
+      letter-spacing: 0.02em;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+
+    /* ================= Unified 5-Page Top Portal Bar ================= */
+    .portal-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--bg-panel);
+      border-bottom: 3px solid var(--crimson);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+    html.light-theme .portal-header {
+      box-shadow: 0 4px 14px rgba(92, 60, 20, 0.12);
+    }
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .portal-emblem {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background: linear-gradient(135deg, #d97706, #7f1d1d);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .portal-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fbbf24;
+      line-height: 1.1;
+    }
+    html.light-theme .portal-title {
+      color: #822000;
+    }
+    .portal-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+    .portal-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      background-color: #261e1a;
+      color: #e7e5e4;
+      border: 1px solid #4a3a2d;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .portal-link:hover {
+      background-color: #322620;
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+    .portal-link.portal-active {
+      background-color: #d97706;
+      color: #0c0a09;
+      border-color: #f59e0b;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+    .portal-link.portal-theme-btn {
+      color: #fcd34d;
+    }
+    html.light-theme .portal-link {
+      background-color: #f3e8ce;
+      color: #2b1f17;
+      border-color: #cbb78e;
+    }
+    html.light-theme .portal-link:hover {
+      background-color: #e8d8b5;
+      border-color: #822000;
+    }
+    html.light-theme .portal-link.portal-active {
+      background-color: #d97706;
+      color: #1c1917;
+      border-color: #b45309;
+    }
+    html.light-theme .portal-link.portal-theme-btn {
+      color: #822000;
+    }
+
+    /* ================= Page Hero Header ================= */
+    .hero-header {
+      background: var(--bg-header-grad);
+      padding: 1.75rem 1.5rem 1.25rem;
       border-bottom: 2px solid var(--border-color);
       text-align: center;
     }
-    header h1 { color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; }
-    header p { color: var(--text-muted); font-size: 0.95rem; }
+    .hero-header h1 {
+      color: var(--accent);
+      font-size: 1.9rem;
+      margin-bottom: 0.45rem;
+    }
+    .hero-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
     .nav-tabs {
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
       flex-wrap: wrap;
     }
     .nav-tab {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      padding: 0.6rem 1.2rem;
+      padding: 0.58rem 1.15rem;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.92rem;
       transition: all 0.2s ease;
     }
-    .nav-tab.active, .nav-tab:hover {
-      background: var(--accent);
-      color: #000;
+    .nav-tab:hover {
       border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #120f0d;
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(229, 169, 60, 0.25);
+    }
+    html.light-theme .nav-tab.active {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fef08a;
+      border-color: #b45309;
+      box-shadow: 0 2px 10px rgba(130, 32, 0, 0.25);
     }
 
-    .container { max-width: 1300px; margin: 2rem auto; padding: 0 1.5rem; }
+    .container { max-width: 1300px; margin: 1.8rem auto 3rem; padding: 0 1.25rem; }
 
     .tab-content { display: none; }
     .tab-content.active { display: block; }
@@ -67,63 +270,195 @@
     /* Search & Filter */
     .filter-bar {
       display: flex;
-      gap: 1rem;
+      flex-direction: column;
+      gap: 0.85rem;
       margin-bottom: 1.5rem;
+    }
+    .filter-top-row {
+      display: flex;
+      gap: 0.85rem;
       flex-wrap: wrap;
+      align-items: center;
     }
     .search-input {
       flex: 1;
-      min-width: 250px;
+      min-width: 260px;
       padding: 0.75rem 1rem;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      color: #fff;
-      font-size: 1rem;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .search-input:focus { outline: 1px solid var(--accent); }
+    .search-input::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.22);
+    }
+    html.light-theme .search-input {
+      background: #fbf6e8;
+      border-color: #cbb78e;
+      color: #261b14;
+    }
+    html.light-theme .search-input:focus {
+      border-color: #822000;
+      box-shadow: 0 0 0 2px rgba(130, 32, 0, 0.16);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cat-pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #120f0d;
+      border-color: var(--accent);
+    }
+    html.light-theme .cat-pill.active {
+      background: #822000;
+      color: #fffaf0;
+      border-color: #822000;
+    }
+    .result-count {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
     /* Weapon Grid */
     .weapon-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
     }
     .weapon-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-top: 3px solid var(--crimson);
       border-radius: 10px;
-      padding: 1.25rem;
+      padding: 1.2rem;
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    html.light-theme .weapon-card {
+      box-shadow: 0 3px 12px rgba(92, 60, 20, 0.1);
     }
     .weapon-card:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    html.light-theme .weapon-card:hover {
+      box-shadow: 0 6px 18px rgba(130, 32, 0, 0.15);
     }
     .weapon-card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 0.5rem;
       margin-bottom: 0.5rem;
     }
-    .weapon-card-title { font-size: 1.2rem; font-weight: 700; color: #fff; }
-    .badge {
-      font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      background: #2a313d;
-      color: var(--accent);
-      border: 1px solid #3e4859;
+    .weapon-card-title { font-size: 1.15rem; font-weight: 700; color: var(--text-heading); }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
     }
-    .weapon-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .badge {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: #2b211b;
+      color: var(--accent);
+      border: 1px solid #594435;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    html.light-theme .badge {
+      background: #efe2c4;
+      color: #822000;
+      border-color: #c5ad80;
+    }
+    .badge-ext {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    html.light-theme .badge-ext {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border-color: #c084fc;
+    }
+    .weapon-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .weapon-base-preview { font-size: 0.85rem; color: var(--text-body-soft); white-space: pre-line; }
+
+    .empty-state-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+    .empty-state-card h3 {
+      color: var(--text-heading);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+    .reset-filter-btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #120f0d;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    html.light-theme .reset-filter-btn {
+      background: #822000;
+      color: #fffaf0;
+      border-color: #822000;
+    }
 
     /* Modal / Detail View */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(10, 8, 6, 0.8);
+      backdrop-filter: blur(2px);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -132,77 +467,123 @@
     .modal.active { display: flex; }
     .modal-content {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 2px solid var(--border-color);
+      border-top: 4px solid var(--crimson);
       border-radius: 12px;
-      max-width: 850px;
+      max-width: 880px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 2rem;
+      padding: 1.85rem;
       position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    html.light-theme .modal-content {
+      background: #faf3e1;
+      border-color: #cbb78e;
+      border-top-color: #822000;
+      box-shadow: 0 20px 50px rgba(58, 36, 12, 0.35);
     }
     .close-btn {
       position: absolute;
-      top: 1rem;
-      right: 1.5rem;
-      font-size: 1.8rem;
+      top: 0.9rem;
+      right: 1.25rem;
+      font-size: 1.9rem;
+      line-height: 1;
       cursor: pointer;
       color: var(--text-muted);
+      background: transparent;
+      border: none;
     }
-    .close-btn:hover { color: #fff; }
+    .close-btn:hover { color: var(--accent); }
 
     .rarity-block {
-      margin-top: 1rem;
-      padding: 1rem;
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.05rem;
       border-radius: 8px;
-      background: #15181e;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-color);
       border-left: 4px solid var(--rarity-common);
     }
-    .rarity-block.uncommon { border-color: var(--rarity-uncommon); }
-    .rarity-block.rare { border-color: var(--rarity-rare); }
-    .rarity-block.very-rare { border-color: var(--rarity-very-rare); }
-    .rarity-block.legendary { border-color: var(--rarity-legendary); }
-    .rarity-title { font-weight: bold; margin-bottom: 0.5rem; }
+    html.light-theme .rarity-block {
+      background: #f3e8ce;
+      border-color: #d8c7a3;
+    }
+    .rarity-block.uncommon { border-left-color: var(--rarity-uncommon); }
+    .rarity-block.rare { border-left-color: var(--rarity-rare); }
+    .rarity-block.very-rare { border-left-color: var(--rarity-very-rare); }
+    .rarity-block.legendary { border-left-color: var(--rarity-legendary); }
+    .rarity-title { font-weight: 700; margin-bottom: 0.45rem; }
 
     /* Tables & Rule boxes */
     .rule-box {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-top: 3px solid var(--crimson);
       border-radius: 10px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
-    .rule-box h2 { color: var(--accent); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
-    .rule-box h3 { color: #fff; margin: 1.2rem 0 0.5rem; }
-    .rule-box ul { padding-left: 1.2rem; margin-bottom: 1rem; }
-    .rule-box li { margin-bottom: 0.4rem; }
+    html.light-theme .rule-box {
+      box-shadow: 0 3px 12px rgba(92, 60, 20, 0.1);
+    }
+    .rule-box h2 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    .rule-box h3 { color: var(--text-heading); margin: 1.25rem 0 0.55rem; }
+    .rule-box ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .rule-box li { margin-bottom: 0.45rem; }
+    .rule-box code {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-color);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
 
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1rem 0;
-      font-size: 0.92rem;
+      margin: 0.85rem 0 1.2rem;
+      font-size: 0.9rem;
     }
     th, td {
       border: 1px solid var(--border-color);
       padding: 0.65rem 0.75rem;
       text-align: left;
     }
-    th { background: #181d26; color: var(--accent); }
-    tr:nth-child(even) { background: #14171d; }
+    th { background: #16110e; color: var(--accent); font-weight: 700; }
+    tr:nth-child(even) { background: var(--bg-inset); }
+    html.light-theme th {
+      background: #822000;
+      color: #fffaf0;
+      border-color: #6b1a00;
+    }
+    html.light-theme tr:nth-child(even) {
+      background: #f3e8ce;
+    }
 
     /* --- 狩獵笛音符專屬版面樣式 --- */
     .melody-mechanic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
     .mechanic-card {
-      background: #15181f;
+      background: var(--bg-inset);
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 1rem;
+    }
+    html.light-theme .mechanic-card {
+      background: #f3e8ce;
+      border-color: #cbb78e;
     }
     .mechanic-card h4 {
       color: var(--accent);
@@ -211,26 +592,40 @@
       align-items: center;
       gap: 0.5rem;
     }
+    .mechanic-card p {
+      font-size: 0.9rem;
+      color: var(--text-body-soft);
+    }
 
     .note-tier-container {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.35rem;
       margin-top: 1rem;
     }
     .note-tier-card {
-      background: #161a22;
+      background: var(--bg-inset-alt);
       border-radius: 10px;
       border: 1px solid var(--border-color);
       overflow: hidden;
+    }
+    html.light-theme .note-tier-card {
+      background: #f6edd7;
+      border-color: #cbb78e;
     }
     .note-tier-header {
       padding: 0.75rem 1.2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1b212c;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #231b16;
       border-bottom: 1px solid var(--border-color);
+    }
+    html.light-theme .note-tier-header {
+      background: #ede0c2;
+      border-bottom-color: #cbb78e;
     }
     .note-tier-header.common { border-left: 6px solid var(--rarity-common); }
     .note-tier-header.uncommon { border-left: 6px solid var(--rarity-uncommon); }
@@ -239,30 +634,39 @@
     .note-tier-header.legendary { border-left: 6px solid var(--rarity-legendary); }
 
     .chord-badge {
-      background: #252e3d;
+      background: #2e241d;
       color: var(--accent);
       padding: 0.25rem 0.75rem;
       border-radius: 20px;
       font-size: 0.82rem;
-      font-weight: bold;
-      border: 1px solid #3c485e;
+      font-weight: 700;
+      border: 1px solid #5c4738;
+    }
+    html.light-theme .chord-badge {
+      background: #faf3e1;
+      color: #822000;
+      border-color: #c5ad80;
     }
 
     .note-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 0.85rem;
-      padding: 1.2rem;
+      padding: 1.15rem;
     }
     .note-item {
-      background: #11141a;
-      border: 1px solid #28303f;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 0.9rem 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: border-color 0.2s, transform 0.2s;
+    }
+    html.light-theme .note-item {
+      background: #fbf6e8;
+      border-color: #d6c49e;
     }
     .note-item:hover {
       border-color: var(--accent);
@@ -272,11 +676,12 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 0.5rem;
       margin-bottom: 0.5rem;
     }
     .note-name-zh {
       font-weight: 700;
-      color: #fff;
+      color: var(--text-heading);
       font-size: 0.95rem;
     }
     .note-name-en {
@@ -297,23 +702,70 @@
     .tag-utility { background: #332614; color: #fbbf24; border: 1px solid #78350f; }
     .tag-resist { background: #3f1828; color: #fb7185; border: 1px solid #9f1239; }
 
+    html.light-theme .tag-attack { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    html.light-theme .tag-defense { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    html.light-theme .tag-speed { background: #dcfce7; color: #166534; border-color: #86efac; }
+    html.light-theme .tag-element { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    html.light-theme .tag-utility { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    html.light-theme .tag-resist { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+
     .note-desc {
       font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.45;
+      color: var(--text-body-soft);
+      line-height: 1.48;
     }
 
-    /* Status Grid */
+    /* Status Grid & Status Portal CTA */
+    .status-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.6rem;
+    }
+    .status-header-row h2 {
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .status-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #120f0d;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .status-cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    html.light-theme .status-cta-btn {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fef08a;
+      border-color: #b45309;
+      box-shadow: 0 3px 10px rgba(130, 32, 0, 0.25);
+    }
     .status-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 0.75rem;
       margin-top: 1rem;
     }
     .status-item {
-      background: #15181e;
+      background: var(--bg-inset);
       border: 1px solid var(--border-color);
-      padding: 0.6rem 0.8rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 6px;
       display: flex;
       justify-content: space-between;
@@ -321,57 +773,97 @@
     }
     .status-badge {
       color: var(--status-tag);
-      font-weight: bold;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .weapon-grid { grid-template-columns: 1fr; }
+      .hero-header h1 { font-size: 1.5rem; }
+      .modal-content { padding: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Monster Hunter 5e 規則與武器查詢</h1>
-    <p>包含 22 種專屬武器、彈藥與攜帶量、狩獵笛音符、防具強化與狀態規則完整體系</p>
-    <div class="nav-tabs">
-      <button class="nav-tab active" onclick="switchTab('weapons')">⚔️ 武器資料庫</button>
-      <button class="nav-tab" onclick="switchTab('ammo-melodies')">🏹 彈藥與音符系統</button>
-      <button class="nav-tab" onclick="switchTab('equipment')">🛡️ 裝備、同調與強化</button>
-      <button class="nav-tab" onclick="switchTab('materials')">📜 素材鑲嵌與狀態規則</button>
-    </div>
+  <!-- ================= 統一入口導覽列 (Unified 5-Page Top Portal Bar) ================= -->
+  <header class="portal-header">
+    <a href="index.html" class="portal-brand">
+      <div class="portal-emblem font-serif-title">MH</div>
+      <div>
+        <div class="portal-title font-serif-title">D&amp;D × MONSTER HUNTER</div>
+        <div class="portal-subtitle">Monster Manual &amp; Hunting Compendium</div>
+      </div>
+    </a>
+
+    <nav class="portal-nav" aria-label="主要導覽">
+      <a href="index.html" class="portal-link"><span>🏠</span> <span>首頁</span></a>
+      <a href="index.html?view=monsters" class="portal-link"><span>🐉</span> <span>魔物圖鑑</span></a>
+      <a href="compendium.html" class="portal-link"><span>🎒</span> <span>道具與商店圖鑑</span></a>
+      <a href="gatherer.html" class="portal-link"><span>🌿</span> <span>採集圖鑑</span></a>
+      <a href="weapons.html" aria-current="page" class="portal-link portal-active"><span>⚔️</span> <span>武器圖鑑</span></a>
+      <a href="status.html" class="portal-link"><span>🧪</span> <span>異常狀態速查</span></a>
+      <a href="index.html?view=encounters" class="portal-link"><span>🎲</span> <span>隨機遭遇</span></a>
+      <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="切換明亮羊皮紙模式 / 暗黑典籍模式" class="portal-link portal-theme-btn">
+        <span id="themeToggleIcon">🌙</span> <span id="themeToggleLabel">暗黑模式</span>
+      </button>
+    </nav>
   </header>
 
+  <!-- ================= 頁面主標題與四子分頁 ================= -->
+  <section class="hero-header">
+    <h1 class="font-serif-title">⚔️ Monster Hunter 5e 武器與規則典籍</h1>
+    <p>包含 21 種 AGtMH 原書武器 + 1 種擴充變體、彈藥與攜帶量、狩獵笛音符、防具強化與狀態規則完整體系</p>
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="weapons" onclick="switchTab('weapons', this)">⚔️ 武器圖鑑</button>
+      <button type="button" class="nav-tab" data-tab="ammo-melodies" onclick="switchTab('ammo-melodies', this)">🏹 彈藥/塗層/音符</button>
+      <button type="button" class="nav-tab" data-tab="equipment" onclick="switchTab('equipment', this)">🛡️ 強化與同調規則</button>
+      <button type="button" class="nav-tab" data-tab="materials" onclick="switchTab('materials', this)">📜 素材與狀態附錄</button>
+    </div>
+  </section>
+
   <div class="container">
-    
-    <!-- TAB 1: 武器資料庫 -->
+
+    <!-- TAB 1: 武器圖鑑 -->
     <section id="tab-weapons" class="tab-content active">
       <div class="filter-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋武器名稱、熟練項、特性 (例如: 片手劍, 充能斧, 貫通)..." oninput="filterWeapons()">
+        <div class="filter-top-row">
+          <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋武器名稱、熟練項、基礎屬性、特性 (例如: 片手劍, 充能斧, 貫通, 觸及, 靈巧)..." oninput="filterWeapons()">
+        </div>
+        <div class="category-pills">
+          <button type="button" class="cat-pill active" data-cat="all" onclick="setWeaponCategory('all', this)">全部 (22)</button>
+          <button type="button" class="cat-pill" data-cat="melee" onclick="setWeaponCategory('melee', this)">⚔️ 近戰武器</button>
+          <button type="button" class="cat-pill" data-cat="ranged" onclick="setWeaponCategory('ranged', this)">🏹 遠程武器</button>
+          <button type="button" class="cat-pill" data-cat="official" onclick="setWeaponCategory('official', this)">📖 原書 21 種</button>
+          <span class="result-count" id="weaponResultCount">顯示 22 / 22 種武器</span>
+        </div>
       </div>
       <div class="weapon-grid" id="weaponGrid"></div>
     </section>
 
-    <!-- TAB 2: 彈藥與音符系統 -->
+    <!-- TAB 2: 彈藥/塗層/音符 -->
     <section id="tab-ammo-melodies" class="tab-content">
-      
-      <!-- 狩獵笛音符詳解 (全新視覺化版面) -->
+
+      <!-- 狩獵笛音符詳解 -->
       <div class="rule-box">
-        <h2>🎵 狩獵笛音符與旋律全集 (Hunting Horn Melodies & Notes)</h2>
-        
+        <h2>🎵 狩獵笛音符與旋律全集 (Hunting Horn Melodies &amp; Notes)</h2>
+
         <!-- 機制總覽卡片 -->
         <div class="melody-mechanic-grid">
           <div class="mechanic-card">
             <h4>🎶 旋律演奏 (Melody)</h4>
-            <p style="font-size: 0.9rem; color: #cbd5e1;">
+            <p>
               命中敵對生物時，可以<strong>附贈動作</strong>引出音符（數量等於當前和弦長度）組成旋律。音符最多儲存 <strong>1 分鐘</strong>。以一個<strong>動作 (Action)</strong> 完成演奏，賦予 <strong>20 呎範圍內</strong>能聽見聲音的自身與所有盟友該旋律效果，持續 <strong>1 分鐘</strong>（完成新旋律、陷入 <strong>昏迷［狀態］</strong> 或附贈動作主動結束時提前終止）。
             </p>
           </div>
           <div class="mechanic-card">
             <h4>💥 單音重砸 (Single Note Melody)</h4>
-            <p style="font-size: 0.9rem; color: #cbd5e1;">
+            <p>
               以一個<strong>動作 (Action)</strong> 將狩獵笛砸向地面，立即啟動一個自選單音旋律。你與 20 呎內的隊友獲得該音符效果，持續 <strong>1 分鐘</strong>。
             </p>
           </div>
           <div class="mechanic-card">
             <h4>⚠️ 疊加限制與音符安裝</h4>
-            <p style="font-size: 0.9rem; color: #cbd5e1;">
+            <p>
               • 同名音符不疊加（如「小攻擊力提升」與「中攻擊力提升」不可在同一旋律生效）。<br>
               • 多個屬性傷害音符不疊加（若同時存在，由玩家自選一種傷害類型）。<br>
               • <strong>變體規則：</strong>音符可透過商店購買、寶藏、任務或以織者工具製作，於長休時安裝。
@@ -381,7 +873,7 @@
 
         <!-- 階級音符卡片流 -->
         <div class="note-tier-container">
-          
+
           <!-- 常見 Common -->
           <div class="note-tier-card">
             <div class="note-tier-header common">
@@ -514,7 +1006,7 @@
                   </div>
                   <span class="note-tag tag-utility">狀態控制</span>
                 </div>
-                <div class="note-desc">旋律範圍內的所有生物皆處於 <strong>耳聾［狀態］</strong>（免疫咆哮音波與聲音干擾）。</div>
+                <div class="note-desc">旋律範圍內所有生物陷入 <strong>耳聾［狀態］</strong>。</div>
               </div>
 
               <div class="note-item">
@@ -697,7 +1189,7 @@
                   </div>
                   <span class="note-tag tag-attack">重擊暴擊</span>
                 </div>
-                <div class="note-desc">範圍內盟友的武器攻擊<strong>重擊（暴擊）範圍擴大 1 點</strong>（如 20 變為 19~20）。</div>
+                <div class="note-desc">範圍內盟友的<strong>所有攻擊檢定</strong>重擊（暴擊）範圍擴大 1 點（如 20 變為 19~20）。</div>
               </div>
 
               <div class="note-item">
@@ -714,12 +1206,12 @@
               <div class="note-item">
                 <div class="note-head">
                   <div>
-                    <div class="note-name-zh">全元素傷害提升</div>
+                    <div class="note-name-zh">三元素傷害提升</div>
                     <div class="note-name-en">Elemental Damage Up</div>
                   </div>
                   <span class="note-tag tag-element">三元素強化</span>
                 </div>
-                <div class="note-desc">範圍內盟友造成寒冷、火焰或閃電傷害時，額外造成 <strong>3 點</strong> 同類型傷害。</div>
+                <div class="note-desc">範圍內盟友造成冷凍、火焰或閃電傷害時，額外造成 <strong>3 點</strong> 同類型傷害。</div>
               </div>
 
               <div class="note-item">
@@ -795,69 +1287,75 @@
 
       <!-- 遠程武器彈藥容量與效果 -->
       <div class="rule-box">
-        <h2>🎒 遠程武器彈藥攜帶量與效果對照表 (Ammo Capacity & Effects)</h2>
+        <h2>🎒 遠程武器彈藥攜帶量與效果對照表 (Ammo Capacity &amp; Effects)</h2>
         <p><strong>彈藥袋容量成長規則：</strong>重弩與輕弩的基礎攜帶量在 <strong>稀有 (Rare) 翻倍（2x）</strong>、<strong>非常稀有 (Very Rare) 三倍（3x）</strong>、<strong>傳說 (Legendary) 四倍（4x）</strong>。彈藥袋重 10 磅。<br>
         <strong>彈藥豁免 DC：</strong> <code>8 + 熟練加值 (PB) + 敏捷修正</code>（雙重連射弩可選力量或敏捷）。</p>
 
         <h3>1. 重弩彈藥表 (Heavy Bowgun Ammo)</h3>
-        <table>
-          <thead>
-            <tr><th>彈藥名稱</th><th>單價 (份數)</th><th>基礎/常見/非常見</th><th>稀有 (Rare 2x)</th><th>非常稀有 (VR 3x)</th><th>傳說 (Leg 4x)</th><th>彈藥效果說明</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>通常彈 (Normal)</td><td>1 gp (20)</td><td>無限*</td><td>無限*</td><td>無限*</td><td>無限*</td><td>造成基礎武器傷害 (1d10 穿刺)。</td></tr>
-            <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>20</td><td>40</td><td>60</td><td>80</td><td>射程內發揮捕獲玉效果。</td></tr>
-            <tr><td>擴散彈 (Cluster)</td><td>5 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>命中爆炸，目標與 5 呎內生物受 2d6 火傷 (VR: 3d6 / Leg: 4d6)。</td></tr>
-            <tr><td>貫通彈 lvl 1~3</td><td>1~3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>傷害檢定獲得 +1 / +2 / +3 獎勵。</td></tr>
-            <tr><td>毒彈 (Poison)</td><td>4 gp (1)</td><td>3</td><td>6</td><td>9</td><td>12</td><td>體質豁免失敗陷入 <strong>中毒［狀態］</strong> 1 分鐘 (每回合結束重骰)。</td></tr>
-            <tr><td>回復彈 lvl 1~2</td><td>5/7 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>命中不造成傷害，恢復 1d4 / 1d6 生命值 (HP)。</td></tr>
-            <tr><td>散彈 (Spread)</td><td>3 gp (20)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>於半程內命中時，傷害平分給目標及其相鄰生物。</td></tr>
-            <tr><td>麻痺彈 (Paralysis)</td><td>4 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>體質豁免失敗 <strong>失能［狀態］</strong> 且移速為 0 至下回合結束；失敗差值 ≥5 則直接 <strong>麻痺［狀態］</strong>。</td></tr>
-            <tr><td>斬裂彈 (Slicing)</td><td>5 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>目標敏捷豁免，受 4d6 揮砍傷害 (減半，VR: 5d6 / Leg: 6d6)。超遠程具優勢。</td></tr>
-            <tr><td>黏著彈 (Sticky)</td><td>1 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>力量豁免失敗陷入 <strong>束縛［狀態］</strong> 1 分鐘 (動作掙脫)。</td></tr>
-            <tr><td>龍擊彈 (Wyvern)</td><td>10 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>前方 15 呎錐狀敏捷豁免受 2d12 火傷 (減半，VR: 3d12 / Leg: 4d12)。</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>彈藥名稱</th><th>單價 (份數)</th><th>基礎/常見/非常見</th><th>稀有 (Rare 2x)</th><th>非常稀有 (VR 3x)</th><th>傳說 (Leg 4x)</th><th>彈藥效果說明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>通常彈 (Normal)</td><td>1 gp (20)</td><td>無限*</td><td>無限*</td><td>無限*</td><td>無限*</td><td>造成基礎武器傷害 (1d10 穿刺)。</td></tr>
+              <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>20</td><td>40</td><td>60</td><td>80</td><td>射程內發揮捕獲玉效果。</td></tr>
+              <tr><td>擴散彈 (Cluster)</td><td>5 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td><strong>不造成武器基礎傷害</strong>；命中爆炸，目標與 5 呎內生物受 2d6 火傷 (VR: 3d6 / Leg: 4d6)。</td></tr>
+              <tr><td>貫通彈 lvl 1~3</td><td>1~3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>傷害檢定獲得 +1 / +2 / +3 獎勵。</td></tr>
+              <tr><td>毒彈 (Poison)</td><td>4 gp (1)</td><td>3</td><td>6</td><td>9</td><td>12</td><td>體質豁免失敗陷入 <strong>中毒［狀態］</strong> 1 分鐘 (每回合結束重骰)。</td></tr>
+              <tr><td>回復彈 lvl 1~2</td><td>5/7 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>命中不造成傷害，恢復 1d4 / 1d6 生命值 (HP)。</td></tr>
+              <tr><td>散彈 (Spread)</td><td>3 gp (20)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>於半程內命中時，傷害平分給目標及其相鄰生物。</td></tr>
+              <tr><td>麻痺彈 (Paralysis)</td><td>4 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>體質豁免失敗 <strong>失能［狀態］</strong> 且移速為 0 至下回合結束；失敗差值 ≥5 則直接 <strong>麻痺［狀態］</strong>。</td></tr>
+              <tr><td>斬裂彈 (Slicing)</td><td>5 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td><strong>不進行攻擊擲骰</strong>；目標進行敏捷豁免，失敗受 4d6 揮砍傷害，成功減半 (VR: 5d6 / Leg: 6d6)。<strong>若目標超過正常射程（100 呎），目標的敏捷豁免具有優勢</strong>。</td></tr>
+              <tr><td>黏著彈 (Sticky)</td><td>1 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>力量豁免失敗陷入 <strong>束縛［狀態］</strong> 1 分鐘 (動作掙脫)。</td></tr>
+              <tr><td>龍擊彈 (Wyvern)</td><td>10 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>前方 15 呎錐狀敏捷豁免受 2d12 火傷 (減半，VR: 3d12 / Leg: 4d12)。</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3>2. 輕弩彈藥表 (Light Bowgun Ammo)</h3>
-        <table>
-          <thead>
-            <tr><th>彈藥名稱</th><th>單價 (份數)</th><th>基礎/常見/非常見</th><th>稀有 (Rare 2x)</th><th>非常稀有 (VR 3x)</th><th>傳說 (Leg 4x)</th><th>彈藥效果說明</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>通常彈 (Normal)</td><td>1 gp (20)</td><td>無限*</td><td>無限*</td><td>無限*</td><td>無限*</td><td>造成基礎武器傷害 (1d4 穿刺)，觸發速射與過熱機制。</td></tr>
-            <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>20</td><td>40</td><td>60</td><td>80</td><td>射程內發揮捕獲玉效果。</td></tr>
-            <tr><td>屬性彈 (火/水/電/滅龍)</td><td>3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>造成火焰 / 酸性 / 雷鳴 / 死靈傷害。</td></tr>
-            <tr><td>貫通彈 (Pierce)</td><td>2 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>傷害檢定獲得 +1 獎勵。</td></tr>
-            <tr><td>散彈 (Spread)</td><td>3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>半程內傷害平分給目標與相鄰生物。</td></tr>
-            <tr><td>毒彈 (Poison)</td><td>4 gp (1)</td><td>3</td><td>6</td><td>9</td><td>12</td><td>體質豁免失敗陷入 <strong>中毒［狀態］</strong> 1 分鐘。</td></tr>
-            <tr><td>回復彈 lvl 1~2</td><td>5/7 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>命中目標恢復 1d4 / 1d6 生命值。</td></tr>
-            <tr><td>硬化彈 (Armor)</td><td>8 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>無傷害，使被擊中目標獲得 +2 AC (持續 1 分鐘)。</td></tr>
-            <tr><td>鬼人彈 (Demon)</td><td>8 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>無傷害，使被擊中目標傷害檢定 +2 (持續 1 分鐘)。</td></tr>
-            <tr><td>麻痺彈 (Paralysis)</td><td>4 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>體質豁免失敗 <strong>失能［狀態］</strong>/<strong>麻痺［狀態］</strong>。</td></tr>
-            <tr><td>睡眠彈 (Sleep)</td><td>5 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>若目標目前 HP &lt; 50，直接陷入 <strong>昏迷［狀態］</strong> 1 分鐘。</td></tr>
-            <tr><td>黏著彈 (Sticky)</td><td>1 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>力量豁免失敗陷入 <strong>束縛［狀態］</strong> 1 分鐘。</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>彈藥名稱</th><th>單價 (份數)</th><th>基礎/常見/非常見</th><th>稀有 (Rare 2x)</th><th>非常稀有 (VR 3x)</th><th>傳說 (Leg 4x)</th><th>彈藥效果說明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>通常彈 (Normal)</td><td>1 gp (20)</td><td>無限*</td><td>無限*</td><td>無限*</td><td>無限*</td><td>造成基礎武器傷害 (1d4 穿刺)，觸發速射與過熱機制。</td></tr>
+              <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>20</td><td>40</td><td>60</td><td>80</td><td>射程內發揮捕獲玉效果。</td></tr>
+              <tr><td>屬性彈 (火/水/電/滅龍)</td><td>3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>造成火焰 / 酸性 / 雷鳴 / 死靈傷害。</td></tr>
+              <tr><td>貫通彈 (Pierce)</td><td>2 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>傷害檢定獲得 +1 獎勵。</td></tr>
+              <tr><td>散彈 (Spread)</td><td>3 gp (10)</td><td>10</td><td>20</td><td>30</td><td>40</td><td>半程內傷害平分給目標與相鄰生物。</td></tr>
+              <tr><td>毒彈 (Poison)</td><td>4 gp (1)</td><td>3</td><td>6</td><td>9</td><td>12</td><td>體質豁免失敗陷入 <strong>中毒［狀態］</strong> 1 分鐘。</td></tr>
+              <tr><td>回復彈 lvl 1~2</td><td>5/7 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>命中目標恢復 1d4 / 1d6 生命值。</td></tr>
+              <tr><td>硬化彈 (Armor)</td><td>8 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>無傷害，使被擊中目標獲得 +2 AC (持續 1 分鐘)。</td></tr>
+              <tr><td>鬼人彈 (Demon)</td><td>8 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>無傷害，使被擊中目標傷害檢定 +2 (持續 1 分鐘)。</td></tr>
+              <tr><td>麻痺彈 (Paralysis)</td><td>4 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>體質豁免失敗 <strong>失能［狀態］</strong>/<strong>麻痺［狀態］</strong>。</td></tr>
+              <tr><td>睡眠彈 (Sleep)</td><td>5 gp (1)</td><td>1</td><td>2</td><td>3</td><td>4</td><td><strong>不造成傷害</strong>；若目標目前 HP &lt; 50，直接陷入 <strong>昏迷［狀態］</strong> 1 分鐘，<strong>直到受到傷害或有人以動作搖醒／拍醒</strong>。</td></tr>
+              <tr><td>黏著彈 (Sticky)</td><td>1 gp (1)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>力量豁免失敗陷入 <strong>束縛［狀態］</strong> 1 分鐘。</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3>3. 雙重連射弩專用彈藥 (Dual Repeaters Ammo)</h3>
-        <table>
-          <thead>
-            <tr><th>彈藥名稱</th><th>價格 (購買份數)</th><th>固定攜帶上限</th><th>彈藥效果與【激勵充能】強化效果</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>通常彈 (Normal)</td><td>1 gp (18)</td><td>78 發</td><td>常規武器傷害。充能強化：額外造成 +3 穿刺傷害。</td></tr>
-            <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>78 發</td><td>射程內發揮捕獲玉效果。</td></tr>
-            <tr><td>烈焰彈 (Blaze)</td><td>1 gp (12)</td><td>48 發</td><td>轉為火焰傷害。充能強化：點燃 5 呎地面，結束回合受 1d6 火傷。</td></tr>
-            <tr><td>低溫彈 (Cryo)</td><td>2 gp (12)</td><td>48 發</td><td>轉為寒冷傷害。充能強化：體質豁免失敗附帶水痕枯萎 1 分鐘。</td></tr>
-            <tr><td>風暴彈 (Storm)</td><td>2 gp (12)</td><td>48 發</td><td>轉為閃電傷害。充能強化：體質豁免失敗附帶雷電枯萎 1 分鐘。</td></tr>
-            <tr><td>黏渣彈 (Slime)</td><td>1 gp (12)</td><td>48 發</td><td>轉為酸性傷害。充能強化：目標 AC -1 (至下回合結束)。</td></tr>
-            <tr><td>極光彈 (Dawnstar)</td><td>2 gp (1)</td><td>18 發</td><td>轉為光耀傷害。充能強化：散發 5+5 呎亮光，照出 <strong>隱形［狀態］</strong>。</td></tr>
-            <tr><td>全貫通彈 (Full-Bore)</td><td>1 gp (1)</td><td>18 發</td><td>射程直線貫通平分傷害。充能強化：射擊時自身向後推開 15 呎。</td></tr>
-            <tr><td>神射手彈 (Marksman)</td><td>1 gp (1)</td><td>12 發</td><td>常規射程等於最大射程。充能強化：擲出 20 時暴擊骰改為三倍。</td></tr>
-            <tr><td>暮光彈 (Twilight)</td><td>2 gp (1)</td><td>18 發</td><td>轉為死靈傷害。充能強化：體質豁免失敗陷入 <strong>目盲［狀態］</strong> 1 輪。</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>彈藥名稱</th><th>價格 (購買份數)</th><th>固定攜帶上限</th><th>彈藥效果與【激勵充能】強化效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>通常彈 (Normal)</td><td>1 gp (18)</td><td>78 發</td><td>常規武器傷害。<strong>Rare 充能強化：</strong>額外造成 +3 穿刺傷害。</td></tr>
+              <tr><td>捕獲彈 (Tranq)</td><td>50 gp (1)</td><td>78 發</td><td>射程內發揮捕獲玉效果。</td></tr>
+              <tr><td>烈焰彈 (Blaze)</td><td>1 gp (12)</td><td>48 發</td><td>轉為火焰傷害。<strong>Rare 充能強化：</strong>點燃 5 呎地面，結束回合受 1d6 火傷。</td></tr>
+              <tr><td>低溫彈 (Cryo)</td><td>2 gp (12)</td><td>48 發</td><td>轉為寒冷傷害。<strong>Rare 充能強化：</strong>體質豁免失敗附帶水屬性異常 1 分鐘。</td></tr>
+              <tr><td>風暴彈 (Storm)</td><td>2 gp (12)</td><td>48 發</td><td>轉為閃電傷害。<strong>Rare 充能強化：</strong>體質豁免失敗附帶雷屬性異常 1 分鐘。</td></tr>
+              <tr><td>黏渣彈 (Slime)</td><td>1 gp (12)</td><td>48 發</td><td>轉為酸性傷害。<strong>Rare 充能強化：</strong>目標 AC -1 (至下回合結束)。</td></tr>
+              <tr><td>極光彈 (Dawnstar)</td><td>2 gp (1)</td><td>18 發</td><td>轉為光耀傷害。<strong>Very Rare 充能強化：</strong>目標發散 5 呎明亮與 5 呎微光至下回合結束，明亮光照內顯現 <strong>隱形［狀態］</strong> 生物。</td></tr>
+              <tr><td>全貫通彈 (Full-Bore)</td><td>1 gp (1)</td><td>18 發</td><td>射程直線貫通平分傷害。<strong>Very Rare 充能強化：</strong>向後推開 15 呎。</td></tr>
+              <tr><td>神射手彈 (Marksman)</td><td>1 gp (1)</td><td>12 發</td><td>常規射程等於最大射程。<strong>Very Rare 充能強化：</strong>擲出自然 20 時傷害骰改為三倍。</td></tr>
+              <tr><td>暮光彈 (Twilight)</td><td>2 gp (1)</td><td>18 發</td><td>轉為死靈傷害。<strong>Very Rare 充能強化：</strong>體質豁免失敗陷入 <strong>目盲［狀態］</strong> 至下回合結束。</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3>4. 弓之瓶裝塗層 (Bow Coatings)</h3>
         <p>附贈動作可塗抹 10 發箭矢 (持續 10 分鐘)。塗層豁免 DC = <code>8 + PB + Dex</code>。</p>
@@ -865,23 +1363,21 @@
           <li><strong>接擊瓶 (Close Range)：</strong> 15 呎內無視所有劣勢，超過 15 呎具劣勢。</li>
           <li><strong>強擊瓶 (Power / +2 / +3)：</strong> 傷害檢定分別獲得 +1 / +2 / +3 加值。</li>
           <li><strong>爆破瓶 (Blast)：</strong> 轉為火傷，目標 5 呎半徑內生物受一半火傷。</li>
-          <li><strong>麻痺瓶 (Paralysis)：</strong> 感知豁免失敗陷入 <strong>麻痺［狀態］</strong> 1 分鐘 (免疫 24 小時)。該生物可以在
-其每回合結束時重複進行豁免檢定，
-成功則解除麻痺效果。</li>
+          <li><strong>麻痺瓶 (Paralysis)：</strong> 感知豁免失敗陷入 <strong>麻痺［狀態］</strong> 1 分鐘 (豁免成功或效果結束後免疫 24 小時)。該生物可以在其每回合結束時重複進行豁免檢定，成功則解除麻痺效果。</li>
           <li><strong>毒瓶 (Poison)：</strong> 體質豁免失敗陷入 <strong>中毒［狀態］</strong> 直至下回合結束。</li>
-          <li><strong>睡眠瓶 (Sleep)：</strong> 體質豁免失敗陷入 <strong>失能［狀態］</strong>；失敗差值 ≥5 則陷入 <strong>昏迷［狀態］</strong> 1 分鐘 (受傷或搖醒即解除)。</li>
+          <li><strong>睡眠瓶 (Sleep)：</strong> 體質豁免失敗陷入 <strong>失能［狀態］</strong> 至下回合結束；失敗差值 ≥5 則陷入 <strong>昏迷［狀態］</strong> 1 分鐘 (受傷或搖醒即解除)；豁免成功或醒來後 24 小時內免疫此睡眠效果。</li>
         </ul>
 
         <h3>⚙️ 彈藥製作變體規則 (Variant: Crafting Ammunition)</h3>
         <ul>
           <li><strong>弩槍 (Bowguns)：</strong> 長休結束可調合 <strong>20 發</strong> 彈藥；短休結束可調合 <strong>5 發</strong> 彈藥。若製作基礎容量低於 20 發的特殊彈藥，每次製作需消耗 3 發額度。</li>
-          <li><strong>雙重連射弩 (Repeaters)：</strong> 長休結束可調合 <strong>6 發</strong> 彈藥；短休結束可調合 <strong>3 發</strong>。若製作容量低於 20 的彈藥，需消耗 2 發額度。</li>
+          <li><strong>雙重連射弩 (Repeaters)：</strong> 長休結束可調合 <strong>6 發</strong> 彈藥；短休結束可調合 <strong>3 發</strong> 彈藥。若製作容量低於 20 的彈藥，需消耗 2 發額度。</li>
         </ul>
       </div>
 
     </section>
 
-    <!-- TAB 3: 裝備與強化規則 -->
+    <!-- TAB 3: 強化與同調規則 -->
     <section id="tab-equipment" class="tab-content">
       <div class="rule-box">
         <h2>同調規則 (Attunement)</h2>
@@ -896,18 +1392,20 @@
 
       <div class="rule-box">
         <h2>防具強化與稀有度 (Armor Upgrades)</h2>
-        <table>
-          <thead>
-            <tr><th>稀有度 (Rarity)</th><th>素材槽數 (Slots)</th><th>強化所需素材</th><th>所需數量</th><th>花費費用</th><th>強化時間</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>常見 (Common)</strong></td><td>1 槽</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td><strong style="color:var(--rarity-uncommon)">非常見 (Uncommon)</strong></td><td>2 槽</td><td>鎧玉 (Armor Sphere)</td><td>5</td><td>500 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-rare)">稀有 (Rare)</strong></td><td>3 槽</td><td>堅鎧玉 (Hard Armor Sphere)</td><td>10</td><td>1,500 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-very-rare)">非常稀有 (Very Rare)</strong></td><td>4 槽</td><td>重鎧玉 (Heavy Armor Sphere)</td><td>15</td><td>6,000 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-legendary)">傳說 (Legendary)</strong></td><td>5 槽</td><td>王鎧玉 (Royal Armor Sphere)</td><td>20</td><td>24,000 gp</td><td>1 週</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>稀有度 (Rarity)</th><th>素材槽數 (Slots)</th><th>強化所需素材</th><th>所需數量</th><th>花費費用</th><th>強化時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>常見 (Common)</strong></td><td>1 槽</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><strong style="color:var(--rarity-uncommon)">非常見 (Uncommon)</strong></td><td>2 槽</td><td>鎧玉 (Armor Sphere)</td><td>5</td><td>500 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-rare)">稀有 (Rare)</strong></td><td>3 槽</td><td>堅鎧玉 (Hard Armor Sphere)</td><td>10</td><td>1,500 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-very-rare)">非常稀有 (Very Rare)</strong></td><td>4 槽</td><td>重鎧玉 (Heavy Armor Sphere)</td><td>15</td><td>6,000 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-legendary)">傳說 (Legendary)</strong></td><td>5 槽</td><td>王鎧玉 (Royal Armor Sphere)</td><td>20</td><td>24,000 gp</td><td>1 週</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h3>防具 稀有 (Rare)+ 屬性獎勵</h3>
         <p>當防具稀有度提升至 <strong>稀有 (Rare) 及以上</strong> 時，從下列屬性中<strong>任選一項</strong>獲得（每次升級可選相同或不同）：</p>
         <ul>
@@ -920,27 +1418,32 @@
 
       <div class="rule-box">
         <h2>武器強化與稀有度 (Weapon Upgrades)</h2>
-        <table>
-          <thead>
-            <tr><th>目標稀有度</th><th>素材插槽數</th><th>所需礦石素材</th><th>數量</th><th>強化花費</th><th>工期</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>常見 (Common)</strong></td><td>1 槽</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td><strong style="color:var(--rarity-uncommon)">非常見 (Uncommon)</strong></td><td>2 槽</td><td>大地結晶 (Earth Crystal)</td><td>5</td><td>500 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-rare)">稀有 (Rare)</strong></td><td>3 槽</td><td>燕雀石 (Machalite Ore)</td><td>10</td><td>1,000 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-very-rare)">非常稀有 (Very Rare)</strong></td><td>4 槽</td><td>輝龍石 (Dragonite Ore)</td><td>15</td><td>4,000 gp</td><td>1 週</td></tr>
-            <tr><td><strong style="color:var(--rarity-legendary)">傳說 (Legendary)</strong></td><td>5 槽</td><td>靈鶴石 (Carbalite Ore)</td><td>20</td><td>16,000 gp</td><td>1 週</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>目標稀有度</th><th>素材插槽數</th><th>所需礦石素材</th><th>數量</th><th>強化花費</th><th>工期</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>常見 (Common)</strong></td><td>1 槽</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><strong style="color:var(--rarity-uncommon)">非常見 (Uncommon)</strong></td><td>2 槽</td><td>大地結晶 (Earth Crystal)</td><td>5</td><td>500 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-rare)">稀有 (Rare)</strong></td><td>3 槽</td><td>燕雀石 (Machalite Ore)</td><td>10</td><td>1,000 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-very-rare)">非常稀有 (Very Rare)</strong></td><td>4 槽</td><td>輝龍石 (Dragonite Ore)</td><td>15</td><td>4,000 gp</td><td>1 週</td></tr>
+              <tr><td><strong style="color:var(--rarity-legendary)">傳說 (Legendary)</strong></td><td>5 槽</td><td>靈鶴石 (Carbalite Ore)</td><td>20</td><td>16,000 gp</td><td>1 週</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p><em>* 空手專用道具（如纏手帶、拳套）：每階稀有度額外多 1 個素材插槽（例如非常見 Uncommon 擁有 3 槽）。</em></p>
       </div>
     </section>
 
-    <!-- TAB 4: 素材限制與狀態規則 -->
+    <!-- TAB 4: 素材與狀態附錄 -->
     <section id="tab-materials" class="tab-content">
-      
+
       <div class="rule-box">
-        <h2>🛑 狀態術語對照表 (Conditions Index)</h2>
+        <div class="status-header-row">
+          <h2>🛑 狀態術語對照表 (Conditions Index)</h2>
+          <a href="status.html" class="status-cta-btn">🧪 前往完整異常狀態速查典籍 ↗</a>
+        </div>
         <div class="status-grid">
           <div class="status-item"><span>力竭 (Exhaustion)</span><span class="status-badge">力竭［狀態］</span></div>
           <div class="status-item"><span>隱形 (Invisible)</span><span class="status-badge">隱形［狀態］</span></div>
@@ -989,7 +1492,7 @@
       </div>
 
       <div class="rule-box">
-        <h2>飾品與外觀槽 (Trinkets & Cosmetic Slot)</h2>
+        <h2>飾品與外觀槽 (Trinkets &amp; Cosmetic Slot)</h2>
         <p><strong>飾品 (Trinkets)：</strong> 每件飾品擁有 1 個素材插槽，可置入武器或防具素材並享有其效果（需處於啟動狀態）。若素材要求攻擊觸發或穿戴防具，則只在角色同調相應武器/防具時生效。</p>
         <p><strong>外觀插槽 (Cosmetic Material Slot)：</strong> 角色可在武器或防具上選擇擁有 1 個外觀槽，鑲嵌改變角色外觀的素材，無數值影響。</p>
       </div>
@@ -998,14 +1501,35 @@
   </div>
 
   <!-- Modal -->
-  <div class="modal" id="weaponModal">
+  <div class="modal" id="weaponModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <button type="button" class="close-btn" onclick="closeModal()" aria-label="關閉視窗">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
+    // ================= 明暗主題同步 (與全站共用 dnd_mh_theme) =================
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const isLight = theme === "light";
+      root.classList.toggle("light-theme", isLight);
+      root.classList.toggle("dark", !isLight);
+      const icon = document.getElementById("themeToggleIcon");
+      const label = document.getElementById("themeToggleLabel");
+      if (icon && label) {
+        icon.textContent = isLight ? "🌙" : "☀️";
+        label.textContent = isLight ? "暗黑模式" : "明亮模式";
+      }
+      try { localStorage.setItem("dnd_mh_theme", theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      const isCurrentlyLight = document.documentElement.classList.contains("light-theme");
+      applyTheme(isCurrentlyLight ? "dark" : "light");
+    }
+
+    // ================= 武器資料庫（依據 AGtMH Appendix B & Ch. 3 逐項校對） =================
     const weaponsData = [
       {
         id: "great_sword",
@@ -1015,10 +1539,10 @@
         base: "50 gp, 2d6 揮砍, 6 lb., 重型, 雙手",
         rarities: {
           common: "基礎 2d6 揮砍。",
-          uncommon: "蓄力斬 (Charged Slash)：攻擊動作或藉機攻擊中可放棄 1 次攻擊為大劍充能 1 點 (上限 3)。攻擊時消耗全部充能該次攻擊具有優勢（可放棄該回合所有優勢再額外充 1 點）。\n命中時每點充能造成 1d6 + 力量修正傷害，若消耗 2 點額外 +3 傷害，消耗 3 點額外 +6 傷害。",
+          uncommon: "蓄力斬 (Charged Slash)：攻擊動作或藉機攻擊中可放棄 1 次攻擊為大劍充能 1 點（上限 3 點，充能最多維持 1 分鐘後消散）。攻擊時消耗全部充能使該次攻擊具有優勢（可放棄該回合所有優勢再額外充能 1 點）。\n命中時，每消耗 1 點充能造成 1d6 + 力量修正 + 武器額外傷害素材骰（若有）；若消耗 2 點額外 +3 傷害，消耗 3 點額外 +6 傷害。",
           rare: "+1 命中與傷害。\n• 防禦 (Guard)：反應使單次近戰攻擊 AC+2，下回合結束前攻擊檢定處於劣勢。",
-          veryRare: "+2 命中與傷害。\n• 蓄力斬升級：每點充能傷害提升為 1d8 + 力量修正 (+3/+6 額外傷害保留)。\n• 防禦升級：反應 AC+3，且不再承受攻擊劣勢。",
-          legendary: "+3 命中與傷害。\n• 蓄力斬升級：每點充能傷害提升為 1d10 + 力量修正。\n• 防禦升級：反應 AC+4。"
+          veryRare: "+2 命中與傷害。\n• 蓄力斬升級：每點充能傷害提升為 1d8 + 力量修正 + 武器額外傷害素材骰（若有）（+3/+6 額外傷害保留）。\n• 防禦升級：反應 AC+3，且不再承受攻擊劣勢。",
+          legendary: "+3 命中與傷害。\n• 蓄力斬升級：每點充能傷害提升為 1d10 + 力量修正 + 武器額外傷害素材骰（若有）。\n• 防禦升級：反應 AC+4。"
         }
       },
       {
@@ -1071,7 +1595,7 @@
         base: "35 gp, 2d6 鈍擊, 10 lb., 重型, 雙手",
         rarities: {
           common: "基礎 2d6 鈍擊。",
-          uncommon: "強擊打 (Mighty Weapon 1/短休)：命中大型以下生物使體質豁免 (DC 8+PB+Str)，失敗陷入 震懾［狀態］ 至下回合結束。\n蓄力衝刺：直線移動 20 呎未受傷，首擊 +1d4 鈍擊傷害。",
+          uncommon: "強擊打 (Mighty Weapon 1/短休)：命中大型或更小生物使體質豁免 (DC 8+PB+Str)，失敗陷入 震懾［狀態］ 至下回合結束。\n蓄力衝刺：直線移動 20 呎未受傷，首擊 +1d4 鈍擊傷害。",
           rare: "+1 命中與傷害。\n• 強擊打增至 2 次/短休，可對任何體型生效 (Huge 以上豁免具優勢)。蓄力傷害 +2d4。",
           veryRare: "+2 命中與傷害。\n• 強擊打增至 3 次/短休；蓄力傷害 +3d4。",
           legendary: "+3 命中與傷害。\n• 強擊打 4 次/短休，且 Huge 以上生物不再具有優勢；蓄力傷害 +4d4。"
@@ -1086,17 +1610,17 @@
         rarities: {
           common: "旋律長度 2。單音/旋律演奏為 20 呎內隊友提供 buff (持續 1 分鐘)。可用音符：小攻擊力提升 (+1 物傷)、小移速提升 (+5 呎)、小技能提升 (+1 自選技能)。",
           uncommon: "旋律長度 3。新增音符：小屬性攻擊 (冰/火/電/毒 +2 傷害)、小防禦 (+1 AC)。",
-          rare: "旋律長度 4。新增音符：中攻擊力 (+2 物傷)、防音耳塞 (範圍內生物陷入 耳聾［狀態］)、酸/力場/雷鳴/心靈 +2 傷害、法術 DC +1、適溫 (耐寒熱)。",
+          rare: "旋律長度 4。新增音符：中攻擊力 (+2 物傷)、防音耳塞 (範圍內所有生物陷入 耳聾［狀態］)、酸/力場/雷鳴/心靈 +2 傷害、法術 DC +1、適溫 (耐寒熱)。",
           veryRare: "+1 命中與傷害。旋律長度 5。新增音符：大防禦 (+2 AC)、大移速 (+10 呎)、死靈/光耀 +2 傷害、全豁免 +2、大技能 (+2 技能)、震顫感知 (30 呎)、水上行走。",
-          legendary: "+2 命中與傷害。旋律長度 6。新增音符：會心提升 (+1 暴擊範圍)、大攻擊力 (+3 物傷)、全屬性傷害 +3、死亡豁免 +1、抵抗 魅惑［狀態］ / 恐慌［狀態］ / 麻痺［狀態］ / 中毒［狀態］ / 震懾［狀態］ 具優勢。"
+          legendary: "+2 命中與傷害。旋律長度 6。新增音符：會心提升 (所有攻擊檢定 +1 暴擊範圍)、大攻擊力 (+3 物傷)、冷凍、火焰或閃電傷害 +3、死亡豁免 +1、抵抗 魅惑［狀態］ / 恐慌［狀態］ / 麻痺［狀態］ / 中毒［狀態］ / 震懾［狀態］ 具優勢。"
         }
       },
       {
         id: "lance",
         name: "長槍 (Lance)",
         type: "軍用近戰武器 (Martial Melee)",
-        prof: "長槍, 戟",
-        base: "長槍: 20 gp, 1d8 穿刺, 6 lb., 觸及, 雙手(1d10)\n盾牌: 20 gp, +2 AC, 6 lb.",
+        prof: "盾牌 (Shield), 長槍 (Lance), 戟 (Halberd)",
+        base: "長槍: 20 gp, 1d8 穿刺, 6 lb., 觸及, 多用 (Versatile 1d10)\n盾牌: 20 gp, +2 AC, 6 lb.",
         rarities: {
           common: "觸及與持盾防禦。",
           uncommon: "+1 命中與傷害。\n• 力量防衛 (Powerguard)：反應使單次攻擊 AC+2。",
@@ -1109,13 +1633,13 @@
         id: "gunlance",
         name: "銃槍 (Gunlance)",
         type: "軍用近戰武器 (Martial Melee)",
-        prof: "長槍 (Lance), 戟 (Halberd)",
+        prof: "盾牌 (Shield), 長槍 (Lance), 戟 (Halberd)",
         base: "銃槍: 30 gp, 1d8 穿刺, 6 lb., 觸及\n盾牌: 20 gp, +2 AC, 6 lb.\n拔槍持盾 (Quick Draw): 拔刀或撿起武器時可同時裝備盾牌",
         rarities: {
           common: "具備觸及與快速持盾特性。",
           uncommon: "+1 命中與傷害。\n• 砲擊 (Shells)：容納 3 發彈藥。攻擊動作中可消耗彈藥發動近戰(觸及10呎)或遠程(80/320)攻擊，造成 1d8 火焰傷害。附贈動作裝填 1 發。",
           rare: "+1 命中與傷害；盾牌 +1 AC。\n• 防禦裝填 (Guard Reload)：生物近戰攻擊未命中你時裝填 1 發。\n• 彈容量增至 4 發。\n• 龍擊砲 (Wyvernfire)：附贈動作上彈，動作釋放 30 呎長 5 呎寬火焰，敏捷豁免 (DC 8+PB+Str) 承受 3d6 火焰傷害 (減半)。1/長休。",
-          veryRare: "+2 命中與傷害；盾牌 +1 AC。\n• 爆發衝刺 (Blast Dash)：附贈動作執行衝刺 (PB 次/長休)。\n• 蓄力砲擊 (Charged Shelling)：消耗額外 2 發彈藥，目標力量豁免失敗受額外 2d10 火傷並陷入 伏地［狀態］ (成功 1d10 且不倒地)。\n• 彈容增至 5 發，砲擊傷害提升為 1d10 火傷；龍擊砲增至 45 呎 4d6 火傷。",
+          veryRare: "+2 命中與傷害；盾牌 +1 AC。\n• 爆發衝刺 (Blast Dash)：附贈動作執行衝刺 (PB 次/長休)。\n• 蓄力砲擊 (Charged Shelling)：僅限於「砲擊遠程武器攻擊」命中時觸發；額外消耗 2 發彈藥，目標須進行力量豁免 (DC = 8 + 熟練加值 + 力量調整值)，失敗受額外 2d10 火傷並陷入 伏地［狀態］ (成功受 1d10 火傷且不倒地)。\n• 彈容增至 5 發，砲擊傷害提升為 1d10 火傷；龍擊砲增至 45 呎 4d6 火傷。",
           legendary: "+3 命中與傷害；盾牌 +2 AC。\n• 砲擊傷害增至 1d12 火傷；蓄力砲擊增至 2d12 (成功 1d12)；龍擊砲增至 60 呎 5d6 火傷。"
         }
       },
@@ -1124,13 +1648,13 @@
         name: "斬擊斧 (Switch Axe)",
         type: "軍用近戰武器 (Martial Melee)",
         prof: "巨斧, 巨劍",
-        base: "劍模式: 1d10 揮砍, 7 lb., 重型, 雙手\n斧模式: 1d10 揮砍, 7 lb., 重型, 雙手, 觸及\n附贈動作變形切換",
+        base: "30 gp\n劍模式: 1d10 揮砍, 7 lb., 重型, 雙手\n斧模式: 1d10 揮砍, 7 lb., 重型, 雙手, 觸及\n附贈動作變形切換",
         rarities: {
           common: "具備劍斧形態切換能力。",
           uncommon: "+1 命中與傷害。\n• 劍槽 (Sword Gauge)：容量 20 充能。\n• 瓶 (Phials)：短/長休置入瓶。劍模式消耗充能發動效果；斧模式命中回 1 充能 (暴擊回 PB 充能)。\n• 強擊瓶 (耗 2 點)：劍模式傷害骰增至 1d12。",
-          rare: "+2 命中與傷害；劍槽上限增至 30。\n• 強擊瓶強化：多花 3 點命中 +1d4。\n• 強屬性瓶 (耗 3 點)：+1d4 屬性傷害。\n• 減氣/毒瓶 (耗 2 點)：體質豁免失敗陷入 中毒［狀態］。",
-          veryRare: "+2 命中與傷害；劍槽上限 40；可同時置入 2 個瓶 (每次攻擊限用 1 個)。\n• 麻痺瓶 (耗 7 點)：體質豁免失敗陷入 麻痺［狀態］ 1 分鐘。\n• 屬性瓶/毒瓶強化升級。",
-          legendary: "+3 命中與傷害；劍槽上限 50。\n• 滅龍瓶 (耗 4 點)：+1d8 死靈傷害。\n• 妖術瓶 (Hex Phial 耗 10 點)：體質豁免失敗自選屬性檢定劣勢 1 分鐘。"
+          rare: "+2 命中與傷害；劍槽上限增至 30。\n• 強擊瓶強化：多花 3 點命中 +1d4。\n• 強屬性瓶 (耗 3 點)：+1d4 屬性傷害。\n• 毒瓶 (耗 2 點)：目標須進行體質豁免 (DC = 8 + 熟練加值 + 力量調整值)，失敗陷入 中毒［狀態］ 至你下回合結束。",
+          veryRare: "+2 命中與傷害；劍槽上限 40；可同時置入 2 個瓶 (每次攻擊限用 1 個)。\n• 麻痺瓶 (耗 7 點)：目標須進行體質豁免 (DC = 8 + 熟練加值 + 力量調整值)，失敗陷入 麻痺［狀態］ 1 分鐘；豁免成功或效果結束後 24 小時內免疫此麻痺效果。\n• 屬性瓶強化：額外消耗 2 點充能，屬性傷害骰升至 1d6，並將本次武器揮砍傷害轉為該屬性。\n• 毒瓶強化：額外消耗 3 點充能，中毒持續時間延長至 1 分鐘，目標於每回合結束時重複進行體質豁免。",
+          legendary: "+3 命中與傷害；劍槽上限 50。\n• 滅龍瓶 (耗 4 點)：+1d8 死靈傷害。\n• 妖術瓶 (Hex Phial 耗 10 點)：目標須進行體質豁免 (DC = 8 + 熟練加值 + 力量調整值)，失敗則在自選屬性檢定上處於劣勢，持續 1 分鐘。"
         }
       },
       {
@@ -1144,7 +1668,7 @@
           uncommon: "+1 命中與傷害。\n• 瓶充能 (Phial Charge)：劍盾模式命中獲得 1 瓶 (上限 5)，持續至短休/長休。\n• 屬性防禦 (Elemental Guard)：受到攻擊命中時反應消耗 1 瓶，對攻擊者造成 1d4 酸/冷/火/電傷害。",
           rare: "+1 命中與傷害；裝備盾牌時額外 +1 AC。\n• 屬性解放 (Elemental Discharge)：斧模式命中附贈動作消耗 1 瓶，額外造成 1d6 屬性傷害。\n• 高出力屬性解放 (AED)：動作消耗任意瓶數，前方 15 呎錐狀敏捷豁免 (DC 8+PB+Str)，受 #d4 屬性傷害，成功減半。每日次數等於 PB。",
           veryRare: "+2 命中與傷害；盾牌 +2 AC。\n• 屬性防禦提升為 1d6；屬性解放提升為 1d8；AED 提升為 #d6 屬性傷害。",
-          legendary: "+3 命中與傷害；盾牌 +2 AC。\n• 屬性解放提升為 1d10；AED 提升為 #d8 屬性傷害。若 AED 錐狀完全覆蓋大型(Huge)以上生物，傷害翻倍。"
+          legendary: "+3 命中與傷害；盾牌 +2 AC。\n• 屬性解放提升為 1d10；AED 提升為 #d8 屬性傷害。對巨型 (Huge) 以上生物施放時，若超解放的錐形範圍可完全容納於該生物的佔據空間內，傷害翻倍。"
         }
       },
       {
@@ -1152,11 +1676,11 @@
         name: "操蟲棍 (Insect Glaive)",
         type: "軍用或簡易近戰武器 (Martial/Simple Melee)",
         prof: "戟, 長柄刀, 三叉戟, 標槍, 矛",
-        base: "35 gp, 1d10 揮砍, 5 lb., 雙手\n撐桿跳 (Standing Leap): 動作跳躍 (力量值+PB 呎) 並在同個動作中發動一次攻擊",
+        base: "35 gp, 1d10 揮砍, 5 lb., 雙手\n撐桿跳 (Standing Leap): 未穿戴重甲時，動作向前或向上跳躍 (力量值+PB 呎) 並在同個動作中發動一次攻擊",
         rarities: {
-          common: "具備撐桿跳攻擊能力。",
-          uncommon: "獵蟲 (Kinsect)：攻擊動作中發動遠程攻擊 (60/120 呎)，造成 1d6 鈍擊傷害。",
-          rare: "+1 命中與傷害。\n• 獵蟲傷害 1d8，並依序採集精華（紅: +2 傷害；白: +5 移速；橙: +1 AC 且紅白色效果翻倍；綠: 恢復造成傷害一半的 HP）。持續 1 分鐘。",
+          common: "具備撐桿跳攻擊能力（未穿戴重甲時可用）。",
+          uncommon: "獵蟲 (Kinsect)：攻擊動作中發動遠程攻擊 (60/120 呎)，造成 1d6 鈍擊傷害（獵蟲傷害不吃精華、魔法／稀有度加值或屬性調整值）。獵蟲於你回合結束時返回並刷新精華的 1 分鐘持續時間。",
+          rare: "+1 命中與傷害。\n• 獵蟲傷害 1d8（同樣不吃精華、魔法／稀有度加值或屬性調整值），並依序採集精華（紅: +2 傷害；白: +5 移速；橙: +1 AC 且紅白色效果翻倍；綠: 僅於紅＋白＋橙三色精華皆啟動後方可採集，恢復造成傷害一半的 HP）。持續 1 分鐘，獵蟲每回合結束返回時刷新持續時間。",
           veryRare: "+2 命中與傷害。\n• 獵蟲傷害 1d10；精華效果提升（白 +10 呎，橙 +2 AC，綠全額回血）。",
           legendary: "+3 命中與傷害。\n• 獵蟲傷害 1d12；精華效果提升（紅 +3 傷害，橙 +3 AC）。"
         }
@@ -1170,9 +1694,9 @@
         rarities: {
           common: "瓶裝塗層 (Coatings)：附贈動作塗抹至多 10 發箭矢 (持續 10 分鐘)。塗層 DC = 8 + PB + Dex。",
           uncommon: "+1 命中與傷害。\n• 接擊瓶 (Close Range)：15 呎內攻擊無視所有劣勢，大於 15 呎具有劣勢。\n• 強擊瓶 (Power)：傷害檢定 +1。",
-          rare: "+1 命中與傷害。\n• 龍之箭 (Dragonpiercer)：替換一次攻擊釋放 30 呎直線貫通，敏捷豁免受 3d6 穿刺傷害 (Huge 以上翻倍)。1/長休。\n• 新增塗層：爆破瓶、麻痺瓶 (感知豁免失敗陷入 麻痺［狀態］)、毒瓶 (體質豁免失敗陷入 中毒［狀態］)、強擊瓶+2、睡眠瓶 (體質豁免失敗陷入 失能［狀態］ / 昏迷［狀態］)。",
+          rare: "+1 命中與傷害。\n• 龍之箭 (Dragonpiercer)：替換一次攻擊釋放 30 呎直線貫通，敏捷豁免受 3d6 穿刺傷害 (Huge 以上翻倍)。1/長休。\n• 新增塗層：爆破瓶、麻痺瓶 (感知豁免失敗陷入 麻痺［狀態］)、毒瓶 (體質豁免失敗陷入 中毒［狀態］)、強擊瓶+2、睡眠瓶 (體質豁免失敗陷入 失能［狀態］ 至下回合結束，差值 ≥5 則 昏迷［狀態］ 1 分鐘；豁免成功或醒來後 24 小時免疫)。",
           veryRare: "+2 命中與傷害。\n• 蓄力側移 (Charging Sidestep)：遭近戰命中反應跳離 15 呎並發動一次遠程射擊 (PB 次/長休)。\n• 龍之箭提升至 4d6 穿刺；新增強擊瓶+3 (+3 傷害)。",
-          legendary: "+3 命中與傷害。\n• 剛射 (Power Shot)：命中時充能箭矢，下一次命中額外骰一個武器傷害骰。\n• 龍之箭提升至 5d6 穿刺。"
+          legendary: "+3 命中與傷害。\n• 剛射 (Power Shot)：命中時充能箭矢（持續至你本回合結束），下一次命中額外骰一個武器傷害骰。\n• 龍之箭提升至 5d6 穿刺。"
         }
       },
       {
@@ -1183,8 +1707,8 @@
         base: "50 gp, 1d10 穿刺, 18 lb., 彈藥 (100/400), 重型, 裝填, 雙手",
         rarities: {
           common: "附贈動作更換彈藥類型。可用通常彈、捕獲彈。",
-          uncommon: "新增彈種：擴散彈 (2d6 火傷+5呎範圍)、貫通彈 lvl 1 (+1 傷)、毒彈 (陷入 中毒［狀態］)、回復彈 lvl 1 (回 1d4 HP)、散彈。",
-          rare: "+1 命中與傷害；彈藥容量翻倍。\n新增彈種：麻痺彈 (體質豁免失敗陷入 失能［狀態］/麻痺［狀態］)、貫通彈 lvl 2 (+2 傷)、斬裂彈 (4d6 揮砍 Dex 豁免)、黏著彈 (陷入 束縛［狀態］)、龍擊彈 (15 呎錐狀 2d12 火傷)。",
+          uncommon: "新增彈種：擴散彈 (不造成武器基礎傷害，2d6 火傷+5呎範圍)、貫通彈 lvl 1 (+1 傷)、毒彈 (陷入 中毒［狀態］)、回復彈 lvl 1 (回 1d4 HP)、散彈。",
+          rare: "+1 命中與傷害；彈藥容量翻倍。\n新增彈種：麻痺彈 (體質豁免失敗陷入 失能［狀態］/麻痺［狀態］)、貫通彈 lvl 2 (+2 傷)、斬裂彈 (不進行攻擊擲骰，目標敏捷豁免受 4d6 揮砍，超過 100 呎目標豁免具優勢)、黏著彈 (陷入 束縛［狀態］)、龍擊彈 (15 呎錐狀 2d12 火傷)。",
           veryRare: "+1 命中與傷害；彈藥容量三倍。\n新增彈種：貫通彈 lvl 3 (+3 傷)、回復彈 lvl 2 (回 1d6 HP)。擴散彈/斬裂彈/龍擊彈傷害各增加 1 顆骰。",
           legendary: "+2 命中與傷害；彈藥容量四倍。擴散/斬裂/龍擊彈傷害再增加 1 顆骰。"
         }
@@ -1196,9 +1720,9 @@
         prof: "輕弩 (Light Crossbow)",
         base: "24 gp, 1d4 穿刺, 5 lb., 彈藥 (80/320), 裝填, 雙手, 特殊",
         rarities: {
-          common: "速射 (Rapid Fire)：每次攻擊動作射出 2 發。\n過熱 (Overheat)：命中後下一發攻擊傷害上限為 1d4 且不吃任何傷害加成，射擊後重置。\n換彈：附贈動作更換彈種。",
+          common: "速射 (Rapid Fire)：每當你以輕弩作為「攻擊動作」的一部分進行一次攻擊時，改為進行兩次攻擊（若特殊彈藥耗盡，剩餘射擊自動改用通常彈）。\n過熱 (Overheat)：命中後下一發攻擊傷害上限為 1d4 且不吃任何傷害加成，射擊後重置。\n換彈：附贈動作更換彈種。",
           uncommon: "可用彈種：通常彈、捕獲彈、火炎彈、貫通彈 (+1 傷)、毒彈 (陷入 中毒［狀態］)、回復彈 lvl1 (回 1d4 HP)、散彈、電擊彈、水冷彈。",
-          rare: "+1 命中與傷害；彈藥容量翻倍。\n新增彈種：硬化彈 (+2 AC)、鬼人彈 (+2 傷害)、滅龍彈 (死靈傷)、麻痺彈 (陷入 失能［狀態］/麻痺［狀態］)、睡眠彈 (目標<50 HP 直接陷入 昏迷［狀態］)、黏著彈 (陷入 束縛［狀態］)。",
+          rare: "+1 命中與傷害；彈藥容量翻倍。\n新增彈種：硬化彈 (+2 AC)、鬼人彈 (+2 傷害)、滅龍彈 (死靈傷)、麻痺彈 (陷入 失能［狀態］/麻痺［狀態］)、睡眠彈 (不造成傷害，目標<50 HP 直接陷入 昏迷［狀態］ 1 分鐘，直到受到傷害或有人以動作搖醒／拍醒)、黏著彈 (陷入 束縛［狀態］)。",
           veryRare: "+2 命中與傷害；彈藥容量三倍。\n新增彈種：回復彈 lvl 2 (回 1d6 HP)。",
           legendary: "+3 命中與傷害；彈藥容量四倍。"
         }
@@ -1222,13 +1746,13 @@
         name: "磁力斬 (Magnet Spike)",
         type: "軍用近戰武器 (Martial Melee)",
         prof: "巨劍, 巨槌",
-        base: "35 gp, 2d4 傷害 (附贈動作切換鈍擊/揮砍), 7 lb., 重型, 雙手\n磁場槍: 攻擊動作中發射磁球 (30/120 呎 2d4 穿刺) 附著 1 分鐘\n磁力增幅: 每次命中磁化目標傷害骰提升 1 級 (最高 1d8)",
+        base: "35 gp, 2d4 傷害 (附贈動作切換鈍擊/揮砍), 7 lb., 重型, 雙手\n磁場槍: 攻擊動作中發射磁球 (30/120 呎 2d4 穿刺) 附著 1 分鐘\n磁力增幅 (Magnetic Boost): 每次命中磁化目標，傷害骰級數提升 1 級（2d4 → 2d6 → 2d8，每顆骰子最高至 d8）",
         rarities: {
           common: "形態切換與磁球附著。",
           uncommon: "+1 命中與傷害。\n• 磁力突進 (Magnetic Field Assault)：30 呎內附贈動作將自己拉向磁球附著目標 5 呎內。",
           rare: "+1 命中與傷害。\n• 磁力閃避 (Magnetic Force Evade)：遭附著目標攻擊時反應向後拉開 10 呎 (力量/敏捷修正次/短休)。",
-          veryRare: "+2 命中與傷害。\n• 可直接突進至穿金屬甲敵人身邊；閃避留於射程內時敵攻擊劣勢。\n• 磁力拘束 (Magnetic Bind)：5 呎內動作使目標體質豁免失敗陷入 失能［狀態］ 且移速為 0 (持續 1 分鐘)。1/長休。",
-          legendary: "+3 命中與傷害。\n• 突進增至 40 呎；磁力閃避可用於範圍傷害豁免；磁力拘束次數增加。"
+          veryRare: "+2 命中與傷害。\n• 可直接突進至穿金屬甲敵人身邊；閃避留於射程內時敵攻擊劣勢。\n• 磁力拘束 (Magnetic Bind)：5 呎內以動作使目標進行體質豁免 (DC = 8 + 力量調整值 + 熟練加值)，失敗陷入 失能［狀態］ 且移速為 0（持續 1 分鐘；後續回合需消耗動作維持，目標於每回合結束時重複豁免）。1 次／長休。",
+          legendary: "+3 命中與傷害。\n• 突進距離增至 40 呎。\n• 磁力閃避升級 (Magnetic Force Evade Upgrade)：遭遇 30 呎球形範圍效果時可觸發，可朝任意方向移動，若移出範圍則該次豁免具有優勢。\n• 磁力拘束升級 (Magnetic Bind Upgrade)：使用次數增至 2 次／長休。"
         }
       },
       {
@@ -1250,32 +1774,34 @@
         name: "雙手細劍 (Splint Rapier)",
         type: "軍用近戰武器 (Martial Melee)",
         prof: "長劍, 細劍, 短劍",
-        base: "單劍模式: 1d8 穿刺, 靈巧, 輕型\n雙劍模式: 1d6 穿刺, 靈巧, 輕型 (雙刀)\n附贈動作切換形態",
+        base: "30 gp, 4 lb.\n單劍模式: 1d8 穿刺, 靈巧, 輕型\n雙劍模式: 1d6 穿刺, 靈巧, 輕型 (雙刀)\n附贈動作切換形態",
         rarities: {
           common: "單劍支援，雙劍減益。",
-          uncommon: "+1 命中與傷害。\n• 單劍-激勵 (Embolden)：10 呎內隊友下次攻擊傷害 +PB。\n• 單劍-築牆 (Fortify)：生成 3 呎高半掩體岩牆。\n• 雙劍-混亂 (Addle)：命中扣目標下次攻擊/傷害 1d4。\n• 雙劍架勢：延遲架勢 (延長狀態 6 秒)、破壞架勢 (狀態豁免扣 d4)、屬性架勢 (冰火電毒)。",
+          uncommon: "+1 命中與傷害。\n• 單劍-激勵 (Embolden，PB 次／長休)：10 呎內隊友下次攻擊傷害 +PB。\n• 單劍-築牆 (Fortify，PB 次／長休)：生成 3 呎高半掩體岩牆（AC = 8 + PB + Dex，HP = 1d8 + Str，場上最多同時存在等於體質調整值面、持續 1 分鐘）。\n• 雙劍-混亂 (Addle，PB 次／長休)：命中扣目標下次攻擊／傷害 1d4。\n• 雙劍架勢：延遲架勢 (Stymie，延長狀態 6 秒)、破壞架勢 (Saboteur，狀態豁免扣 1d4)、屬性架勢 (冰／火／電／毒)。",
           rare: "+2 命中與傷害。\n• 單劍-偏斜 (Deflect，反應為隊友 +PB/2 AC)、招架反擊 (Riposte)。\n• 雙劍新增碎甲架勢 (破 1 AC)、屬性架勢追加 (酸/雷鳴)。",
-          veryRare: "+2 命中與傷害。\n• 掩體升級為 5 呎高 3/4 掩體；架勢效果暴擊/連擊強化。",
-          legendary: "+3 命中與傷害。\n• 偏斜加值增為 PB；反擊命中附帶傷害；免疫擊破 (Immunobreak，暴擊壓制抗性/免疫 1 分鐘)。"
+          veryRare: "+2 命中與傷害。\n• 築牆升級：掩體升級為 5 呎高 3/4 掩體。\n• 延遲架勢強化 (Stymie)：擲出自然 20 時，目標狀態持續時間加倍。\n• 破壞架勢強化 (Saboteur)：目標狀態豁免減去「1d4 + 本回合命中次數」。",
+          legendary: "+3 命中與傷害。\n• 偏斜加值增為完整 PB。\n• 招架反擊升級 (Riposte)：若檢定同時超過攻擊者 AC，則反擊造成該擲骰結果一半的傷害。\n• 免疫擊破 (Immunobreak，2 次／短或長休)：暴擊時壓制目標抗性／免疫 1 分鐘。"
         }
       },
       {
         id: "tonfas",
         name: "穿龍棍 (Tonfas)",
         type: "軍用或簡易近戰武器 (Martial/Simple Melee)",
-        prof: "短棍, 連枷, 手斧, 輕型手槌, 釘頭槌, 鐵頭木棒, 戰槌",
+        prof: "短棍, 連枷, 手斧, 輕型手槌, 釘頭槌, 長棍 (Quarterstaff), 戰槌",
         base: "25 gp, 1d6 鈍擊, 4 lb., 輕型 (每把)",
         rarities: {
           common: "基礎雙持鈍擊。",
-          uncommon: "+1 命中與傷害。\n• 龍氣 (Dragon Spirit)：攻擊獲得 1 氣 (上限 5)。\n• 地之型 (Earth Style)：附贈動作花 2 氣傷害骰增至 1d8。\n• 推進騰空 (Propel)：附贈動作花 1 氣升空 10 呎獲得 10 呎飛行 (懸浮)。",
-          rare: "+1 命中與傷害；雙持 +1 AC；氣上限 6。\n• 空中衝刺 (Air Dash)：空中時怪物接近反應花 1 氣飛離 10 呎。\n• 龍氣穿刺砲：動作花 6 氣發動 15 呎線狀衝擊，2d6 雷鳴傷害 (Huge 生物翻倍)。1/短休。",
-          veryRare: "+2 命中與傷害；雙持 +1 AC；氣上限 7。\n• 空中衝刺增至 15 呎；穿刺砲增至 3d6；新增格擋 (Guard，反應花 3 氣 AC+3)。",
+          uncommon: "+1 命中與傷害。\n• 龍氣 (Dragon Spirit)：攻擊獲得 1 氣 (上限 5)。\n• 地之型 (Earth Style)：附贈動作花 2 氣傷害骰增至 1d8。\n• 推進騰空 (Propel)：附贈動作花 1 氣升空 10 呎獲得 10 呎飛行速度 (懸浮)，最高離地 10 呎。",
+          rare: "+1 命中與傷害；雙持 +1 AC；氣上限 6。\n• 推進升級 (Propel Upgrade)：移除 10 呎最大高度上限。\n• 空中衝刺 (Air Dash)：空中時怪物接近反應花 1 氣飛離 10 呎。\n• 龍氣穿刺砲 (Piercing Attack)：動作花 6 氣發動 15 呎線狀衝擊，目標進行敏捷豁免 (DC = 8 + 力量調整值 + 熟練加值)，失敗受 2d6 雷鳴傷害，成功減半 (Huge 生物翻倍)。1/短休。",
+          veryRare: "+2 命中與傷害；雙持 +1 AC；氣上限 7。\n• 推進升級 (Propel Upgrade)：自上回合起對敵對生物或物件進行過近戰攻擊，即可跨回合維持飛行／滯空速度。\n• 空中衝刺增至 15 呎；穿刺砲增至 3d6；新增格擋 (Guard，反應花 3 氣 AC+3)。",
           legendary: "+2 命中與傷害；雙持 +2 AC；氣上限 8。\n• 騰空增至 20 呎；穿刺砲增至 4d6；格擋 AC 增加 PB 數值。"
         }
       },
       {
         id: "wire_knuckles",
         name: "鐵線拳套 (Wire Knuckles)",
+        isExtension: true,
+        extensionTag: "擴充變體（非 AGtMH 原書 21 種）",
         type: "簡易近戰武器 (Simple Melee)",
         prof: "任意武器熟練 (Any)",
         base: "30 gp, 1d4 鈍擊, 2 lb., 輕型 (每手)",
@@ -1292,12 +1818,12 @@
         name: "飛龍迴力鏢 (Wyvern Boomerang)",
         type: "軍用或簡易近戰武器 (Martial/Simple Melee)",
         prof: "巨劍, 任何具備投擲特性的武器",
-        base: "1d10 揮砍, 雙手, 投擲 (60/180)\n附帶動力手套 (徒手傷害為 1d4)；命中立即回手，未命中回合結束回手",
+        base: "40 gp, 1d10 揮砍, 8 lb., 雙手, 投擲 (60/180)\n附帶動力手套 (徒手傷害為 1d4)；命中立即回手，未命中回合結束回手",
         rarities: {
           common: "基礎投擲巨型迴力鏢。",
-          uncommon: "彈跳跳躍：高跳距離等於遠跳距離。\n• 彈射 (Ricochet)：回手時附贈動作擊打彈向 30 呎內另一生物 (敏捷豁免受 1d6+力量/敏捷 傷害)。\n• 助跑投擲：每移動 10 呎射程 +5 呎 (至多 120/240)。",
-          rare: "+1 命中與傷害。\n• 鐵絲繫刃 (Silkbind Strike)：觸及增至 15 呎並可附贈動作拉回。\n• 徒手攻擊後可以附贈動作額外打一下；彈射成功回手；彈射傷害升級。",
-          veryRare: "+2 命中與傷害。\n• 鐵絲重導向 (Silkbind Redirect)：未命中時可將攻擊轉移至 15 呎內新目標；徒手傷害增至 1d6；彈射 1d8+Str。",
+          uncommon: "彈跳跳躍：高跳距離等於遠跳距離。\n• 彈射 (Ricochet)：回手時附贈動作擊打彈向 30 呎內另一生物（敏捷豁免 DC = 8 + 熟練加值 + 力量調整值，失敗受 1d6 + 力量／敏捷 傷害；彈射後迴力鏢落地於目標身旁而非飛回手中）。\n• 助跑起手 (Running Start)：每移動 10 呎投擲射程 +5 呎 (上限 120/240)。",
+          rare: "+1 命中與傷害。\n• 助跑起手升級 (Running Start Upgrade)：正常射程上限提高至 180 呎、最大射程上限提高至 300 呎。\n• 鐵絲繫刃 (Silkbind Strike，熟練加值次／短或長休)：觸及增至 15 呎並可附贈動作拉回。\n• 徒手攻擊後可以附贈動作額外打一下；彈射命中後可飛回手中。",
+          veryRare: "+2 命中與傷害。\n• 助跑起手升級 (Running Start Upgrade)：每移動 10 呎投擲射程增加 10 呎（原為 5 呎）。\n• 鐵絲重導向 (Silkbind Redirect，力量調整值次／短或長休)：未命中時可將攻擊轉移至 15 呎內新目標。\n• 徒手傷害增至 1d6；彈射 1d8+Str。",
           legendary: "+3 命中與傷害。\n• 彈射 1d10+Str；助跑射程上限提升至 720 呎；鐵絲攻擊未命中可重骰 d20。"
         }
       },
@@ -1310,27 +1836,52 @@
         rarities: {
           common: "彈容量各 6 發。可用通常彈、捕獲彈。",
           uncommon: "+1 命中與傷害。\n• 激勵充能 (Empowered)：在敵對生物 10 呎內裝填時進入充能態 1 分鐘，常規射程內命中與傷害 +1。\n• 新增彈種：烈焰彈 (火傷)、低溫彈 (冰傷)、風暴彈 (電傷)、黏渣彈 (酸傷)。",
-          rare: "+2 命中與傷害。\n• 充能彈藥強化（烈焰點燃地面 1d6 火傷、低溫附帶水痕枯萎、風暴附帶雷電枯萎、黏渣減 1 AC）。\n• 新增極光彈 (光耀，照出 隱形［狀態］)、全貫通彈 (貫通線型均分傷害)、神射手彈 (無劣勢射程)、暮光彈 (死靈，體質豁免失敗陷入 目盲［狀態］)。",
-          veryRare: "+2 命中與傷害。\n• 槍枝改裝模組 (短休可切換：破壞瞄準鏡、長程瞄準鏡、輕量化槍身、戰術彈匣)。",
-          legendary: "+3 命中與傷害。\n• 擴展充能；新增改裝模組 (電容彈匣、幸運彈匣、消音器：在處於 躲藏［狀態］ 射擊未命中時位置不暴露)。"
+          rare: "+2 命中與傷害。\n• 稀有充能強化 (Empowered Boost)：套用於通常彈（+3 穿刺傷害）、烈焰彈（點燃地面 1d6 火傷）、低溫彈（附帶水屬性異常）、風暴彈（附帶雷屬性異常）、黏渣彈（目標 AC -1）。\n• 新增彈種：極光彈 (轉為光耀傷害)、全貫通彈 (貫通線型均分傷害)、神射手彈 (常規射程等於最大射程)、暮光彈 (轉為死靈傷害)。",
+          veryRare: "+2 命中與傷害。\n• 非常稀有充能強化 (Empowered Boost)：\n  - 極光彈 (Dawnstar)：目標發散 5 呎明亮與 5 呎微光至下回合結束，明亮光照內顯現 隱形［狀態］ 生物。\n  - 全貫通彈 (Full-Bore)：向後推開 15 呎。\n  - 神射手彈 (Marksman)：擲出自然 20 時傷害骰改為三倍。\n  - 暮光彈 (Twilight)：體質豁免失敗則陷入 目盲［狀態］ 至下回合結束。\n• 槍枝改裝模組（左右雙弩各擇一不同改裝，短休可切換）：\n  - 破壞瞄準鏡 (Demolition Sights)：對物件／建築傷害加倍。\n  - 長程瞄準鏡 (Scoped Sights)：正常與最大射程各 +30 呎。\n  - 輕量化槍身 (Lightweight Frame)：彈藥 ≤3 發時移動速度 +15 呎。\n  - 戰術彈匣 (Tactician's Magazine)：彈藥為 0 裝填後首發必為強化射擊。",
+          legendary: "+3 命中與傷害。\n• 擴展充能 (Extended Empowerment)：強化射擊距離放寬至正常射程內（原為 10 呎）。\n• 新增改裝模組：\n  - 電容彈匣 (Capacitive Magazine)：施展法術或職業能力時擲 d20 ≥ 10 可回復至多 4 發彈藥。\n  - 幸運彈匣 (Lucky Magazine)：彈藥 ≤3 發時暴擊範圍 +1。\n  - 消音器 (Suppressor)：在處於 躲藏［狀態］ 射擊未命中時位置不暴露。"
         }
       }
     ];
 
+    let currentWeaponCategory = 'all';
+
     function renderWeapons(list) {
       const grid = document.getElementById('weaponGrid');
+      const countEl = document.getElementById('weaponResultCount');
+      if (countEl) {
+        countEl.textContent = `顯示 ${list.length} / ${weaponsData.length} 種武器`;
+      }
       grid.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state-card';
+        empty.innerHTML = `
+          <h3>🔍 找不到符合條件的武器</h3>
+          <p>請嘗試更改搜尋關鍵字或切換武器分類篩選。</p>
+          <button type="button" class="reset-filter-btn" onclick="resetWeaponFilters()">重設所有篩選</button>
+        `;
+        grid.appendChild(empty);
+        return;
+      }
+
       list.forEach(w => {
         const card = document.createElement('div');
         card.className = 'weapon-card';
         card.onclick = () => openModal(w);
+        const extBadge = w.isExtension
+          ? `<span class="badge-ext">${w.extensionTag}</span>`
+          : '';
         card.innerHTML = `
           <div class="weapon-card-header">
             <span class="weapon-card-title">${w.name}</span>
-            <span class="badge">${w.type.split(' ')[0]}</span>
+            <div class="badge-group">
+              <span class="badge">${w.type.split(' ')[0]}</span>
+              ${extBadge}
+            </div>
           </div>
           <div class="weapon-meta"><strong>相容熟練：</strong>${w.prof}</div>
-          <div style="font-size:0.85rem; color:#cbd5e1; white-space:pre-line;">${w.base.split('\n')[0]}</div>
+          <div class="weapon-base-preview">${w.base.split('\n')[0]}</div>
         `;
         grid.appendChild(card);
       });
@@ -1338,13 +1889,17 @@
 
     function openModal(w) {
       const body = document.getElementById('modalBody');
+      const extBanner = w.isExtension
+        ? `<div style="margin-bottom:0.75rem;"><span class="badge-ext">${w.extensionTag}</span></div>`
+        : '';
       body.innerHTML = `
-        <h2 style="color:var(--accent); margin-bottom:0.3rem;">${w.name}</h2>
+        <h2 id="modalTitle" style="color:var(--accent); margin-bottom:0.35rem; padding-right:2rem;">${w.name}</h2>
+        ${extBanner}
         <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">${w.type} | 熟練項需求: ${w.prof}</div>
-        
+
         <div class="rule-box" style="padding:1rem; margin-bottom:1rem;">
           <strong>基礎屬性 (Nonmagical)：</strong><br>
-          <span style="white-space:pre-line; font-size:0.9rem; color:#cbd5e1;">${w.base}</span>
+          <span style="white-space:pre-line; font-size:0.9rem; color:var(--text-body-soft);">${w.base}</span>
         </div>
 
         <div class="rarity-block">
@@ -1379,30 +1934,72 @@
       document.getElementById('weaponModal').classList.remove('active');
     }
 
+    function setWeaponCategory(cat, btnEl) {
+      currentWeaponCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const targetBtn = document.querySelector(`.cat-pill[data-cat="${cat}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+      filterWeapons();
+    }
+
+    function resetWeaponFilters() {
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      setWeaponCategory('all', null);
+    }
+
     function filterWeapons() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = weaponsData.filter(w => 
-        w.name.toLowerCase().includes(q) ||
-        w.prof.toLowerCase().includes(q) ||
-        w.type.toLowerCase().includes(q) ||
-        JSON.stringify(w.rarities).toLowerCase().includes(q)
-      );
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = weaponsData.filter(w => {
+        if (currentWeaponCategory === 'melee' && !w.type.includes('近戰')) return false;
+        if (currentWeaponCategory === 'ranged' && !w.type.includes('遠程')) return false;
+        if (currentWeaponCategory === 'official' && w.isExtension) return false;
+        if (!q) return true;
+        return (
+          w.name.toLowerCase().includes(q) ||
+          w.prof.toLowerCase().includes(q) ||
+          w.type.toLowerCase().includes(q) ||
+          w.base.toLowerCase().includes(q) ||
+          (w.extensionTag && w.extensionTag.toLowerCase().includes(q)) ||
+          JSON.stringify(w.rarities).toLowerCase().includes(q)
+        );
+      });
       renderWeapons(filtered);
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      event.target.classList.add('active');
+      const targetTab = document.getElementById('tab-' + tabId);
+      if (targetTab) targetTab.classList.add('active');
+      const activeBtn = btnEl || document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
     }
 
-    window.onclick = function(e) {
-      if (e.target == document.getElementById('weaponModal')) closeModal();
-    }
+    window.addEventListener('click', function (e) {
+      const modal = document.getElementById('weaponModal');
+      if (modal && e.target === modal) closeModal();
+    });
 
-    // 初始化渲染
-    renderWeapons(weaponsData);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('weaponModal');
+        if (modal && modal.classList.contains('active')) closeModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      try {
+        applyTheme(localStorage.getItem("dnd_mh_theme") || "light");
+      } catch (_) {
+        applyTheme("light");
+      }
+      renderWeapons(weaponsData);
+    });
   </script>
 </body>
 </html>
