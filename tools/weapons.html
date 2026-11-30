@@ -3,276 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>武器圖鑑與規則典籍 | D&amp;D × Monster Hunter</title>
+  <meta name="referrer" content="no-referrer">
+  <title>武器裝備與音符規則 | TRPG 跑團工具入口網</title>
+  <style id="portal-guard-style">html:not([data-portal-auth="ok"]) { visibility: hidden !important; background: #121214 !important; }</style>
   <script>
-    // 預先套用已儲存的明暗主題（與全站共用 dnd_mh_theme，預設明亮羊皮紙風，避免載入閃爍）
     (function () {
-      try {
-        const saved = localStorage.getItem("dnd_mh_theme") || "light";
-        if (saved === "light") {
-          document.documentElement.classList.remove("dark");
-          document.documentElement.classList.add("light-theme");
-        } else {
-          document.documentElement.classList.add("dark");
-          document.documentElement.classList.remove("light-theme");
+      const unlock = () => document.documentElement.setAttribute('data-portal-auth', 'ok');
+      const block = () => {
+        document.documentElement.setAttribute('data-portal-auth', 'ok');
+        const renderLock = () => {
+          document.body.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121214;color:#e2e8f0;padding:1.5rem;font-family:\'Segoe UI\',\'Noto Sans TC\',sans-serif;">' +
+            '<div style="max-width:420px;width:100%;background:#1e1e24;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+            '<div style="font-size:2.2rem;margin-bottom:0.75rem;color:#d4af37;">🔒</div>' +
+            '<h1 style="font-size:1.25rem;font-weight:700;color:#d4af37;margin-bottom:0.5rem;">需透過入口網站驗證存取</h1>' +
+            '<p style="font-size:0.875rem;color:#9ca3af;margin-bottom:1.25rem;">此工具頁面僅限團友登入入口網站後開啟，請返回入口網站完成 Google 帳號驗證。</p>' +
+            '<a href="../index.html" style="display:inline-block;padding:0.65rem 1.4rem;border-radius:8px;background:linear-gradient(90deg,#d4af37,#b8860b);color:#0a0a0c;font-weight:700;text-decoration:none;">返回跑團大廳登入</a>' +
+            '</div></div>';
+        };
+        if (document.body) renderLock();
+        else document.addEventListener('DOMContentLoaded', renderLock);
+      };
+
+      if (window.self === window.top) {
+        try { window.location.replace('../index.html'); } catch (_) {}
+        block();
+        return;
+      }
+
+      let verified = false;
+      const origin = window.location.origin;
+
+      window.addEventListener('message', function (event) {
+        if (origin !== 'null' && event.origin !== origin) return;
+        if (event.source !== window.parent) return;
+        if (event.data && event.data.type === 'portal:auth-ok') {
+          verified = true;
+          unlock();
+        } else if (event.data && event.data.type === 'portal:auth-denied') {
+          block();
         }
-      } catch (_) {}
+      });
+
+      const requestCheck = () => {
+        if (verified) return;
+        try {
+          window.parent.postMessage({ type: 'portal:auth-check' }, origin !== 'null' ? origin : '*');
+        } catch (_) {
+          block();
+        }
+      };
+
+      requestCheck();
+      document.addEventListener('DOMContentLoaded', requestCheck);
+      setTimeout(() => { if (!verified) block(); }, 2500);
+
+      window.navigatePortalTool = function (toolPath, fallbackHref) {
+        if (window.parent && window.parent !== window && origin !== 'null') {
+          window.parent.postMessage({ type: 'portal:navigate', tool: toolPath }, origin);
+          return false;
+        }
+        if (fallbackHref) window.location.href = fallbackHref;
+        return false;
+      };
     })();
   </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
     :root {
-      /* Dark Obsidian & Gold Theme */
-      --bg-main: #120f0d;
-      --bg-grad: radial-gradient(circle at top right, #231813 0%, #120f0d 65%);
-      --bg-header-grad: linear-gradient(180deg, #1f1713 0%, #120f0d 100%);
-      --bg-panel: #1d1714;
-      --bg-card: #1d1714;
-      --bg-card-hover: #261e1a;
-      --bg-inset: #15110e;
-      --bg-inset-alt: #191410;
-      --border-color: #4a3a2d;
-      --accent: #e5a93c;
-      --accent-hover: #f5be5e;
-      --crimson: #a82c20;
-      --text-main: #ebe2d3;
-      --text-heading: #faf3e1;
-      --text-body-soft: #d6cbb9;
-      --text-muted: #b3a492;
+      /* Dark Fantasy Obsidian & Metallic Gold Portal Theme */
+      --bg-main: #121214;
+      --bg-grad: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06) 0%, #121214 55%);
+      --bg-panel: #1e1e24;
+      --bg-card: #1e1e24;
+      --bg-card-hover: #25252d;
+      --bg-inset: #141418;
+      --bg-inset-alt: #18181c;
+      --border-color: rgba(212, 175, 55, 0.25);
+      --border-subtle: #2e2e3a;
+      --accent: #d4af37;
+      --accent-hover: #f3e5ab;
+      --accent-deep: #b8860b;
+      --text-main: #e2e8f0;
+      --text-heading: #f8fafc;
+      --text-body-soft: #cbd5e1;
+      --text-muted: #9ca3af;
 
-      --rarity-common: #a8b3c2;
+      --rarity-common: #cbd5e1;
       --rarity-uncommon: #4ade80;
       --rarity-rare: #60a5fa;
       --rarity-very-rare: #c084fc;
       --rarity-legendary: #fb923c;
 
       --status-tag: #fb7185;
-      --scroll-track: #16120f;
-      --scroll-thumb: #534031;
-    }
-
-    html.light-theme {
-      /* Light Parchment D&D 5e Monster Manual Theme */
-      --bg-main: #efe3c8;
-      --bg-grad: radial-gradient(circle at top center, #f7eed9 0%, #eadbc0 65%, #e3d0af 100%);
-      --bg-header-grad: linear-gradient(180deg, #f6ecd5 0%, #eadbc0 100%);
-      --bg-panel: #faf3e1;
-      --bg-card: #faf3e1;
-      --bg-card-hover: #f3e8ce;
-      --bg-inset: #f3e8ce;
-      --bg-inset-alt: #efe2c4;
-      --border-color: #cbb78e;
-      --accent: #822000;
-      --accent-hover: #a82c20;
-      --crimson: #822000;
-      --text-main: #261b14;
-      --text-heading: #261b14;
-      --text-body-soft: #3a2b20;
-      --text-muted: #614d3d;
-
-      --rarity-common: #57534e;
-      --rarity-uncommon: #15803d;
-      --rarity-rare: #1d4ed8;
-      --rarity-very-rare: #7e22ce;
-      --rarity-legendary: #c2410c;
-
-      --status-tag: #9f1239;
-      --scroll-track: #e8dab9;
-      --scroll-thumb: #bda478;
+      --scroll-track: #121214;
+      --scroll-thumb: #2e2e38;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Segoe UI', 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       background-color: var(--bg-main);
       background-image: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .font-serif-title {
-      font-family: 'Cinzel', 'Noto Serif TC', serif;
-      letter-spacing: 0.02em;
+      font-family: 'Cinzel', 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.03em;
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--scroll-track); }
     ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    /* ================= Unified 5-Page Top Portal Bar ================= */
-    .portal-header {
-      position: sticky;
+    /* ================= Page Hero Banner Card ================= */
+    .container { max-width: 1320px; margin: 1.25rem auto 3rem; padding: 0 1.25rem; }
+
+    .hero-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .hero-shimmer {
+      position: absolute;
       top: 0;
-      z-index: 900;
-      background-color: var(--bg-panel);
-      border-bottom: 3px solid var(--crimson);
-      padding: 0.65rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
     }
-    html.light-theme .portal-header {
-      box-shadow: 0 4px 14px rgba(92, 60, 20, 0.12);
-    }
-    .portal-brand {
+    .hero-top {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .portal-emblem {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 0.5rem;
-      background: linear-gradient(135deg, #d97706, #7f1d1d);
-      border: 1px solid rgba(251, 191, 36, 0.55);
+    .hero-icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #121214;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #fbbf24;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-    .portal-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #fbbf24;
-      line-height: 1.1;
-    }
-    html.light-theme .portal-title {
-      color: #822000;
-    }
-    .portal-subtitle {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 0.1rem;
-    }
-    .portal-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .portal-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.4rem 0.78rem;
-      border-radius: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      background-color: #261e1a;
-      color: #e7e5e4;
-      border: 1px solid #4a3a2d;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .portal-link:hover {
-      background-color: #322620;
-      border-color: rgba(245, 158, 11, 0.65);
-    }
-    .portal-link.portal-active {
-      background-color: #d97706;
-      color: #0c0a09;
-      border-color: #f59e0b;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
-    }
-    .portal-link.portal-theme-btn {
-      color: #fcd34d;
-    }
-    html.light-theme .portal-link {
-      background-color: #f3e8ce;
-      color: #2b1f17;
-      border-color: #cbb78e;
-    }
-    html.light-theme .portal-link:hover {
-      background-color: #e8d8b5;
-      border-color: #822000;
-    }
-    html.light-theme .portal-link.portal-active {
-      background-color: #d97706;
-      color: #1c1917;
-      border-color: #b45309;
-    }
-    html.light-theme .portal-link.portal-theme-btn {
-      color: #822000;
-    }
-
-    /* ================= Page Hero Header ================= */
-    .hero-header {
-      background: var(--bg-header-grad);
-      padding: 1.75rem 1.5rem 1.25rem;
-      border-bottom: 2px solid var(--border-color);
-      text-align: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .hero-header h1 {
       color: var(--accent);
-      font-size: 1.9rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
     }
     .hero-header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 820px;
-      margin: 0 auto;
+      font-size: 0.875rem;
     }
 
     .nav-tabs {
       display: flex;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-top: 1.35rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
     .nav-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.58rem 1.15rem;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.58rem 1.1rem;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       transition: all 0.2s ease;
     }
     .nav-tab:hover {
-      border-color: var(--accent);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--accent-hover);
       background: var(--bg-card-hover);
     }
     .nav-tab.active {
-      background: var(--accent);
-      color: #120f0d;
-      border-color: var(--accent);
-      box-shadow: 0 2px 10px rgba(229, 169, 60, 0.25);
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      color: #0a0a0c;
+      border-color: #d4af37;
+      font-weight: 700;
+      box-shadow: 0 3px 12px rgba(212, 175, 55, 0.28);
     }
-    html.light-theme .nav-tab.active {
-      background: linear-gradient(135deg, #991b1b, #7f1d1d);
-      color: #fef08a;
-      border-color: #b45309;
-      box-shadow: 0 2px 10px rgba(130, 32, 0, 0.25);
-    }
-
-    .container { max-width: 1300px; margin: 1.8rem auto 3rem; padding: 0 1.25rem; }
 
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
     /* Search & Filter */
     .filter-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
     }
     .filter-top-row {
       display: flex;
@@ -283,28 +233,19 @@
     .search-input {
       flex: 1;
       min-width: 260px;
-      padding: 0.75rem 1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      padding: 0.72rem 1rem;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
       color: var(--text-main);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .search-input::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .search-input::placeholder { color: #6b7280; }
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.22);
-    }
-    html.light-theme .search-input {
-      background: #fbf6e8;
-      border-color: #cbb78e;
-      color: #261b14;
-    }
-    html.light-theme .search-input:focus {
-      border-color: #822000;
-      box-shadow: 0 0 0 2px rgba(130, 32, 0, 0.16);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
     }
 
     .category-pills {
@@ -314,34 +255,30 @@
       gap: 0.5rem;
     }
     .cat-pill {
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      padding: 0.42rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
     }
     .cat-pill:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--accent-hover);
       background: var(--bg-card-hover);
     }
     .cat-pill.active {
-      background: var(--accent);
-      color: #120f0d;
+      background: #25252d;
+      color: var(--accent);
       border-color: var(--accent);
-    }
-    html.light-theme .cat-pill.active {
-      background: #822000;
-      color: #fffaf0;
-      border-color: #822000;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
     }
     .result-count {
       margin-left: auto;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -349,30 +286,24 @@
     /* Weapon Grid */
     .weapon-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.15rem;
     }
     .weapon-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-top: 3px solid var(--crimson);
-      border-radius: 10px;
+      border-top: 2px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
       padding: 1.2rem;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-    html.light-theme .weapon-card {
-      box-shadow: 0 3px 12px rgba(92, 60, 20, 0.1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
     .weapon-card:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
       background: var(--bg-card-hover);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    }
-    html.light-theme .weapon-card:hover {
-      box-shadow: 0 6px 18px rgba(130, 32, 0, 0.15);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     }
     .weapon-card-header {
       display: flex;
@@ -381,7 +312,7 @@
       gap: 0.5rem;
       margin-bottom: 0.5rem;
     }
-    .weapon-card-title { font-size: 1.15rem; font-weight: 700; color: var(--text-heading); }
+    .weapon-card-title { font-size: 1.1rem; font-weight: 700; color: var(--text-heading); }
     .badge-group {
       display: flex;
       flex-wrap: wrap;
@@ -390,66 +321,51 @@
       flex-shrink: 0;
     }
     .badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      background: #2b211b;
-      color: var(--accent);
-      border: 1px solid #594435;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--accent-hover);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       font-weight: 600;
       white-space: nowrap;
-    }
-    html.light-theme .badge {
-      background: #efe2c4;
-      color: #822000;
-      border-color: #c5ad80;
     }
     .badge-ext {
       font-size: 0.72rem;
       padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      background: rgba(168, 85, 247, 0.2);
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.18);
       color: #e9d5ff;
-      border: 1px solid rgba(192, 132, 252, 0.55);
+      border: 1px solid rgba(192, 132, 252, 0.45);
       font-weight: 700;
       white-space: nowrap;
     }
-    html.light-theme .badge-ext {
-      background: #f3e8ff;
-      color: #6b21a8;
-      border-color: #c084fc;
-    }
-    .weapon-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.65rem; }
-    .weapon-base-preview { font-size: 0.85rem; color: var(--text-body-soft); white-space: pre-line; }
+    .weapon-meta { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .weapon-base-preview { font-size: 0.84rem; color: var(--text-body-soft); white-space: pre-line; }
 
     .empty-state-card {
       grid-column: 1 / -1;
       text-align: center;
       padding: 2.5rem 1.5rem;
       background: var(--bg-card);
-      border: 1px dashed var(--border-color);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
       border-radius: 12px;
       color: var(--text-muted);
     }
     .empty-state-card h3 {
-      color: var(--text-heading);
+      color: var(--accent);
       margin-bottom: 0.5rem;
       font-size: 1.15rem;
     }
     .reset-filter-btn {
       margin-top: 1rem;
-      padding: 0.5rem 1.1rem;
+      padding: 0.55rem 1.2rem;
       border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #120f0d;
+      border: 1px solid #d4af37;
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      color: #0a0a0c;
       font-weight: 700;
       cursor: pointer;
-    }
-    html.light-theme .reset-filter-btn {
-      background: #822000;
-      color: #fffaf0;
-      border-color: #822000;
     }
 
     /* Modal / Detail View */
@@ -457,8 +373,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(10, 8, 6, 0.8);
-      backdrop-filter: blur(2px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -467,8 +383,8 @@
     .modal.active { display: flex; }
     .modal-content {
       background: var(--bg-card);
-      border: 2px solid var(--border-color);
-      border-top: 4px solid var(--crimson);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-top: 3px solid var(--accent);
       border-radius: 12px;
       max-width: 880px;
       width: 100%;
@@ -476,13 +392,7 @@
       overflow-y: auto;
       padding: 1.85rem;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-    html.light-theme .modal-content {
-      background: #faf3e1;
-      border-color: #cbb78e;
-      border-top-color: #822000;
-      box-shadow: 0 20px 50px rgba(58, 36, 12, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
     .close-btn {
       position: absolute;
@@ -502,12 +412,8 @@
       padding: 0.95rem 1.05rem;
       border-radius: 8px;
       background: var(--bg-inset);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-subtle);
       border-left: 4px solid var(--rarity-common);
-    }
-    html.light-theme .rarity-block {
-      background: #f3e8ce;
-      border-color: #d8c7a3;
     }
     .rarity-block.uncommon { border-left-color: var(--rarity-uncommon); }
     .rarity-block.rare { border-left-color: var(--rarity-rare); }
@@ -519,54 +425,53 @@
     .rule-box {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-top: 3px solid var(--crimson);
-      border-radius: 10px;
+      border-top: 2px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-    }
-    html.light-theme .rule-box {
-      box-shadow: 0 3px 12px rgba(92, 60, 20, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .rule-box h2 {
       color: var(--accent);
       margin-bottom: 1rem;
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.55rem;
+      font-size: 1.2rem;
     }
     .rule-box h3 { color: var(--text-heading); margin: 1.25rem 0 0.55rem; }
     .rule-box ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-    .rule-box li { margin-bottom: 0.45rem; }
+    .rule-box li { margin-bottom: 0.45rem; color: var(--text-body-soft); }
     .rule-box code {
       background: var(--bg-inset);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-hover);
       padding: 0.1rem 0.4rem;
       border-radius: 4px;
       font-size: 0.88em;
     }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-subtle); }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 0.85rem 0 1.2rem;
+      margin: 0;
       font-size: 0.9rem;
     }
     th, td {
-      border: 1px solid var(--border-color);
-      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.68rem 0.8rem;
       text-align: left;
     }
-    th { background: #16110e; color: var(--accent); font-weight: 700; }
-    tr:nth-child(even) { background: var(--bg-inset); }
-    html.light-theme th {
-      background: #822000;
-      color: #fffaf0;
-      border-color: #6b1a00;
+    th:last-child, td:last-child { border-right: none; }
+    th {
+      background: #18181c;
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
-    html.light-theme tr:nth-child(even) {
-      background: #f3e8ce;
-    }
+    tr:nth-child(even) { background: rgba(20, 20, 24, 0.65); }
+    tbody tr:hover { background: rgba(212, 175, 55, 0.06); }
 
     /* --- 狩獵笛音符專屬版面樣式 --- */
     .melody-mechanic-grid {
@@ -577,13 +482,9 @@
     }
     .mechanic-card {
       background: var(--bg-inset);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-    html.light-theme .mechanic-card {
-      background: #f3e8ce;
-      border-color: #cbb78e;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
     }
     .mechanic-card h4 {
       color: var(--accent);
@@ -606,46 +507,33 @@
     .note-tier-card {
       background: var(--bg-inset-alt);
       border-radius: 10px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-subtle);
       overflow: hidden;
     }
-    html.light-theme .note-tier-card {
-      background: #f6edd7;
-      border-color: #cbb78e;
-    }
     .note-tier-header {
-      padding: 0.75rem 1.2rem;
+      padding: 0.78rem 1.2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
-      background: #231b16;
-      border-bottom: 1px solid var(--border-color);
+      background: #22222a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    html.light-theme .note-tier-header {
-      background: #ede0c2;
-      border-bottom-color: #cbb78e;
-    }
-    .note-tier-header.common { border-left: 6px solid var(--rarity-common); }
-    .note-tier-header.uncommon { border-left: 6px solid var(--rarity-uncommon); }
-    .note-tier-header.rare { border-left: 6px solid var(--rarity-rare); }
-    .note-tier-header.very-rare { border-left: 6px solid var(--rarity-very-rare); }
-    .note-tier-header.legendary { border-left: 6px solid var(--rarity-legendary); }
+    .note-tier-header.common { border-left: 5px solid var(--rarity-common); }
+    .note-tier-header.uncommon { border-left: 5px solid var(--rarity-uncommon); }
+    .note-tier-header.rare { border-left: 5px solid var(--rarity-rare); }
+    .note-tier-header.very-rare { border-left: 5px solid var(--rarity-very-rare); }
+    .note-tier-header.legendary { border-left: 5px solid var(--rarity-legendary); }
 
     .chord-badge {
-      background: #2e241d;
-      color: var(--accent);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-hover);
       padding: 0.25rem 0.75rem;
-      border-radius: 20px;
+      border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      border: 1px solid #5c4738;
-    }
-    html.light-theme .chord-badge {
-      background: #faf3e1;
-      color: #822000;
-      border-color: #c5ad80;
+      border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
     .note-grid {
@@ -655,18 +543,14 @@
       padding: 1.15rem;
     }
     .note-item {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 0.9rem 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: border-color 0.2s, transform 0.2s;
-    }
-    html.light-theme .note-item {
-      background: #fbf6e8;
-      border-color: #d6c49e;
     }
     .note-item:hover {
       border-color: var(--accent);
@@ -695,19 +579,12 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .tag-attack { background: #451a1a; color: #f87171; border: 1px solid #7f1d1d; }
-    .tag-defense { background: #172554; color: #60a5fa; border: 1px solid #1e40af; }
-    .tag-speed { background: #143823; color: #4ade80; border: 1px solid #166534; }
-    .tag-element { background: #3b1d54; color: #c084fc; border: 1px solid #6b21a8; }
-    .tag-utility { background: #332614; color: #fbbf24; border: 1px solid #78350f; }
-    .tag-resist { background: #3f1828; color: #fb7185; border: 1px solid #9f1239; }
-
-    html.light-theme .tag-attack { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-    html.light-theme .tag-defense { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
-    html.light-theme .tag-speed { background: #dcfce7; color: #166534; border-color: #86efac; }
-    html.light-theme .tag-element { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
-    html.light-theme .tag-utility { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    html.light-theme .tag-resist { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .tag-attack { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .tag-defense { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .tag-speed { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .tag-element { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .tag-utility { background: rgba(212, 175, 55, 0.18); color: #f3e5ab; border: 1px solid rgba(212, 175, 55, 0.4); }
+    .tag-resist { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.4); }
 
     .note-desc {
       font-size: 0.88rem;
@@ -723,7 +600,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       margin-bottom: 1rem;
-      border-bottom: 2px solid var(--border-color);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 0.6rem;
     }
     .status-header-row h2 {
@@ -737,24 +614,18 @@
       gap: 0.45rem;
       padding: 0.55rem 1.05rem;
       border-radius: 8px;
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: #120f0d;
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      color: #0a0a0c;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
-      border: 1px solid #f59e0b;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+      border: 1px solid #d4af37;
+      box-shadow: 0 3px 12px rgba(212, 175, 55, 0.28);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
     .status-cta-btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.08);
-    }
-    html.light-theme .status-cta-btn {
-      background: linear-gradient(135deg, #991b1b, #7f1d1d);
-      color: #fef08a;
-      border-color: #b45309;
-      box-shadow: 0 3px 10px rgba(130, 32, 0, 0.25);
     }
     .status-grid {
       display: grid;
@@ -764,9 +635,9 @@
     }
     .status-item {
       background: var(--bg-inset);
-      border: 1px solid var(--border-color);
-      padding: 0.6rem 0.85rem;
-      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.62rem 0.9rem;
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -778,50 +649,34 @@
 
     @media (max-width: 640px) {
       .weapon-grid { grid-template-columns: 1fr; }
-      .hero-header h1 { font-size: 1.5rem; }
+      .hero-header h1 { font-size: 1.25rem; }
       .modal-content { padding: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 統一入口導覽列 (Unified 5-Page Top Portal Bar) ================= -->
-  <header class="portal-header">
-    <a href="index.html" class="portal-brand">
-      <div class="portal-emblem font-serif-title">MH</div>
-      <div>
-        <div class="portal-title font-serif-title">D&amp;D × MONSTER HUNTER</div>
-        <div class="portal-subtitle">Monster Manual &amp; Hunting Compendium</div>
-      </div>
-    </a>
-
-    <nav class="portal-nav" aria-label="主要導覽">
-      <a href="index.html" class="portal-link"><span>🏠</span> <span>首頁</span></a>
-      <a href="index.html?view=monsters" class="portal-link"><span>🐉</span> <span>魔物圖鑑</span></a>
-      <a href="compendium.html" class="portal-link"><span>🎒</span> <span>道具與商店圖鑑</span></a>
-      <a href="gatherer.html" class="portal-link"><span>🌿</span> <span>採集圖鑑</span></a>
-      <a href="weapons.html" aria-current="page" class="portal-link portal-active"><span>⚔️</span> <span>武器圖鑑</span></a>
-      <a href="status.html" class="portal-link"><span>🧪</span> <span>異常狀態速查</span></a>
-      <a href="index.html?view=encounters" class="portal-link"><span>🎲</span> <span>隨機遭遇</span></a>
-      <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="切換明亮羊皮紙模式 / 暗黑典籍模式" class="portal-link portal-theme-btn">
-        <span id="themeToggleIcon">🌙</span> <span id="themeToggleLabel">暗黑模式</span>
-      </button>
-    </nav>
-  </header>
-
-  <!-- ================= 頁面主標題與四子分頁 ================= -->
-  <section class="hero-header">
-    <h1 class="font-serif-title">⚔️ Monster Hunter 5e 武器與規則典籍</h1>
-    <p>包含 21 種 AGtMH 原書武器 + 1 種擴充變體、彈藥與攜帶量、狩獵笛音符、防具強化與狀態規則完整體系</p>
-    <div class="nav-tabs" role="tablist">
-      <button type="button" class="nav-tab active" data-tab="weapons" onclick="switchTab('weapons', this)">⚔️ 武器圖鑑</button>
-      <button type="button" class="nav-tab" data-tab="ammo-melodies" onclick="switchTab('ammo-melodies', this)">🏹 彈藥/塗層/音符</button>
-      <button type="button" class="nav-tab" data-tab="equipment" onclick="switchTab('equipment', this)">🛡️ 強化與同調規則</button>
-      <button type="button" class="nav-tab" data-tab="materials" onclick="switchTab('materials', this)">📜 素材與狀態附錄</button>
-    </div>
-  </section>
-
   <div class="container">
+
+    <!-- ================= 頁面主標題與四子分頁 ================= -->
+    <section class="hero-header">
+      <div class="hero-shimmer"></div>
+      <div class="hero-top">
+        <div class="hero-icon-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h1>武器裝備與音符規則</h1>
+          <p>包含 21 種 AGtMH 原書武器 + 1 種擴充變體、彈藥與攜帶量、狩獵笛音符、防具強化與狀態規則完整體系</p>
+        </div>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="weapons" onclick="switchTab('weapons', this)"><i class="fa-solid fa-khanda"></i> 武器圖鑑</button>
+        <button type="button" class="nav-tab" data-tab="ammo-melodies" onclick="switchTab('ammo-melodies', this)"><i class="fa-solid fa-music"></i> 彈藥/塗層/音符</button>
+        <button type="button" class="nav-tab" data-tab="equipment" onclick="switchTab('equipment', this)"><i class="fa-solid fa-hammer"></i> 強化與同調規則</button>
+        <button type="button" class="nav-tab" data-tab="materials" onclick="switchTab('materials', this)"><i class="fa-solid fa-scroll"></i> 素材與狀態附錄</button>
+      </div>
+    </section>
 
     <!-- TAB 1: 武器圖鑑 -->
     <section id="tab-weapons" class="tab-content active">
@@ -1442,7 +1297,7 @@
       <div class="rule-box">
         <div class="status-header-row">
           <h2>🛑 狀態術語對照表 (Conditions Index)</h2>
-          <a href="status.html" class="status-cta-btn">🧪 前往完整異常狀態速查典籍 ↗</a>
+          <a href="status.html" onclick="return window.navigatePortalTool('./tools/status.html', 'status.html')" class="status-cta-btn"><i class="fa-solid fa-skull-crossbones"></i> 前往完整異常狀態速查手冊 ↗</a>
         </div>
         <div class="status-grid">
           <div class="status-item"><span>力竭 (Exhaustion)</span><span class="status-badge">力竭［狀態］</span></div>
@@ -1509,24 +1364,13 @@
   </div>
 
   <script>
-    // ================= 明暗主題同步 (與全站共用 dnd_mh_theme) =================
-    function applyTheme(theme) {
-      const root = document.documentElement;
-      const isLight = theme === "light";
-      root.classList.toggle("light-theme", isLight);
-      root.classList.toggle("dark", !isLight);
-      const icon = document.getElementById("themeToggleIcon");
-      const label = document.getElementById("themeToggleLabel");
-      if (icon && label) {
-        icon.textContent = isLight ? "🌙" : "☀️";
-        label.textContent = isLight ? "暗黑模式" : "明亮模式";
-      }
-      try { localStorage.setItem("dnd_mh_theme", theme); } catch (_) {}
-    }
-
-    function toggleTheme() {
-      const isCurrentlyLight = document.documentElement.classList.contains("light-theme");
-      applyTheme(isCurrentlyLight ? "dark" : "light");
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // ================= 武器資料庫（依據 AGtMH Appendix B & Ch. 3 逐項校對） =================
@@ -1870,18 +1714,18 @@
         card.className = 'weapon-card';
         card.onclick = () => openModal(w);
         const extBadge = w.isExtension
-          ? `<span class="badge-ext">${w.extensionTag}</span>`
+          ? `<span class="badge-ext">${escapeHtml(w.extensionTag)}</span>`
           : '';
         card.innerHTML = `
           <div class="weapon-card-header">
-            <span class="weapon-card-title">${w.name}</span>
+            <span class="weapon-card-title">${escapeHtml(w.name)}</span>
             <div class="badge-group">
-              <span class="badge">${w.type.split(' ')[0]}</span>
+              <span class="badge">${escapeHtml(w.type.split(' ')[0])}</span>
               ${extBadge}
             </div>
           </div>
-          <div class="weapon-meta"><strong>相容熟練：</strong>${w.prof}</div>
-          <div class="weapon-base-preview">${w.base.split('\n')[0]}</div>
+          <div class="weapon-meta"><strong>相容熟練：</strong>${escapeHtml(w.prof)}</div>
+          <div class="weapon-base-preview">${escapeHtml(w.base.split('\n')[0])}</div>
         `;
         grid.appendChild(card);
       });
@@ -1890,41 +1734,41 @@
     function openModal(w) {
       const body = document.getElementById('modalBody');
       const extBanner = w.isExtension
-        ? `<div style="margin-bottom:0.75rem;"><span class="badge-ext">${w.extensionTag}</span></div>`
+        ? `<div style="margin-bottom:0.75rem;"><span class="badge-ext">${escapeHtml(w.extensionTag)}</span></div>`
         : '';
       body.innerHTML = `
-        <h2 id="modalTitle" style="color:var(--accent); margin-bottom:0.35rem; padding-right:2rem;">${w.name}</h2>
+        <h2 id="modalTitle" style="color:var(--accent); margin-bottom:0.35rem; padding-right:2rem;">${escapeHtml(w.name)}</h2>
         ${extBanner}
-        <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">${w.type} | 熟練項需求: ${w.prof}</div>
+        <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">${escapeHtml(w.type)} | 熟練項需求: ${escapeHtml(w.prof)}</div>
 
         <div class="rule-box" style="padding:1rem; margin-bottom:1rem;">
           <strong>基礎屬性 (Nonmagical)：</strong><br>
-          <span style="white-space:pre-line; font-size:0.9rem; color:var(--text-body-soft);">${w.base}</span>
+          <span style="white-space:pre-line; font-size:0.9rem; color:var(--text-body-soft);">${escapeHtml(w.base)}</span>
         </div>
 
         <div class="rarity-block">
           <div class="rarity-title" style="color:var(--rarity-common)">常見 (Common)</div>
-          <div style="white-space:pre-line; font-size:0.9rem;">${w.rarities.common}</div>
+          <div style="white-space:pre-line; font-size:0.9rem;">${escapeHtml(w.rarities.common)}</div>
         </div>
 
         <div class="rarity-block uncommon">
           <div class="rarity-title" style="color:var(--rarity-uncommon)">非常見 (Uncommon)</div>
-          <div style="white-space:pre-line; font-size:0.9rem;">${w.rarities.uncommon}</div>
+          <div style="white-space:pre-line; font-size:0.9rem;">${escapeHtml(w.rarities.uncommon)}</div>
         </div>
 
         <div class="rarity-block rare">
           <div class="rarity-title" style="color:var(--rarity-rare)">稀有 (Rare)</div>
-          <div style="white-space:pre-line; font-size:0.9rem;">${w.rarities.rare}</div>
+          <div style="white-space:pre-line; font-size:0.9rem;">${escapeHtml(w.rarities.rare)}</div>
         </div>
 
         <div class="rarity-block very-rare">
           <div class="rarity-title" style="color:var(--rarity-very-rare)">非常稀有 (Very Rare)</div>
-          <div style="white-space:pre-line; font-size:0.9rem;">${w.rarities.veryRare}</div>
+          <div style="white-space:pre-line; font-size:0.9rem;">${escapeHtml(w.rarities.veryRare)}</div>
         </div>
 
         <div class="rarity-block legendary">
           <div class="rarity-title" style="color:var(--rarity-legendary)">傳說 (Legendary)</div>
-          <div style="white-space:pre-line; font-size:0.9rem;">${w.rarities.legendary}</div>
+          <div style="white-space:pre-line; font-size:0.9rem;">${escapeHtml(w.rarities.legendary)}</div>
         </div>
       `;
       document.getElementById('weaponModal').classList.add('active');
@@ -1993,11 +1837,6 @@
     });
 
     window.addEventListener('DOMContentLoaded', function () {
-      try {
-        applyTheme(localStorage.getItem("dnd_mh_theme") || "light");
-      } catch (_) {
-        applyTheme("light");
-      }
       renderWeapons(weaponsData);
     });
   </script>

@@ -3,105 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>地區資源採集助手 | D&amp;D × Monster Hunter</title>
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <meta name="referrer" content="no-referrer">
+    <title>地區資源採集助手 | TRPG 跑團工具入口網</title>
+    <style id="portal-guard-style">html:not([data-portal-auth="ok"]) { visibility: hidden !important; background: #121214 !important; }</style>
     <script>
-        // 預先套用已儲存的明暗主題（預設明亮羊皮紙 D&D 怪物圖鑑風，與全站共用 dnd_mh_theme）
         (function () {
-            try {
-                const saved = localStorage.getItem("dnd_mh_theme") || "light";
-                if (saved === "light") {
-                    document.documentElement.classList.remove("dark");
-                    document.documentElement.classList.add("light-theme");
-                } else {
-                    document.documentElement.classList.add("dark");
-                    document.documentElement.classList.remove("light-theme");
-                }
-            } catch (_) {}
-        })();
+            const unlock = () => document.documentElement.setAttribute('data-portal-auth', 'ok');
+            const block = () => {
+                document.documentElement.setAttribute('data-portal-auth', 'ok');
+                const renderLock = () => {
+                    document.body.innerHTML =
+                        '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121214;color:#e2e8f0;padding:1.5rem;font-family:\'Segoe UI\',\'Noto Sans TC\',sans-serif;">' +
+                        '<div style="max-width:420px;width:100%;background:#1e1e24;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+                        '<div style="font-size:2.2rem;margin-bottom:0.75rem;color:#d4af37;">🔒</div>' +
+                        '<h1 style="font-size:1.25rem;font-weight:700;color:#d4af37;margin-bottom:0.5rem;">需透過入口網站驗證存取</h1>' +
+                        '<p style="font-size:0.875rem;color:#9ca3af;margin-bottom:1.25rem;">此工具頁面僅限團友登入入口網站後開啟，請返回入口網站完成 Google 帳號驗證。</p>' +
+                        '<a href="../index.html" style="display:inline-block;padding:0.65rem 1.4rem;border-radius:8px;background:linear-gradient(90deg,#d4af37,#b8860b);color:#0a0a0c;font-weight:700;text-decoration:none;">返回跑團大廳登入</a>' +
+                        '</div></div>';
+                };
+                if (document.body) renderLock();
+                else document.addEventListener('DOMContentLoaded', renderLock);
+            };
 
+            if (window.self === window.top) {
+                try { window.location.replace('../index.html'); } catch (_) {}
+                block();
+                return;
+            }
+
+            let verified = false;
+            const origin = window.location.origin;
+
+            window.addEventListener('message', function (event) {
+                if (origin !== 'null' && event.origin !== origin) return;
+                if (event.source !== window.parent) return;
+                if (event.data && event.data.type === 'portal:auth-ok') {
+                    verified = true;
+                    unlock();
+                } else if (event.data && event.data.type === 'portal:auth-denied') {
+                    block();
+                }
+            });
+
+            const requestCheck = () => {
+                if (verified) return;
+                try {
+                    window.parent.postMessage({ type: 'portal:auth-check' }, origin !== 'null' ? origin : '*');
+                } catch (_) {
+                    block();
+                }
+            };
+
+            requestCheck();
+            document.addEventListener('DOMContentLoaded', requestCheck);
+            setTimeout(() => { if (!verified) block(); }, 2500);
+
+            window.navigatePortalTool = function (toolPath, fallbackHref) {
+                if (window.parent && window.parent !== window && origin !== 'null') {
+                    window.parent.postMessage({ type: 'portal:navigate', tool: toolPath }, origin);
+                    return false;
+                }
+                if (fallbackHref) window.location.href = fallbackHref;
+                return false;
+            };
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         mh: {
-                            bg: '#120f0d',
-                            panel: '#1d1714',
-                            card: '#261e1a',
-                            border: '#4a3a2d',
+                            bg: '#121214',
+                            sidebar: '#18181c',
+                            panel: '#1e1e24',
+                            card: '#25252d',
+                            border: '#2e2e3a',
                             gold: '#d4af37',
-                            amber: '#f59e0b',
-                            crimson: '#8c2318'
+                            goldHover: '#f3e5ab',
+                            amber: '#d4af37',
+                            crimson: '#991b1b'
                         }
                     }
                 }
             }
         };
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --mm-bg: #120f0d;
-            --mm-bg-grad: radial-gradient(circle at top right, #231813 0%, #120f0d 65%);
-            --mm-panel: #1d1714;
-            --mm-card: #241c18;
-            --mm-inset: #15110e;
-            --mm-border: #4a3a2d;
-            --mm-crimson: #a82c20;
-            --mm-brass: #c99d3b;
-            --mm-ink: #ebe2d3;
-            --mm-ink-muted: #b3a492;
-        }
-
-        html.light-theme {
-            --mm-bg: #efe3c8;
-            --mm-bg-grad: radial-gradient(circle at top center, #f7eed9 0%, #eadbc0 65%, #e3d0af 100%);
-            --mm-panel: #faf3e1;
-            --mm-card: #f3e8ce;
-            --mm-inset: #ede0c2;
-            --mm-border: #cbb78e;
-            --mm-crimson: #822000;
-            --mm-brass: #b8892c;
-            --mm-ink: #261b14;
-            --mm-ink-muted: #614d3d;
+            --mm-bg: #121214;
+            --mm-bg-grad: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06) 0%, #121214 55%);
+            --mm-panel: #1e1e24;
+            --mm-card: #25252d;
+            --mm-inset: #141418;
+            --mm-border: rgba(212, 175, 55, 0.25);
+            --mm-border-subtle: #2e2e3a;
+            --mm-gold: #d4af37;
+            --mm-gold-hover: #f3e5ab;
+            --mm-ink: #e2e8f0;
+            --mm-ink-muted: #9ca3af;
         }
 
         body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            font-family: 'Segoe UI', 'Inter', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--mm-bg);
             background-image: var(--mm-bg-grad);
             background-attachment: fixed;
             color: var(--mm-ink);
             min-height: 100vh;
-            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .font-serif-title, .font-cinzel {
-            font-family: 'Cinzel', 'Noto Serif TC', serif;
-            letter-spacing: 0.02em;
+            font-family: 'Cinzel', 'Noto Sans TC', sans-serif;
+            letter-spacing: 0.03em;
         }
 
-        /* ================= Unified 5-Page Top Portal Bar ================= */
-        .portal-header {
-            background-color: var(--mm-panel);
-            border-bottom: 3px solid var(--mm-crimson);
+        .gold-shimmer-bar {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
         }
-        html.light-theme .portal-header .portal-link {
-            background-color: #f3e8ce;
-            color: #2b1f17;
-            border-color: #cbb78e;
+
+        /* ================= Portal Obsidian & Gold Panel Overrides ================= */
+        .tome-panel,
+        .region-accordion,
+        .tome-modal-card {
+            background-color: #1e1e24 !important;
+            border-color: rgba(212, 175, 55, 0.26) !important;
         }
-        html.light-theme .portal-header .portal-link:hover {
-            background-color: #e8d8b5;
-            border-color: #822000;
+        .tome-inset,
+        .tome-subcard {
+            background-color: #18181c !important;
+            border-color: #2e2e3a !important;
         }
-        html.light-theme .portal-header .portal-subtitle {
-            color: #614d3d;
+        .tome-deep-inset,
+        .backpack-item-row {
+            background-color: #141418 !important;
+            border-color: #2e2e3a !important;
         }
-        html.light-theme .portal-header .portal-title {
-            color: #822000;
+        .tome-border {
+            border-color: rgba(255, 255, 255, 0.09) !important;
+        }
+        .tome-tab-bar {
+            background-color: #141418 !important;
+            border-color: #2e2e3a !important;
+        }
+        .tome-tab-active {
+            background: linear-gradient(90deg, #d4af37, #b8860b) !important;
+            color: #0a0a0c !important;
+            border-color: #d4af37 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28) !important;
+        }
+        .tome-tab-inactive {
+            color: #9ca3af !important;
+        }
+        .tome-tab-inactive:hover {
+            color: #f3e5ab !important;
+            background-color: rgba(255, 255, 255, 0.04) !important;
+        }
+        .tome-btn-secondary {
+            background-color: #25252d !important;
+            border-color: #363644 !important;
+            color: #e2e8f0 !important;
+        }
+        .tome-btn-secondary:hover {
+            border-color: rgba(212, 175, 55, 0.55) !important;
+            color: #f3e5ab !important;
+        }
+        .filter-pill-inactive {
+            background-color: #141418 !important;
+            border-color: #2e2e3a !important;
+            color: #9ca3af !important;
+        }
+        .filter-pill-inactive:hover {
+            border-color: rgba(212, 175, 55, 0.55) !important;
+            color: #f3e5ab !important;
+            background-color: #25252d !important;
+        }
+        .filter-pill-active {
+            background: linear-gradient(90deg, #d4af37, #b8860b) !important;
+            border-color: #d4af37 !important;
+            color: #0a0a0c !important;
+            font-weight: 700 !important;
+        }
+        select,
+        input[type="text"],
+        input[type="number"] {
+            background-color: #141418 !important;
+            border-color: #2e2e3a !important;
+            color: #e2e8f0 !important;
+        }
+        select:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #d4af37 !important;
+            outline: none !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18) !important;
         }
 
         /* ================= 手風琴與表格基礎樣式 ================= */
@@ -114,6 +216,29 @@
         }
         .accordion-header.open .arrow {
             transform: rotate(180deg);
+        }
+
+        .region-accordion > .accordion-header {
+            background-color: #1e1e24 !important;
+        }
+        .region-accordion > .accordion-header:hover {
+            background-color: #25252d !important;
+        }
+        .region-accordion > .accordion-header.open {
+            background-color: #25252d !important;
+            border-bottom-color: rgba(212, 175, 55, 0.35) !important;
+        }
+        .level-accordion-header {
+            background-color: #18181c !important;
+            border-color: #2e2e3a !important;
+        }
+        .level-accordion-header:hover {
+            background-color: #25252d !important;
+            border-color: rgba(212, 175, 55, 0.45) !important;
+        }
+        .level-accordion-header.open {
+            background-color: #25252d !important;
+            border-color: rgba(212, 175, 55, 0.6) !important;
         }
 
         .accordion-content {
@@ -130,28 +255,29 @@
         }
 
         .resource-table th, .resource-table td {
-            border: 1px solid #1e293b;
+            border: 1px solid #2e2e3a;
         }
         .resource-table th {
-            background-color: #111827;
+            background-color: #18181c;
+            color: #d4af37;
         }
 
         /* 採集高亮特效：金色流光脈衝 */
         .highlight-row {
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0.10) 100%) !important;
-            outline: 2px solid #f59e0b !important;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.26) 0%, rgba(212, 175, 55, 0.08) 100%) !important;
+            outline: 2px solid #d4af37 !important;
             outline-offset: -2px;
-            box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.32), 0 0 12px rgba(245, 158, 11, 0.25);
+            box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.28), 0 0 12px rgba(212, 175, 55, 0.22);
             animation: pulse-border 1.5s infinite ease-in-out;
             transition: all 0.25s ease;
         }
         .search-highlight {
-            background-color: rgba(99, 102, 241, 0.24) !important;
-            outline: 1px solid #818cf8 !important;
+            background-color: rgba(212, 175, 55, 0.16) !important;
+            outline: 1px solid rgba(212, 175, 55, 0.6) !important;
             outline-offset: -1px;
         }
         .highlight-text {
-            color: #fbbf24;
+            color: #f3e5ab;
             font-weight: 800;
             text-decoration: underline;
             text-underline-offset: 2px;
@@ -159,27 +285,27 @@
 
         /* ================= 卡片格 & 經典全寬表格 (雙檢視模式) ================= */
         .resource-card {
-            background-color: rgba(15, 23, 42, 0.72);
-            border: 1px solid #334155;
-            border-radius: 0.875rem;
+            background-color: #18181c;
+            border: 1px solid #2e2e3a;
+            border-radius: 0.75rem;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .resource-card:hover {
-            border-color: rgba(245, 158, 11, 0.55);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
         }
         .resource-card-header {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
-            border-bottom: 1px solid #334155;
+            background: linear-gradient(135deg, #25252d 0%, #18181c 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
             padding: 0.75rem 0.9rem;
         }
         .resource-card-dc {
-            background-color: rgba(245, 158, 11, 0.16);
-            border: 1px solid rgba(245, 158, 11, 0.5);
-            color: #fbbf24;
+            background-color: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #f3e5ab;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-weight: 800;
             font-size: 0.75rem;
@@ -192,25 +318,25 @@
             align-items: center;
             gap: 0.65rem;
             padding: 0.55rem 0.85rem;
-            border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             transition: background-color 0.15s ease;
         }
         .resource-card-item:last-child {
             border-bottom: none;
         }
         .resource-card-item:nth-child(even) {
-            background-color: rgba(30, 41, 59, 0.28);
+            background-color: rgba(255, 255, 255, 0.02);
         }
         .resource-card-item:hover {
-            background-color: rgba(245, 158, 11, 0.1);
+            background-color: rgba(212, 175, 55, 0.09);
         }
         .roll-badge {
             width: 1.55rem;
             height: 1.55rem;
             border-radius: 0.4rem;
-            background-color: rgba(30, 41, 59, 0.9);
-            border: 1px solid #475569;
-            color: #fbbf24;
+            background-color: #25252d;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #d4af37;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-weight: 800;
             font-size: 0.75rem;
@@ -223,9 +349,9 @@
         /* 經典全寬對照表 */
         .classic-table-wrap {
             overflow-x: auto;
-            border-radius: 0.875rem;
-            border: 1px solid #334155;
-            background-color: #0f172a;
+            border-radius: 0.75rem;
+            border: 1px solid #2e2e3a;
+            background-color: #141418;
         }
         .classic-resource-table {
             width: 100%;
@@ -235,8 +361,8 @@
         }
         .classic-resource-table th,
         .classic-resource-table td {
-            border-right: 1px solid #1e293b;
-            border-bottom: 1px solid #1e293b;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             vertical-align: top;
         }
         .classic-resource-table th:last-child,
@@ -247,11 +373,11 @@
             border-bottom: none;
         }
         .classic-resource-table thead th {
-            background-color: #111827;
-            color: #f1f5f9;
+            background-color: #18181c;
+            color: #f3e5ab;
             padding: 0.65rem 0.75rem;
             text-align: left;
-            border-bottom: 2px solid #334155;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
         }
         .classic-resource-table td {
             padding: 0.65rem 0.8rem;
@@ -260,10 +386,10 @@
             transition: background-color 0.15s ease;
         }
         .classic-resource-table tbody tr:nth-child(even) td {
-            background-color: rgba(30, 41, 59, 0.35);
+            background-color: rgba(255, 255, 255, 0.02);
         }
         .classic-resource-table tbody td.material-item-entry:hover {
-            background-color: rgba(245, 158, 11, 0.12);
+            background-color: rgba(212, 175, 55, 0.11);
         }
         .classic-resource-table th.sticky-col,
         .classic-resource-table td.sticky-col {
@@ -274,31 +400,31 @@
             width: 3.4rem;
             text-align: center;
             vertical-align: middle;
-            background-color: #111827;
-            border-right: 2px solid #334155;
+            background-color: #18181c;
+            border-right: 1px solid rgba(212, 175, 55, 0.3);
         }
         .classic-resource-table tbody tr:nth-child(even) td.sticky-col {
-            background-color: #162033;
+            background-color: #1c1c22;
         }
 
         /* 快速切換地形 Pill & 折疊地貌標籤 */
         .quick-terrain-pill {
-            background-color: rgba(15, 23, 42, 0.85);
-            border: 1px solid #334155;
+            background-color: #141418;
+            border: 1px solid #2e2e3a;
             color: #cbd5e1;
             transition: all 0.15s ease;
         }
         .quick-terrain-pill:hover {
-            border-color: #f59e0b;
-            color: #fde68a;
-            background-color: rgba(245, 158, 11, 0.12);
+            border-color: rgba(212, 175, 55, 0.6);
+            color: #f3e5ab;
+            background-color: #25252d;
         }
         .quick-terrain-pill.active {
-            background-color: #d97706;
-            border-color: #fbbf24;
-            color: #0c0a09;
+            background: linear-gradient(90deg, #d4af37, #b8860b);
+            border-color: #d4af37;
+            color: #0a0a0c;
             font-weight: 800;
-            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
         }
         details#biome-filter-details > summary {
             list-style: none;
@@ -310,15 +436,15 @@
             transform: rotate(180deg);
         }
         .fullwidth-btn-active {
-            background: linear-gradient(135deg, #d97706, #b45309) !important;
-            border-color: #fbbf24 !important;
-            color: #0c0a09 !important;
+            background: linear-gradient(90deg, #d4af37, #b8860b) !important;
+            border-color: #d4af37 !important;
+            color: #0a0a0c !important;
             font-weight: 800 !important;
         }
 
         @keyframes pulse-border {
-            0%, 100% { border-color: #f59e0b; }
-            50% { border-color: #fbbf24; }
+            0%, 100% { border-color: #d4af37; }
+            50% { border-color: #f3e5ab; }
         }
 
         /* 備用技能挽救面板：紅色緊急警告脈衝 */
@@ -328,7 +454,7 @@
         }
         .pulse-red-border {
             animation: pulse-red 1.8s infinite ease-in-out;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(136, 19, 55, 0.18) 100%) !important;
+            background: linear-gradient(180deg, rgba(30, 30, 36, 0.95) 0%, rgba(136, 19, 55, 0.2) 100%) !important;
         }
 
         /* 骰子晃動動畫 */
@@ -349,432 +475,38 @@
             animation: dice-shake 0.15s infinite;
         }
 
-        /* ================= Light Parchment D&D 5e Monster Manual 完整覆寫 ================= */
-        html.light-theme .page-hero-title {
-            background: none !important;
-            -webkit-text-fill-color: #822000 !important;
-            color: #822000 !important;
-        }
-        html.light-theme .page-hero-subtitle {
-            color: #574333 !important;
-        }
-        html.light-theme .page-hero-subtitle strong {
-            color: #261b14 !important;
-        }
-
-        /* 主要面板卡片 */
-        html.light-theme .tome-panel,
-        html.light-theme .region-accordion,
-        html.light-theme .tome-modal-card {
-            background-color: #faf3e1 !important;
-            border-color: #cbb78e !important;
-            color: #261b14 !important;
-            box-shadow: 0 4px 16px rgba(92, 60, 20, 0.12), inset 0 0 18px rgba(203, 183, 142, 0.18) !important;
-        }
-        html.light-theme .tome-inset,
-        html.light-theme .resource-table-container,
-        html.light-theme .tome-subcard {
-            background-color: #f3e8ce !important;
-            border-color: #cbb78e !important;
-            color: #261b14 !important;
-        }
-        html.light-theme .tome-deep-inset {
-            background-color: #ede0c2 !important;
-            border-color: #c5ad80 !important;
-            color: #261b14 !important;
-        }
-
-        /* 下拉選單與輸入框 */
-        html.light-theme select,
-        html.light-theme input[type="text"],
-        html.light-theme input[type="number"] {
-            background-color: #fffaf0 !important;
-            border-color: #bda478 !important;
-            color: #261b14 !important;
-        }
-        html.light-theme input::placeholder {
-            color: #7c6550 !important;
-        }
-
-        /* 按鈕與頁籤 */
-        html.light-theme .tome-tab-bar {
-            background-color: #ede0c2 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .tome-tab-active {
-            background: linear-gradient(135deg, #991b1b, #7f1d1d) !important;
-            color: #fef08a !important;
-            border-color: #b8892c !important;
-        }
-        html.light-theme .tome-tab-inactive {
-            color: #574333 !important;
-            background-color: transparent !important;
-        }
-        html.light-theme .tome-tab-inactive:hover {
-            color: #261b14 !important;
-            background-color: rgba(184, 137, 44, 0.14) !important;
-        }
-        html.light-theme .tome-btn-secondary {
-            background-color: #ede0c2 !important;
-            border-color: #bda478 !important;
-            color: #2b1f17 !important;
-        }
-        html.light-theme .tome-btn-secondary:hover {
-            background-color: #e4d2ac !important;
-            border-color: #822000 !important;
-        }
-
-        /* 手風琴標題 (地形 & 等級階) */
-        html.light-theme .region-accordion > .accordion-header {
-            background-color: #faf3e1 !important;
-            border-bottom-color: #dfd0af !important;
-        }
-        html.light-theme .region-accordion > .accordion-header:hover {
-            background-color: #f3e8ce !important;
-        }
-        html.light-theme .region-accordion > .accordion-header.open {
-            background-color: #efe1c1 !important;
-            border-bottom-color: #822000 !important;
-        }
-        html.light-theme .level-accordion-header {
-            background-color: #efe2c4 !important;
-            border-color: #c9b283 !important;
-        }
-        html.light-theme .level-accordion-header:hover {
-            background-color: #e6d5af !important;
-        }
-        html.light-theme .level-accordion-header.open {
-            background-color: #822000 !important;
-            border-color: #822000 !important;
-        }
-        html.light-theme .level-accordion-header.open h3,
-        html.light-theme .level-accordion-header.open svg {
-            color: #fef3c7 !important;
-        }
-        html.light-theme .level-accordion-header h3 {
-            color: #7a1c0c !important;
-        }
-
-        /* 資源表格 Light Parchment */
-        html.light-theme .resource-table {
-            background-color: #fffdf7 !important;
-        }
-        html.light-theme .resource-table th {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #9e3d1e !important;
-        }
-        html.light-theme .resource-table td {
-            border-color: #d8c6a1 !important;
-            color: #261b14 !important;
-        }
-        html.light-theme .resource-table tbody tr:nth-child(even) {
-            background-color: #f7efe0 !important;
-        }
-        html.light-theme .resource-table tbody tr:hover {
-            background-color: #efe0be !important;
-        }
-        html.light-theme .resource-table td:first-child {
-            background-color: #f0e3c6 !important;
-            color: #7a1c0c !important;
-        }
-        html.light-theme .resource-table-container h4 {
-            color: #822000 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .highlight-row {
-            background: linear-gradient(90deg, rgba(217, 119, 6, 0.30) 0%, rgba(245, 158, 11, 0.14) 100%) !important;
-            outline: 2px solid #b45309 !important;
-            outline-offset: -2px;
-            box-shadow: inset 0 0 12px rgba(180, 83, 9, 0.25) !important;
-        }
-        html.light-theme .search-highlight {
-            background-color: #fef3c7 !important;
-            outline: 1px solid #d97706 !important;
-            outline-offset: -1px;
-        }
-        html.light-theme .highlight-text {
-            color: #9a3412 !important;
-            background-color: #fde68a;
-            padding: 0 2px;
-            border-radius: 3px;
-            text-decoration: none;
-        }
-
-        /* Light Parchment 卡片格與經典表格 */
-        html.light-theme .resource-card {
-            background-color: #fffdf7 !important;
-            border-color: #cbb78e !important;
-            box-shadow: 0 2px 8px rgba(92, 60, 20, 0.08);
-        }
-        html.light-theme .resource-card:hover {
-            border-color: #822000 !important;
-            box-shadow: 0 6px 16px rgba(130, 32, 0, 0.12);
-        }
-        html.light-theme .resource-card-header {
-            background: linear-gradient(135deg, #f3e6ca 0%, #ead8b3 100%) !important;
-            border-bottom-color: #cbb78e !important;
-        }
-        html.light-theme .resource-card-title {
-            color: #822000 !important;
-        }
-        html.light-theme .resource-card-dc {
-            background-color: #822000 !important;
-            border-color: #b8892c !important;
-            color: #fef3c7 !important;
-        }
-        html.light-theme .resource-card-item {
-            border-bottom-color: #e6d7b9 !important;
-            color: #261b14 !important;
-        }
-        html.light-theme .resource-card-item:nth-child(even) {
-            background-color: #faf3e4 !important;
-        }
-        html.light-theme .resource-card-item:hover {
-            background-color: #f3e4c3 !important;
-        }
-        html.light-theme .roll-badge {
-            background-color: #ede0c2 !important;
-            border-color: #bda478 !important;
-            color: #822000 !important;
-        }
-        html.light-theme .item-cn {
-            color: #261b14 !important;
-        }
-        html.light-theme .item-en {
-            color: #6b5644 !important;
-        }
-
-        html.light-theme .classic-table-wrap {
-            border-color: #cbb78e !important;
-            background-color: #fffdf7 !important;
-        }
-        html.light-theme .classic-resource-table thead th {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #9e3d1e !important;
-            border-bottom-color: #b8892c !important;
-        }
-        html.light-theme .classic-resource-table thead th .classic-th-skill {
-            color: #fde68a !important;
-            opacity: 0.92;
-        }
-        html.light-theme .classic-resource-table thead th .resource-card-dc {
-            background-color: #fef3c7 !important;
-            border-color: #f59e0b !important;
-            color: #7c2d12 !important;
-        }
-        html.light-theme .classic-resource-table td {
-            border-color: #dfd0b1 !important;
-            color: #261b14 !important;
-            background-color: #fffdf7;
-        }
-        html.light-theme .classic-resource-table tbody tr:nth-child(even) td {
-            background-color: #f7efe0 !important;
-        }
-        html.light-theme .classic-resource-table tbody td.material-item-entry:hover {
-            background-color: #efe0be !important;
-        }
-        html.light-theme .classic-resource-table th.sticky-col {
-            background-color: #6b1a00 !important;
-            color: #fef3c7 !important;
-            border-right-color: #b8892c !important;
-        }
-        html.light-theme .classic-resource-table td.sticky-col {
-            background-color: #f0e3c6 !important;
-            color: #822000 !important;
-            border-right-color: #cbb78e !important;
-        }
-        html.light-theme .classic-resource-table tbody tr:nth-child(even) td.sticky-col {
-            background-color: #e8d8b5 !important;
-        }
-
-        html.light-theme .quick-terrain-pill {
-            background-color: #fffaf0 !important;
-            border-color: #cbb78e !important;
-            color: #3a2a1d !important;
-        }
-        html.light-theme .quick-terrain-pill:hover {
-            border-color: #822000 !important;
-            background-color: #f3e8ce !important;
-            color: #822000 !important;
-        }
-        html.light-theme .quick-terrain-pill.active {
-            background-color: #822000 !important;
-            border-color: #b8892c !important;
-            color: #fef3c7 !important;
-            box-shadow: 0 2px 8px rgba(130, 32, 0, 0.25);
-        }
-        html.light-theme .fullwidth-btn-active {
-            background: linear-gradient(135deg, #822000, #691900) !important;
-            border-color: #b8892c !important;
-            color: #fef3c7 !important;
-        }
-
-        /* 地貌過濾 Pills 與一般文字覆寫 */
-        html.light-theme .filter-pill-inactive {
-            background-color: #fffaf0 !important;
-            border-color: #cbb78e !important;
-            color: #4a3728 !important;
-        }
-        html.light-theme .filter-pill-inactive:hover {
-            border-color: #822000 !important;
-            background-color: #f3e8ce !important;
-        }
-        html.light-theme .filter-pill-active {
-            background-color: #822000 !important;
-            border-color: #b8892c !important;
-            color: #fef3c7 !important;
-        }
-        html.light-theme .biome-chip {
-            background-color: #ede0c2 !important;
-            border-color: #cbb78e !important;
-            color: #3a2a1d !important;
-        }
-        html.light-theme .dc-chip {
-            background-color: #ede0c2 !important;
-            border-color: #cbb78e !important;
-            color: #3a2a1d !important;
-        }
-        html.light-theme .trait-callout {
-            background-color: #fef3c7 !important;
-            border-color: #d97706 !important;
-            color: #78350f !important;
-        }
-        html.light-theme .extension-badge {
-            background-color: #f3e8ff !important;
-            border-color: #a855f7 !important;
-            color: #6b21a8 !important;
-        }
-        html.light-theme .pulse-red-border {
-            background: linear-gradient(180deg, #fff5f5 0%, #fee2e2 100%) !important;
-            color: #7f1d1d !important;
-        }
-
-        /* Light theme 文字色階層修正（確保高對比） */
-        html.light-theme .tome-text-primary { color: #261b14 !important; }
-        html.light-theme .tome-text-secondary { color: #4a3728 !important; }
-        html.light-theme .tome-text-muted { color: #614d3d !important; }
-        html.light-theme .tome-accent-title { color: #822000 !important; }
-        html.light-theme .tome-border { border-color: #cbb78e !important; }
-        html.light-theme .dice-box {
-            background-color: #fffaf0 !important;
-            border-color: #b8892c !important;
-            color: #822000 !important;
-        }
-        html.light-theme .sim-opt-inactive {
-            background-color: #fffaf0 !important;
-            border-color: #cbb78e !important;
-            color: #4a3728 !important;
-        }
-        html.light-theme .sim-opt-inactive:hover {
-            border-color: #822000 !important;
-            background-color: #f3e8ce !important;
-        }
-        html.light-theme .sim-opt-active {
-            background-color: #822000 !important;
-            border-color: #b8892c !important;
-            color: #fef3c7 !important;
-        }
-        html.light-theme .sim-opt-active span {
-            color: #fef3c7 !important;
-        }
-        html.light-theme .roll-mode-adv-active {
-            background-color: #dcfce7 !important;
-            border-color: #16a34a !important;
-            color: #14532d !important;
-        }
-        html.light-theme .roll-mode-dis-active {
-            background-color: #fee2e2 !important;
-            border-color: #dc2626 !important;
-            color: #7f1d1d !important;
-        }
-        html.light-theme .backpack-item-row {
-            background-color: #fffaf0 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme #backpack-toast {
-            color: #9a3412 !important;
-        }
-        html.light-theme .rules-skill-tag {
-            color: #822000 !important;
-            font-weight: 700;
-        }
-        html.light-theme .rules-tool-tag {
-            color: #7c2d12 !important;
-            font-weight: 600;
-        }
-        html.light-theme .rules-step-num {
-            background-color: #822000 !important;
-            color: #fef3c7 !important;
-        }
-
         /* 自訂滾動條 */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--mm-inset); }
-        ::-webkit-scrollbar-thumb { background: var(--mm-border); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--mm-crimson); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #121214; }
+        ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-    <!-- ================= 統一入口導覽列 (Unified 5-Page Top Portal Bar) ================= -->
-    <header class="portal-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-lg">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-600 to-red-900 flex items-center justify-center border border-amber-400/50 shadow">
-                <span class="font-serif-title font-extrabold text-white text-sm">MH</span>
-            </div>
-            <div>
-                <div class="portal-title font-serif-title font-bold text-base sm:text-lg tracking-wide text-amber-400 leading-none">
-                    D&amp;D × MONSTER HUNTER
+    <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 py-5 flex-1">
+        <!-- 頁面主標題橫幅卡片（與入口網站風格一致） -->
+        <section class="relative overflow-hidden bg-[#1e1e24] border border-[#d4af37]/30 rounded-xl p-5 sm:p-6 shadow-2xl mb-6">
+            <div class="gold-shimmer-bar absolute top-0 left-0 right-0"></div>
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-[#121214] border border-[#d4af37]/40 text-emerald-400 flex items-center justify-center text-lg shadow-lg shrink-0">
+                    <i class="fa-solid fa-compass"></i>
                 </div>
-                <div class="portal-subtitle text-[11px] text-stone-400 mt-0.5">Monster Manual &amp; Hunting Compendium</div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-[#d4af37] tracking-wide">
+                        地區資源採集助手
+                    </h1>
+                    <p class="text-gray-400 text-xs sm:text-sm mt-1 leading-relaxed">
+                        依 <strong class="text-gray-200">Amellwind's Guide to Monster Hunting</strong> 校對。整合 <strong class="text-gray-200">官方 AGtMH 標準採集流程（調查資源點／地形特性／資源上限追蹤）</strong>、<strong class="text-gray-200">九大地形複選地貌過濾</strong>，以及可選的 <strong class="text-gray-200">階梯式失敗下修挽救變體模式</strong>。
+                    </p>
+                </div>
             </div>
-        </a>
-
-        <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-            <a href="index.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🏠</span> <span>首頁</span>
-            </a>
-            <a href="index.html?view=monsters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🐉</span> <span>魔物圖鑑</span>
-            </a>
-            <a href="compendium.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🎒</span> <span>道具與商店圖鑑</span>
-            </a>
-            <a href="gatherer.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-stone-950 shadow transition flex items-center gap-1.5">
-                <span>🌿</span> <span>採集圖鑑</span>
-            </a>
-            <a href="weapons.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>⚔️</span> <span>武器圖鑑</span>
-            </a>
-            <a href="status.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🧪</span> <span>異常狀態速查</span>
-            </a>
-            <a href="index.html?view=encounters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🎲</span> <span>隨機遭遇</span>
-            </a>
-            <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="切換明亮羊皮紙模式 / 暗黑典籍模式"
-                class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-mh-card hover:bg-stone-800 text-amber-300 border border-mh-border hover:border-amber-500/60 transition flex items-center gap-1.5 shadow cursor-pointer">
-                <span id="themeToggleIcon">🌙</span> <span id="themeToggleLabel">暗黑模式</span>
-            </button>
-        </nav>
-    </header>
-
-    <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 py-6 flex-1">
-        <div class="text-center mb-6">
-            <h1 class="page-hero-title font-serif-title text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2 bg-gradient-to-r from-amber-400 via-amber-200 to-amber-400 bg-clip-text text-transparent">
-                🌿 地區資源採集助手
-            </h1>
-            <p class="page-hero-subtitle text-stone-400 text-xs sm:text-sm max-w-3xl mx-auto leading-relaxed">
-                依 <strong>Amellwind's Guide to Monster Hunting</strong> 校對。整合 <strong>官方 AGtMH 標準採集流程（調查資源點／地形特性／資源上限追蹤）</strong>、<strong>九大地形複選地貌過濾</strong>，以及可選的 <strong>階梯式失敗下修挽救變體模式</strong>。
-            </p>
-        </div>
+        </section>
 
         <!-- 雙欄配置：左側控制台(固定) / 右側頁籤切換內容 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            <div id="sim-sidebar-col" class="lg:col-span-4 space-y-5 lg:sticky lg:top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+
+            <div id="sim-sidebar-col" class="lg:col-span-4 space-y-5 lg:sticky lg:top-5 max-h-[calc(100vh-2.5rem)] overflow-y-auto pr-1">
                 
                 <!-- 模擬控制面板 -->
                 <div class="tome-panel bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-md">
@@ -3263,26 +2995,6 @@
             if (lower.includes('plant') || lower.includes('植')) return 'plant';
             return 'unknown';
         }
-
-        // ================= 全站明暗主題同步 (dnd_mh_theme) =================
-        function applyTheme(theme) {
-            const root = document.documentElement;
-            const isLight = theme === 'light';
-            root.classList.toggle('light-theme', isLight);
-            root.classList.toggle('dark', !isLight);
-            const icon = document.getElementById('themeToggleIcon');
-            const label = document.getElementById('themeToggleLabel');
-            if (icon && label) {
-                icon.textContent = isLight ? '🌙' : '☀️';
-                label.textContent = isLight ? '暗黑模式' : '明亮模式';
-            }
-            try { localStorage.setItem('dnd_mh_theme', theme); } catch (_) {}
-        }
-
-        function toggleTheme() {
-            const isCurrentlyLight = document.documentElement.classList.contains('light-theme');
-            applyTheme(isCurrentlyLight ? 'dark' : 'light');
-        }
     </script>
 
     <script>
@@ -5263,11 +4975,6 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            try {
-                applyTheme(localStorage.getItem('dnd_mh_theme') || 'light');
-            } catch (_) {
-                applyTheme('light');
-            }
             initSimulator();
         });
     </script>

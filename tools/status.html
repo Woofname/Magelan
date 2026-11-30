@@ -3,35 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>異常狀態速查典籍 | D&D × Monster Hunter</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="referrer" content="no-referrer" />
+  <title>異常狀態速查手冊 | TRPG 跑團工具入口網</title>
+  <style id="portal-guard-style">html:not([data-portal-auth="ok"]) { visibility: hidden !important; background: #121214 !important; }</style>
   <script>
     (function () {
-      try {
-        const saved = localStorage.getItem("dnd_mh_theme") || "light";
-        if (saved === "light") {
-          document.documentElement.classList.remove("dark");
-          document.documentElement.classList.add("light-theme");
-        } else {
-          document.documentElement.classList.add("dark");
-          document.documentElement.classList.remove("light-theme");
-        }
-      } catch (_) {}
-    })();
+      const unlock = () => document.documentElement.setAttribute('data-portal-auth', 'ok');
+      const block = () => {
+        document.documentElement.setAttribute('data-portal-auth', 'ok');
+        const renderLock = () => {
+          document.body.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121214;color:#e2e8f0;padding:1.5rem;font-family:\'Segoe UI\',\'Noto Sans TC\',sans-serif;">' +
+            '<div style="max-width:420px;width:100%;background:#1e1e24;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+            '<div style="font-size:2.2rem;margin-bottom:0.75rem;color:#d4af37;">🔒</div>' +
+            '<h1 style="font-size:1.25rem;font-weight:700;color:#d4af37;margin-bottom:0.5rem;">需透過入口網站驗證存取</h1>' +
+            '<p style="font-size:0.875rem;color:#9ca3af;margin-bottom:1.25rem;">此工具頁面僅限團友登入入口網站後開啟，請返回入口網站完成 Google 帳號驗證。</p>' +
+            '<a href="../index.html" style="display:inline-block;padding:0.65rem 1.4rem;border-radius:8px;background:linear-gradient(90deg,#d4af37,#b8860b);color:#0a0a0c;font-weight:700;text-decoration:none;">返回跑團大廳登入</a>' +
+            '</div></div>';
+        };
+        if (document.body) renderLock();
+        else document.addEventListener('DOMContentLoaded', renderLock);
+      };
 
+      if (window.self === window.top) {
+        try { window.location.replace('../index.html'); } catch (_) {}
+        block();
+        return;
+      }
+
+      let verified = false;
+      const origin = window.location.origin;
+
+      window.addEventListener('message', function (event) {
+        if (origin !== 'null' && event.origin !== origin) return;
+        if (event.source !== window.parent) return;
+        if (event.data && event.data.type === 'portal:auth-ok') {
+          verified = true;
+          unlock();
+        } else if (event.data && event.data.type === 'portal:auth-denied') {
+          block();
+        }
+      });
+
+      const requestCheck = () => {
+        if (verified) return;
+        try {
+          window.parent.postMessage({ type: 'portal:auth-check' }, origin !== 'null' ? origin : '*');
+        } catch (_) {
+          block();
+        }
+      };
+
+      requestCheck();
+      document.addEventListener('DOMContentLoaded', requestCheck);
+      setTimeout(() => { if (!verified) block(); }, 2500);
+
+      window.navigatePortalTool = function (toolPath, fallbackHref) {
+        if (window.parent && window.parent !== window && origin !== 'null') {
+          window.parent.postMessage({ type: 'portal:navigate', tool: toolPath }, origin);
+          return false;
+        }
+        if (fallbackHref) window.location.href = fallbackHref;
+        return false;
+      };
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
             mh: {
-              bg: '#120f0d',
-              panel: '#1d1714',
-              card: '#261e1a',
-              border: '#4a3a2d',
+              bg: '#121214',
+              sidebar: '#18181c',
+              panel: '#1e1e24',
+              card: '#25252d',
+              border: '#32323e',
               gold: '#d4af37',
+              goldHover: '#f3e5ab',
               amber: '#f59e0b',
-              crimson: '#8c2318'
+              crimson: '#991b1b'
             }
           }
         }
@@ -39,159 +93,110 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
     :root {
-      --mm-bg: #120f0d;
-      --mm-bg-grad: radial-gradient(circle at top right, #231813 0%, #120f0d 65%);
-      --mm-panel: #1d1714;
-      --mm-card: #241c18;
-      --mm-inset: #15110e;
-      --mm-border: #4a3a2d;
-      --mm-crimson: #a82c20;
-      --mm-brass: #c99d3b;
-      --mm-ink: #ebe2d3;
-      --mm-ink-muted: #b3a492;
-      --mm-card-bg: #221b17;
-      --mm-card-border: #4a3a2d;
-      --mm-card-ink: #ebe2d3;
-    }
-
-    html.light-theme {
-      --mm-bg: #efe3c8;
-      --mm-bg-grad: radial-gradient(circle at top center, #f7eed9 0%, #eadbc0 65%, #e3d0af 100%);
-      --mm-panel: #faf3e1;
-      --mm-card: #f5ebd4;
-      --mm-inset: #ede0c2;
-      --mm-border: #cbb78e;
-      --mm-crimson: #822000;
-      --mm-brass: #b8892c;
-      --mm-ink: #261b14;
-      --mm-ink-muted: #614d3d;
-      --mm-card-bg: #fbf6e8;
-      --mm-card-border: #c9b283;
-      --mm-card-ink: #231912;
+      --mm-bg: #121214;
+      --mm-bg-grad: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06) 0%, #121214 55%);
+      --mm-panel: #1e1e24;
+      --mm-card: #1e1e24;
+      --mm-inset: #141418;
+      --mm-surface: #25252d;
+      --mm-border: rgba(212, 175, 55, 0.25);
+      --mm-border-subtle: #2e2e3a;
+      --mm-gold: #d4af37;
+      --mm-gold-hover: #f3e5ab;
+      --mm-ink: #e2e8f0;
+      --mm-ink-muted: #9ca3af;
+      --mm-card-bg: #1e1e24;
+      --mm-card-border: rgba(212, 175, 55, 0.24);
+      --mm-card-ink: #e2e8f0;
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-family: 'Segoe UI', 'Inter', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--mm-bg);
       background-image: var(--mm-bg-grad);
       background-attachment: fixed;
       color: var(--mm-ink);
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .font-serif-title, .font-cinzel {
-      font-family: 'Cinzel', 'Noto Serif TC', serif;
-      letter-spacing: 0.02em;
+      font-family: 'Cinzel', 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.03em;
     }
 
-    /* Unified Portal Header */
-    .portal-header {
-      background-color: var(--mm-panel);
-      border-bottom: 3px solid var(--mm-crimson);
-    }
-    html.light-theme .portal-header .portal-link {
-      background-color: #f3e8ce;
-      color: #2b1f17;
-      border-color: #cbb78e;
-    }
-    html.light-theme .portal-header .portal-link:hover {
-      background-color: #e8d8b5;
-      border-color: #822000;
-    }
-    html.light-theme .portal-header .portal-subtitle {
-      color: #614d3d;
-    }
-    html.light-theme .portal-header .portal-title {
-      color: #822000;
+    .gold-shimmer-bar {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
     }
 
     /* Status Cards & Surfaces */
     .tome-surface {
       background-color: var(--mm-panel);
       border: 1px solid var(--mm-border);
+      position: relative;
+      overflow: hidden;
     }
     .status-card {
       background-color: var(--mm-card-bg);
       border: 1px solid var(--mm-card-border);
       color: var(--mm-card-ink);
       position: relative;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    html.light-theme .status-card {
-      box-shadow: 0 4px 14px rgba(92, 60, 20, 0.12), inset 0 0 18px rgba(203, 183, 142, 0.18);
+    .status-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .corner-ornament {
       position: absolute;
-      width: 10px;
-      height: 10px;
-      border-color: var(--mm-brass);
+      width: 9px;
+      height: 9px;
+      border-color: rgba(212, 175, 55, 0.45);
       pointer-events: none;
-      opacity: 0.65;
     }
-    .corner-tl { top: 5px; left: 5px; border-top: 2px solid; border-left: 2px solid; }
-    .corner-tr { top: 5px; right: 5px; border-top: 2px solid; border-right: 2px solid; }
-    .corner-bl { bottom: 5px; left: 5px; border-bottom: 2px solid; border-left: 2px solid; }
-    .corner-br { bottom: 5px; right: 5px; border-bottom: 2px solid; border-right: 2px solid; }
+    .corner-tl { top: 5px; left: 5px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .corner-tr { top: 5px; right: 5px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .corner-bl { bottom: 5px; left: 5px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .corner-br { bottom: 5px; right: 5px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
 
-    /* Keyword Badges — Dark & Light */
+    /* Keyword Badges */
     .kw-advantage {
-      background: rgba(22, 163, 74, 0.22);
-      color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.5);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 700;
       display: inline-block;
     }
     .kw-disadvantage {
-      background: rgba(220, 38, 38, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.45);
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 700;
       display: inline-block;
     }
     .kw-highlight {
-      background: rgba(217, 119, 6, 0.25);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(212, 175, 55, 0.2);
+      color: #f3e5ab;
+      border: 1px solid rgba(212, 175, 55, 0.5);
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 700;
       display: inline-block;
     }
     .kw-strong {
-      color: #f7d58b;
-      background: rgba(212, 175, 55, 0.14);
+      color: #f3e5ab;
+      background: rgba(212, 175, 55, 0.12);
       padding: 0 5px;
       border-radius: 4px;
       font-weight: 700;
-    }
-
-    html.light-theme .kw-advantage {
-      background: #dcfce7;
-      color: #14532d;
-      border-color: #86efac;
-    }
-    html.light-theme .kw-disadvantage {
-      background: #fee2e2;
-      color: #7f1d1d;
-      border-color: #fca5a5;
-    }
-    html.light-theme .kw-highlight {
-      background: #fef3c7;
-      color: #78350f;
-      border-color: #f59e0b;
-    }
-    html.light-theme .kw-strong {
-      color: #7a1c0c;
-      background: rgba(184, 137, 44, 0.22);
     }
 
     .wax-tab {
@@ -200,112 +205,74 @@
       color: var(--mm-ink-muted);
     }
     .wax-tab:hover {
-      color: var(--mm-ink);
+      color: var(--mm-gold-hover);
+      background-color: rgba(255, 255, 255, 0.04);
     }
     .wax-tab.active {
-      background: linear-gradient(135deg, #991b1b, #7f1d1d);
-      color: #fef08a !important;
-      border-color: #f59e0b;
-      box-shadow: 0 2px 10px rgba(130, 32, 0, 0.3);
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      color: #0a0a0c !important;
+      border-color: #d4af37;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
     }
 
     .input-tome {
       background-color: var(--mm-inset);
-      border: 1px solid var(--mm-border);
+      border: 1px solid var(--mm-border-subtle);
       color: var(--mm-ink);
     }
     .input-tome::placeholder {
-      color: var(--mm-ink-muted);
-      opacity: 0.75;
+      color: #6b7280;
+    }
+    .input-tome:focus {
+      border-color: var(--mm-gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
     }
 
-    html.light-theme .table-head-tome {
-      background-color: #822000;
-      color: #fffaf0;
-    }
     .table-head-tome {
-      background-color: #16120f;
-      color: #f3d289;
+      background-color: #18181c;
+      color: #d4af37;
     }
-
-    .table-row-even { background-color: var(--mm-card-bg); }
-    .table-row-odd { background-color: var(--mm-inset); }
-    html.light-theme .table-row-odd { background-color: #f3e8ce; }
+    .table-row-even { background-color: #1e1e24; }
+    .table-row-odd { background-color: #18181c; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: var(--mm-inset); }
-    ::-webkit-scrollbar-thumb { background: var(--mm-border); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--mm-crimson); }
+    ::-webkit-scrollbar-track { background: #121214; }
+    ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
   </style>
 </head>
-<body class="flex flex-col min-h-screen pb-12 antialiased">
+<body class="flex flex-col min-h-screen pb-10 antialiased">
 
-  <!-- ================= 統一入口導覽列 (Unified 5-Page Top Portal Bar) ================= -->
-  <header class="portal-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-lg">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-600 to-red-900 flex items-center justify-center border border-amber-400/50 shadow">
-        <span class="font-serif-title font-extrabold text-white text-sm">MH</span>
-      </div>
-      <div>
-        <div class="portal-title font-serif-title font-bold text-base sm:text-lg tracking-wide text-amber-400 leading-none">
-          D&amp;D × MONSTER HUNTER
-        </div>
-        <div class="portal-subtitle text-[11px] text-stone-400 mt-0.5">Monster Manual &amp; Hunting Compendium</div>
-      </div>
-    </a>
-
-    <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-      <a href="index.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>🏠</span> <span>首頁</span>
-      </a>
-      <a href="index.html?view=monsters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>🐉</span> <span>魔物圖鑑</span>
-      </a>
-      <a href="compendium.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>🎒</span> <span>道具與商店圖鑑</span>
-      </a>
-      <a href="gatherer.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>🌿</span> <span>採集圖鑑</span>
-      </a>
-      <a href="weapons.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>⚔️</span> <span>武器圖鑑</span>
-      </a>
-      <a href="status.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-stone-950 shadow transition flex items-center gap-1.5">
-        <span>🧪</span> <span>異常狀態速查</span>
-      </a>
-      <a href="index.html?view=encounters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-        <span>🎲</span> <span>隨機遭遇</span>
-      </a>
-      <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="切換明亮羊皮紙模式 / 暗黑典籍模式"
-        class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-mh-card hover:bg-stone-800 text-amber-300 border border-mh-border hover:border-amber-500/60 transition flex items-center gap-1.5 shadow">
-        <span id="themeToggleIcon">🌙</span> <span id="themeToggleLabel">暗黑模式</span>
-      </button>
-    </nav>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-5 flex-1 w-full space-y-5">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-5 flex-1 w-full space-y-5">
 
     <!-- 標題與工具列 -->
-    <section class="tome-surface rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mm-border)] pb-4">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold font-cinzel text-[var(--mm-crimson)] dark:text-amber-300">
-            🧪 異常狀態速查典籍 (Conditions, Poisons &amp; Diseases)
-          </h1>
-          <p class="text-xs sm:text-sm text-[var(--mm-ink-muted)] mt-1">
-            完整收錄 <strong>Monster Hunter Monster Manual (p. 6)</strong> 全部 9 項官方魔物異常／疾病／毒素，以及 <strong>D&amp;D 2024</strong> 核心狀態規則。
-          </p>
+    <section class="tome-surface rounded-xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="gold-shimmer-bar absolute top-0 left-0 right-0"></div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#121214] border border-[#d4af37]/40 text-rose-400 flex items-center justify-center text-lg shadow-lg shrink-0">
+            <i class="fa-solid fa-skull-crossbones"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#d4af37] tracking-wide">
+              異常狀態速查手冊 <span class="text-xs sm:text-sm font-normal text-gray-400 ml-1">Conditions, Poisons &amp; Diseases</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">
+              完整收錄 <strong class="text-gray-200">Monster Hunter Monster Manual (p. 6)</strong> 全部 9 項官方魔物異常／疾病／毒素，以及 <strong class="text-gray-200">D&amp;D 2024</strong> 核心狀態規則。
+            </p>
+          </div>
         </div>
 
         <!-- 檢視切換：卡牌 / 清單 -->
-        <div class="flex border border-[var(--mm-border)] bg-[var(--mm-inset)] rounded-lg p-1 text-xs shrink-0">
-          <button onclick="setViewMode('cards')" id="view-cards-btn" class="px-3 py-1.5 rounded font-bold flex items-center gap-1.5 transition">
-            🎴 <span>卡牌模式</span>
+        <div class="flex border border-[#32323e] bg-[#141418] rounded-lg p-1 text-xs shrink-0">
+          <button type="button" onclick="setViewMode('cards')" id="view-cards-btn" class="px-3 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-table-cells-large"></i> <span>卡牌模式</span>
           </button>
-          <button onclick="setViewMode('table')" id="view-table-btn" class="px-3 py-1.5 rounded font-medium flex items-center gap-1.5 transition">
-            📜 <span>條列清單</span>
+          <button type="button" onclick="setViewMode('table')" id="view-table-btn" class="px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-list"></i> <span>條列清單</span>
           </button>
         </div>
       </div>
@@ -313,46 +280,50 @@
       <!-- 搜尋與分類篩選 -->
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div class="relative flex-1">
-          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-sm opacity-75">🔍</span>
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500 text-sm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
           <input type="text" id="search-input" placeholder="搜尋狀態中英文名稱或關鍵字（例：雷屬性、Carve DC、凍結、劣勢、敏捷）..."
-            class="input-tome w-full pl-9 pr-9 py-2.5 text-sm rounded-lg focus:outline-none focus:border-amber-500 transition"
+            class="input-tome w-full pl-10 pr-9 py-2.5 text-sm rounded-lg focus:outline-none transition"
             oninput="renderView()" />
-          <button id="clear-search-btn" type="button" onclick="clearSearch()"
-            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-xs opacity-70 hover:opacity-100">✕</button>
+          <button id="clear-search-btn" type="button" onclick="clearSearch()" aria-label="清除搜尋"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-gray-400 hover:text-[#d4af37]">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
         <div class="overflow-x-auto no-scrollbar">
-          <div class="inline-flex rounded-lg border border-[var(--mm-border)] bg-[var(--mm-inset)] p-1 text-xs font-semibold gap-1">
-            <button onclick="setCategory('all')" id="tab-all" class="wax-tab active px-3.5 py-2 rounded border border-transparent">
+          <div class="inline-flex rounded-lg border border-[#32323e] bg-[#141418] p-1 text-xs font-semibold gap-1">
+            <button type="button" onclick="setCategory('all')" id="tab-all" class="wax-tab active px-3.5 py-2 rounded-md border border-transparent">
               全部 (<span id="count-all">28</span>)
             </button>
-            <button onclick="setCategory('mh')" id="tab-mh" class="wax-tab px-3.5 py-2 rounded border border-transparent">
-              🍖 魔物獵人官方 (<span id="count-mh">9</span>)
+            <button type="button" onclick="setCategory('mh')" id="tab-mh" class="wax-tab px-3.5 py-2 rounded-md border border-transparent">
+              <i class="fa-solid fa-dragon mr-1 text-emerald-400"></i>魔物獵人官方 (<span id="count-mh">9</span>)
             </button>
-            <button onclick="setCategory('dnd2024')" id="tab-dnd2024" class="wax-tab px-3.5 py-2 rounded border border-transparent">
-              🐉 D&amp;D 2024 (<span id="count-dnd">19</span>)
+            <button type="button" onclick="setCategory('dnd2024')" id="tab-dnd2024" class="wax-tab px-3.5 py-2 rounded-md border border-transparent">
+              <i class="fa-solid fa-dice-d20 mr-1 text-rose-400"></i>D&amp;D 2024 (<span id="count-dnd">19</span>)
             </button>
           </div>
         </div>
       </div>
 
       <!-- 摘要統計列 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[var(--mm-ink-muted)]">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-gray-400">
         <div class="flex items-center gap-2 flex-wrap">
-          <span>✨ 符合條目：<strong id="match-count" class="text-sm font-mono text-[var(--mm-crimson)] dark:text-amber-300">28</strong> 項</span>
-          <span id="bookmarked-indicator" class="hidden px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-600 dark:text-amber-300 font-bold">
+          <span>符合條目：<strong id="match-count" class="text-sm font-mono text-[#d4af37]">28</strong> 項</span>
+          <span id="bookmarked-indicator" class="hidden px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f3e5ab] font-bold">
             ★ 已釘選 <span id="pin-count">0</span> 項
           </span>
-          <button id="clear-pins-btn" type="button" onclick="clearPins()" class="hidden underline hover:text-red-500 ml-1">
+          <button id="clear-pins-btn" type="button" onclick="clearPins()" class="hidden underline text-gray-400 hover:text-rose-400 ml-1">
             清除全部釘選
           </button>
         </div>
         <div class="flex items-center gap-4">
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-emerald-400"></span> 魔物獵人官方（MHMM p. 6）
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80 border border-emerald-300/60"></span> 魔物獵人官方（MHMM p. 6）
           </span>
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-800 border border-amber-400"></span> D&amp;D 2024 核心狀態
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80 border border-rose-300/60"></span> D&amp;D 2024 核心狀態
           </span>
         </div>
       </div>
@@ -363,34 +334,23 @@
 
   </main>
 
-  <footer class="mt-10 border-t border-[var(--mm-border)] tome-surface text-center py-5 text-xs px-4">
-    <p class="font-cinzel tracking-widest font-bold text-[var(--mm-crimson)] dark:text-amber-400 mb-1">
+  <footer class="mt-10 border-t border-[#d4af37]/20 bg-[#18181c] text-center py-5 text-xs px-4">
+    <p class="font-cinzel tracking-widest font-bold text-[#d4af37] mb-1">
       D&amp;D 5e / 2024 &amp; MONSTER HUNTER RULE COMPENDIUM
     </p>
-    <p class="text-[var(--mm-ink-muted)]">
+    <p class="text-gray-500">
       魔物獵人異常狀態已依據 Monster Hunter Monster Manual (p. 6) 完整校對核實。
     </p>
   </footer>
 
   <script>
-    // ================= 明暗主題同步 (與 index.html 共用 dnd_mh_theme) =================
-    function applyTheme(theme) {
-      const root = document.documentElement;
-      const isLight = theme === "light";
-      root.classList.toggle("light-theme", isLight);
-      root.classList.toggle("dark", !isLight);
-      const icon = document.getElementById("themeToggleIcon");
-      const label = document.getElementById("themeToggleLabel");
-      if (icon && label) {
-        icon.textContent = isLight ? "🌙" : "☀️";
-        label.textContent = isLight ? "暗黑模式" : "明亮模式";
-      }
-      try { localStorage.setItem("dnd_mh_theme", theme); } catch (_) {}
-    }
-
-    function toggleTheme() {
-      const isCurrentlyLight = document.documentElement.classList.contains("light-theme");
-      applyTheme(isCurrentlyLight ? "dark" : "light");
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // ================= 異常狀態核心資料（已對照 MHMM p. 6 逐條校對） =================
@@ -758,11 +718,11 @@
       const cardsBtn = document.getElementById('view-cards-btn');
       const tableBtn = document.getElementById('view-table-btn');
       if (mode === 'cards') {
-        cardsBtn.className = "px-3 py-1.5 rounded bg-amber-600 text-stone-950 font-bold flex items-center gap-1.5 transition shadow";
-        tableBtn.className = "px-3 py-1.5 rounded text-[var(--mm-ink-muted)] hover:text-[var(--mm-ink)] font-medium flex items-center gap-1.5 transition";
+        cardsBtn.className = "px-3 py-1.5 rounded-md bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-gray-950 font-bold flex items-center gap-1.5 transition shadow";
+        tableBtn.className = "px-3 py-1.5 rounded-md text-gray-400 hover:text-[#f3e5ab] font-medium flex items-center gap-1.5 transition";
       } else {
-        tableBtn.className = "px-3 py-1.5 rounded bg-amber-600 text-stone-950 font-bold flex items-center gap-1.5 transition shadow";
-        cardsBtn.className = "px-3 py-1.5 rounded text-[var(--mm-ink-muted)] hover:text-[var(--mm-ink)] font-medium flex items-center gap-1.5 transition";
+        tableBtn.className = "px-3 py-1.5 rounded-md bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-gray-950 font-bold flex items-center gap-1.5 transition shadow";
+        cardsBtn.className = "px-3 py-1.5 rounded-md text-gray-400 hover:text-[#f3e5ab] font-medium flex items-center gap-1.5 transition";
       }
       renderView();
     }
@@ -789,7 +749,7 @@
 
     function formatRuleText(text) {
       if (!text) return '';
-      return text.replace(/\*\*(.*?)\*\*/g, (_, p1) => {
+      return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, (_, p1) => {
         const trimmed = p1.trim();
         if (trimmed.includes('優勢')) return `<span class="kw-advantage">${p1}</span>`;
         if (trimmed.includes('劣勢') || trimmed.includes('失敗')) return `<span class="kw-disadvantage">${p1}</span>`;
@@ -862,43 +822,43 @@
         const isPinned = pinnedIds.has(item.id);
 
         const badgeBg = isMh
-          ? 'bg-emerald-900/90 text-emerald-100 border-emerald-500/60'
-          : 'bg-red-950/90 text-amber-100 border-amber-600/60';
+          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+          : 'bg-rose-950/70 text-rose-200 border-rose-500/40';
 
         const pinClass = isPinned
-          ? 'text-amber-500 font-bold scale-110'
-          : 'opacity-45 hover:opacity-100 hover:text-amber-500';
+          ? 'text-[#d4af37] font-bold scale-110'
+          : 'text-gray-500 hover:text-[#d4af37]';
 
         const formattedMechanics = item.mechanics.map(m => `
           <li class="flex items-start gap-2">
-            <span class="text-amber-600 dark:text-amber-400 font-bold text-sm mt-0.5 shrink-0">✦</span>
-            <span class="leading-relaxed text-sm">${formatRuleText(m)}</span>
+            <span class="text-[#d4af37] font-bold text-xs mt-1 shrink-0">✦</span>
+            <span class="leading-relaxed text-sm text-gray-300">${formatRuleText(m)}</span>
           </li>
         `).join('');
 
         return `
-          <article class="status-card rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${isPinned ? 'ring-2 ring-amber-500' : ''}">
+          <article class="status-card rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${isPinned ? 'ring-2 ring-[#d4af37]' : ''}">
             <div class="corner-ornament corner-tl"></div>
             <div class="corner-ornament corner-tr"></div>
             <div class="corner-ornament corner-bl"></div>
             <div class="corner-ornament corner-br"></div>
 
             <div>
-              <div class="flex items-start justify-between gap-2 border-b border-[var(--mm-border)] pb-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5 mb-3">
                 <div>
-                  <h3 class="text-base sm:text-lg font-bold font-cinzel tracking-wide">
-                    ${item.name}
+                  <h3 class="text-base sm:text-lg font-bold text-gray-100 tracking-wide">
+                    ${escapeHtml(item.name)}
                   </h3>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                     <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeBg}">
-                      ${item.categoryLabel}
+                      ${escapeHtml(item.categoryLabel)}
                     </span>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/15 text-[var(--mm-crimson)] dark:text-amber-200 border border-amber-500/40">
-                      ${item.type}
+                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#d4af37]/12 text-[#f3e5ab] border border-[#d4af37]/35">
+                      ${escapeHtml(item.type)}
                     </span>
                   </div>
                 </div>
-                <button type="button" onclick="togglePin('${item.id}', event)" class="${pinClass} text-2xl p-1 transition min-w-[36px] min-h-[36px] flex items-center justify-center" title="${isPinned ? '取消釘選' : '釘選至頂'}">
+                <button type="button" onclick="togglePin('${escapeHtml(item.id)}', event)" class="${pinClass} text-xl p-1 transition min-w-[36px] min-h-[36px] flex items-center justify-center" title="${isPinned ? '取消釘選' : '釘選至頂'}">
                   ${isPinned ? '★' : '☆'}
                 </button>
               </div>
@@ -919,29 +879,29 @@
         const isMh = item.category === 'mh';
         const isPinned = pinnedIds.has(item.id);
         const badgeBg = isMh
-          ? 'bg-emerald-900/90 text-emerald-100 border-emerald-500/60'
-          : 'bg-red-950/90 text-amber-100 border-amber-600/60';
+          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+          : 'bg-rose-950/70 text-rose-200 border-rose-500/40';
         const rowClass = idx % 2 === 0 ? 'table-row-even' : 'table-row-odd';
 
         const formattedMechanics = item.mechanics.map(m => `
           <li class="flex items-start gap-2">
-            <span class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1 shrink-0">✦</span>
-            <span class="leading-relaxed text-sm">${formatRuleText(m)}</span>
+            <span class="text-[#d4af37] font-bold text-xs mt-1 shrink-0">✦</span>
+            <span class="leading-relaxed text-sm text-gray-300">${formatRuleText(m)}</span>
           </li>
         `).join('');
 
         return `
-          <tr class="${rowClass} transition border-b border-[var(--mm-border)]">
+          <tr class="${rowClass} hover:bg-[#25252d] transition border-b border-white/10">
             <td class="px-2.5 py-3.5 text-center align-top w-10">
-              <button type="button" onclick="togglePin('${item.id}', event)" class="${isPinned ? 'text-amber-500' : 'opacity-45 hover:opacity-100'} text-xl hover:scale-110 transition">
+              <button type="button" onclick="togglePin('${escapeHtml(item.id)}', event)" class="${isPinned ? 'text-[#d4af37]' : 'text-gray-500 hover:text-[#d4af37]'} text-xl hover:scale-110 transition">
                 ${isPinned ? '★' : '☆'}
               </button>
             </td>
             <td class="px-3 py-3.5 align-top w-1/3 min-w-[165px]">
-              <div class="font-bold font-cinzel text-sm sm:text-base mb-1.5">${item.name}</div>
+              <div class="font-bold text-gray-100 text-sm sm:text-base mb-1.5">${escapeHtml(item.name)}</div>
               <div class="flex flex-wrap gap-1">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${badgeBg}">${item.categoryLabel}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/15 border border-amber-500/40">${item.type}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${badgeBg}">${escapeHtml(item.categoryLabel)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#d4af37]/12 text-[#f3e5ab] border border-[#d4af37]/35">${escapeHtml(item.type)}</span>
               </div>
             </td>
             <td class="px-3 py-3.5 align-top">
@@ -957,7 +917,7 @@
         <div class="status-card rounded-xl overflow-hidden shadow-xl">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-              <thead class="table-head-tome font-cinzel text-xs sm:text-sm border-b-2 border-amber-500/70">
+              <thead class="table-head-tome text-xs sm:text-sm border-b border-[#d4af37]/40">
                 <tr>
                   <th class="px-2.5 py-3 text-center w-10">★</th>
                   <th class="px-3 py-3 min-w-[165px] w-1/3 font-semibold">狀態名稱 / 類型</th>
@@ -974,11 +934,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      try {
-        applyTheme(localStorage.getItem("dnd_mh_theme") || "light");
-      } catch (_) {
-        applyTheme("light");
-      }
       // Support deep link query e.g. status.html?q=thunderblight
       const params = new URLSearchParams(window.location.search);
       const q = params.get('q');

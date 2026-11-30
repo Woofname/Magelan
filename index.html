@@ -3,21 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com data:; img-src 'self' https://lh3.googleusercontent.com https://*.googleusercontent.com data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com https://*.firebaseio.com; frame-src 'self' https://mageland-51e9f.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>TRPG 跑團工具入口網</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Clickjacking / 防止入口網站被第三方嵌入或自我巢狀載入 -->
+  <script>
+    if (window.self !== window.top) {
+      try {
+        window.top.location.replace(window.self.location.href);
+      } catch (_) {
+        document.documentElement.style.display = 'none';
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
     /* 暗黑奇幻風格客製化色彩與細節 */
     :root {
       --bg-main: #121214;
+      --bg-sidebar: #18181c;
       --bg-card: #1e1e24;
+      --bg-surface: #25252d;
       --gold-main: #d4af37;
       --gold-hover: #f3e5ab;
     }
     body {
       background-color: var(--bg-main);
       color: #e2e8f0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
     }
     /* iOS Iframe 捲動最佳化 */
     .iframe-container {
@@ -37,6 +51,19 @@
     .hover-gold:hover {
       color: var(--gold-hover);
     }
+    .menu-item {
+      border-left: 3px solid transparent;
+    }
+    .menu-item.active {
+      background-color: #25252d;
+      color: var(--gold-main);
+      border-left-color: var(--gold-main);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.2);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #121214; }
+    ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-main); }
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col overflow-hidden">
@@ -46,15 +73,15 @@
     <div class="max-w-md w-full bg-[#1e1e24] border border-gold/40 rounded-xl p-8 shadow-2xl text-center relative overflow-hidden">
       <!-- 奇幻裝飾圖騰風格頂條 -->
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
-      
+
       <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#121214] border border-gold text-[#d4af37] text-3xl shadow-lg">
-        <i class="fa-solid font-sharp fa-dice-d20"></i>
+        <i class="fa-solid fa-dice-d20"></i>
       </div>
-      
+
       <h1 class="text-2xl font-bold text-gold tracking-wide mb-2">TRPG 跑團大廳</h1>
       <p class="text-gray-400 text-sm mb-6">歡迎冒險者。本站為私密團友入口，需登入獲授權之 Google 帳號後存取。</p>
 
-      <button id="btn-login" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#f3e5ab] hover:to-[#d4af37] text-gray-950 font-bold rounded-lg shadow-lg flex items-center justify-center gap-3 transition-all duration-200 active:scale-95 min-h-[44px]">
+      <button id="btn-login" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#f3e5ab] hover:to-[#d4af37] text-gray-950 font-bold rounded-lg shadow-lg flex items-center justify-center gap-3 transition-all duration-200 active:scale-95 min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed">
         <i class="fa-brands fa-google text-lg"></i>
         <span>使用 Google 帳號登入</span>
       </button>
@@ -63,25 +90,28 @@
       <div id="auth-spinner" class="hidden mt-4 text-gold text-sm flex items-center justify-center gap-2">
         <i class="fa-solid fa-spinner fa-spin"></i> 正在驗證冒險者身分與白名單...
       </div>
+
+      <!-- 友善錯誤訊息區（取代不安全的原生 alert） -->
+      <div id="auth-error" role="alert" class="hidden mt-4 p-3 rounded-lg bg-red-950/60 border border-red-500/40 text-red-300 text-xs text-left leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- 2. 工作區主介面（預設隱藏，驗證通過後顯示） -->
+  <!-- 2. 工作區主介面（預設隱藏，驗證通過後才載入工具內容） -->
   <div id="app-workspace" class="hidden h-full w-full flex flex-col md:flex-row overflow-hidden">
-    
+
     <!-- 手機 / 平板端 頂部 Header -->
     <header class="md:hidden flex items-center justify-between px-4 py-3 bg-[#1e1e24] border-b border-gold/30 shrink-0">
       <div class="flex items-center gap-3">
-        <button id="btn-hamburger" onclick="toggleMobileSidebar(true)" class="p-2 text-gold hover:text-white rounded-lg focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <button id="btn-hamburger" type="button" onclick="toggleMobileSidebar(true)" aria-label="開啟選單" class="p-2 text-gold hover:text-white rounded-lg focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center">
           <i class="fa-solid fa-bars text-xl"></i>
         </button>
         <span class="font-bold text-gold tracking-wide">TRPG 工具庫</span>
       </div>
-      
+
       <!-- 使用者頭像/身分區 (Mobile) -->
       <div class="flex items-center gap-2">
-        <img id="user-avatar-mobile" class="w-8 h-8 rounded-full border border-gold" src="" alt="Avatar" />
-        <button onclick="handleLogout()" class="text-xs text-red-400 hover:text-red-300 p-2 min-h-[44px]">
+        <img id="user-avatar-mobile" class="w-8 h-8 rounded-full border border-gold bg-[#25252d] object-cover" src="" alt="Avatar" referrerpolicy="no-referrer" />
+        <button type="button" onclick="handleLogout()" title="登出" aria-label="登出" class="text-xs text-red-400 hover:text-red-300 p-2 min-h-[44px]">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
@@ -92,38 +122,38 @@
 
     <!-- 側邊欄 Sidebar (桌面端固定，手機端 Off-canvas Drawer) -->
     <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-64 bg-[#18181c] border-r border-gold/30 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
-      
+
       <!-- 側邊欄頂部 Logo -->
       <div class="p-5 border-b border-gold/20 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-dice-d20 text-gold text-2xl"></i>
           <span class="font-bold text-lg text-gold tracking-wider">跑團工作區</span>
         </div>
-        <button onclick="toggleMobileSidebar(false)" class="md:hidden text-gray-400 hover:text-white p-2 min-w-[44px] min-h-[44px]">
+        <button type="button" onclick="toggleMobileSidebar(false)" aria-label="關閉選單" class="md:hidden text-gray-400 hover:text-white p-2 min-w-[44px] min-h-[44px]">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
 
       <!-- 選單清單 -->
-      <nav class="flex-1 overflow-y-auto p-4 space-y-1.5" id="tools-menu">
+      <nav class="flex-1 overflow-y-auto p-4 space-y-1.5" id="tools-menu" aria-label="工具選單">
         <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">MH5e 規則與資料庫</div>
-        
-        <button onclick="loadTool('./tools/weapons.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg bg-[#25252d] text-gold hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px] active">
+
+        <button type="button" data-tool="./tools/weapons.html" onclick="loadTool('./tools/weapons.html', this)" class="menu-item active w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
           <i class="fa-solid fa-shield-halved w-5 text-center text-amber-400"></i>
           <span class="text-sm font-medium">武器裝備與音符規則</span>
         </button>
 
-        <button onclick="loadTool('./tools/gatherer.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
+        <button type="button" data-tool="./tools/gatherer.html" onclick="loadTool('./tools/gatherer.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
           <i class="fa-solid fa-compass w-5 text-center text-emerald-400"></i>
           <span class="text-sm font-medium">地區資源採集助手</span>
         </button>
 
-        <button onclick="loadTool('./tools/compendium.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
+        <button type="button" data-tool="./tools/compendium.html" onclick="loadTool('./tools/compendium.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
           <i class="fa-solid fa-book-bookmark w-5 text-center text-sky-400"></i>
-          <span class="text-sm font-medium">魔物獵人 D&D 資料百科</span>
+          <span class="text-sm font-medium">魔物獵人 D&amp;D 資料百科</span>
         </button>
 
-        <button onclick="loadTool('./tools/status.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
+        <button type="button" data-tool="./tools/status.html" onclick="loadTool('./tools/status.html', this)" class="menu-item w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-gray-300 hover:bg-[#25252d] hover:text-gold transition-colors active:bg-[#2a2a35] text-left min-h-[44px]">
           <i class="fa-solid fa-skull-crossbones w-5 text-center text-rose-400"></i>
           <span class="text-sm font-medium">異常狀態速查手冊</span>
         </button>
@@ -132,164 +162,396 @@
       <!-- 側邊欄底部：使用者資訊與登出 (Desktop) -->
       <div class="p-4 border-t border-gold/20 bg-[#121214] flex items-center justify-between">
         <div class="flex items-center gap-3 overflow-hidden">
-          <img id="user-avatar-desktop" class="w-9 h-9 rounded-full border border-gold shrink-0 bg-[#25252d]" src="" alt="Avatar" />
+          <img id="user-avatar-desktop" class="w-9 h-9 rounded-full border border-gold shrink-0 bg-[#25252d] object-cover" src="" alt="Avatar" referrerpolicy="no-referrer" />
           <div class="truncate">
             <div id="user-name" class="text-sm font-medium text-gray-200 truncate">冒險者</div>
-            <div id="user-email" class="text-xs text-gray-500 truncate">user@example.com</div>
+            <div id="user-email" class="text-xs text-gray-500 truncate">未登入</div>
           </div>
         </div>
-        <button onclick="handleLogout()" title="登出" class="text-gray-400 hover:text-red-400 p-2 rounded-lg transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <button type="button" onclick="handleLogout()" title="登出" aria-label="登出" class="text-gray-400 hover:text-red-400 p-2 rounded-lg transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center">
           <i class="fa-solid fa-right-from-bracket text-lg"></i>
         </button>
       </div>
     </aside>
 
-    <!-- 右側/下方的 Iframe 工具載入區域 -->
+    <!-- 右側/下方的 Iframe 工具載入區域（未驗證前預設為 about:blank，絕不預先載入工具頁） -->
     <main class="flex-1 h-full w-full bg-[#121214] relative iframe-container">
-      <iframe id="tool-viewport" class="w-full h-full border-none block" src="./tools/weapons.html" title="Tool Workspace"></iframe>
+      <div id="tool-loading" class="hidden absolute inset-0 z-10 flex items-center justify-center bg-[#121214]/80 backdrop-blur-sm pointer-events-none">
+        <div class="flex items-center gap-2.5 text-gold text-sm font-medium px-4 py-2.5 rounded-lg bg-[#1e1e24] border border-gold/30 shadow-xl">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span>正在載入工具模組...</span>
+        </div>
+      </div>
+      <iframe
+        id="tool-viewport"
+        class="w-full h-full border-none block bg-[#121214]"
+        src="about:blank"
+        title="Tool Workspace"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads"
+        allow="clipboard-write"
+        referrerpolicy="no-referrer"
+      ></iframe>
     </main>
   </div>
 
   <!-- Firebase Auth SDK (v10 Modular via CDN Script) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { 
-      getAuth, 
-      GoogleAuthProvider, 
-      signInWithPopup, 
-      signOut, 
-      onAuthStateChanged 
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-    // FIXME: 請替換為您的 Firebase 專案設定
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDMWmRswqGugxSUkMicYRcyx-FtowmUFXA",
-  authDomain: "mageland-51e9f.firebaseapp.com",
-  projectId: "mageland-51e9f",
-  storageBucket: "mageland-51e9f.firebasestorage.app",
-  messagingSenderId: "726252407889",
-  appId: "1:726252407889:web:6065fe68f3e54ee8fc3c70",
-  measurementId: "G-SZN7RBQR2T"
-};
+    // 注意：Firebase Web apiKey 屬公開識別碼，請務必於 Google Cloud Console 設定 HTTP Referrer 網域白名單限制
+    const firebaseConfig = {
+      apiKey: "AIzaSyDMWmRswqGugxSUkMicYRcyx-FtowmUFXA",
+      authDomain: "mageland-51e9f.firebaseapp.com",
+      projectId: "mageland-51e9f",
+      storageBucket: "mageland-51e9f.firebasestorage.app",
+      messagingSenderId: "726252407889",
+      appId: "1:726252407889:web:6065fe68f3e54ee8fc3c70",
+      measurementId: "G-SZN7RBQR2T"
+    };
 
-    // 初始化 Firebase
+    const ALLOWED_TOOLS = new Set([
+      './tools/weapons.html',
+      './tools/gatherer.html',
+      './tools/compendium.html',
+      './tools/status.html'
+    ]);
+
+    const DEFAULT_TOOL = './tools/weapons.html';
+    const FALLBACK_AVATAR = "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#25252d"/><circle cx="32" cy="24" r="11" fill="#d4af37"/><path d="M14 54c2-11 10-16 18-16s16 5 18 16" fill="#d4af37"/></svg>'
+    );
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    let isAuthenticated = false;
+    let activeToolUrl = DEFAULT_TOOL;
+
+    const loginGateway = document.getElementById('login-gateway');
+    const appWorkspace = document.getElementById('app-workspace');
+    const spinner = document.getElementById('auth-spinner');
+    const authError = document.getElementById('auth-error');
+    const btnLogin = document.getElementById('btn-login');
+    const iframe = document.getElementById('tool-viewport');
+    const toolLoading = document.getElementById('tool-loading');
+
+    function showAuthError(message) {
+      authError.textContent = message;
+      authError.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      authError.textContent = '';
+      authError.classList.add('hidden');
+    }
+
+    function setAvatarSafely(imgEl, photoURL) {
+      imgEl.onerror = () => { imgEl.src = FALLBACK_AVATAR; };
+      if (typeof photoURL === 'string' && photoURL) {
+        try {
+          const parsed = new URL(photoURL);
+          if (parsed.protocol === 'https:') {
+            imgEl.src = parsed.href;
+            return;
+          }
+        } catch (_) {}
+      }
+      imgEl.src = FALLBACK_AVATAR;
+    }
+
+    function mapAuthErrorMessage(code) {
+      switch (code) {
+        case 'auth/popup-closed-by-user':
+          return '登入視窗已關閉，請重新點擊按鈕進行登入。';
+        case 'auth/popup-blocked':
+          return '瀏覽器封鎖了登入彈出視窗，請允許此網站顯示彈出視窗後再試。';
+        case 'auth/network-request-failed':
+          return '網路連線異常，請確認網路狀態後再試。';
+        case 'auth/unauthorized-domain':
+          return '目前網域尚未加入 Firebase 授權網域清單，請聯繫管理員設定。';
+        case 'auth/too-many-requests':
+          return '登入嘗試次數過多，請稍候片刻再試。';
+        default:
+          return 'Google 登入未能完成，請稍後再試或聯繫團長協助。';
+      }
+    }
+
+    // 處理工具頁 iframe 與入口網之間的同源安全驗證與跨頁導覽
+    window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (!iframe || event.source !== iframe.contentWindow) return;
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+
+      if (data.type === 'portal:auth-check') {
+        if (isAuthenticated) {
+          event.source.postMessage({ type: 'portal:auth-ok' }, event.origin);
+        } else {
+          event.source.postMessage({ type: 'portal:auth-denied' }, event.origin);
+        }
+      } else if (data.type === 'portal:navigate' && typeof data.tool === 'string') {
+        if (!isAuthenticated) return;
+        const normalized = data.tool.startsWith('./tools/') ? data.tool : `./tools/${data.tool.replace(/^\.\//, '')}`;
+        if (ALLOWED_TOOLS.has(normalized)) {
+          const matchingBtn = document.querySelector(`.menu-item[data-tool="${normalized}"]`);
+          window.loadTool(normalized, matchingBtn);
+        }
+      }
+    });
+
+    iframe.addEventListener('load', () => {
+      toolLoading.classList.add('hidden');
+      if (isAuthenticated && iframe.contentWindow && window.location.origin !== 'null') {
+        try {
+          iframe.contentWindow.postMessage({ type: 'portal:auth-ok' }, window.location.origin);
+        } catch (_) {}
+      }
+    });
 
     // 處理 Google 登入
     window.handleGoogleLogin = async () => {
-      const spinner = document.getElementById('auth-spinner');
+      clearAuthError();
       try {
+        btnLogin.disabled = true;
         spinner.classList.remove('hidden');
         await signInWithPopup(auth, provider);
       } catch (error) {
-        console.error("Login Error:", error);
-        alert("Google 登入失敗：" + error.message);
+        console.error('Login Error:', error.code || error);
+        showAuthError(mapAuthErrorMessage(error.code));
         spinner.classList.add('hidden');
+        btnLogin.disabled = false;
       }
     };
 
     // 處理登出
-    window.handleLogout = () => {
-      signOut(auth).then(() => {
+    window.handleLogout = async () => {
+      isAuthenticated = false;
+      iframe.src = 'about:blank';
+      try {
+        await signOut(auth);
+      } finally {
         window.location.reload();
-      });
+      }
     };
+
+    function maskEmail(email) {
+      if (typeof email !== 'string' || !email.includes('@')) return '已驗證帳號';
+      const [local, domain] = email.trim().split('@');
+      if (!local || !domain) return '已驗證帳號';
+      const visible = local.length <= 2 ? local[0] : local.slice(0, Math.min(3, local.length - 1));
+      return `${visible}***@${domain}`;
+    }
+
+    function hexToBytes(hex) {
+      const bytes = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+      }
+      return bytes;
+    }
+
+    function bytesToHex(buffer) {
+      return Array.from(new Uint8Array(buffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function constantTimeHexEquals(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) {
+        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      }
+      return diff === 0;
+    }
 
     // 原生 Web Crypto API 計算 SHA-256 雜湊
     async function sha256(message) {
       const msgBuffer = new TextEncoder().encode(message);
       const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      return bytesToHex(hashBuffer);
     }
 
-    // 驗證使用者 Email 雜湊是否存在於 whitelist.json
+    // 原生 Web Crypto API 計算加鹽 PBKDF2-HMAC-SHA256
+    async function pbkdf2Sha256(message, saltHex, iterations) {
+      const encoder = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(message),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveBits']
+      );
+      const derivedBits = await crypto.subtle.deriveBits(
+        {
+          name: 'PBKDF2',
+          salt: hexToBytes(saltHex),
+          iterations,
+          hash: 'SHA-256'
+        },
+        baseKey,
+        256
+      );
+      return bytesToHex(derivedBits);
+    }
+
+    function hasMatchingHash(targetHex, hashList) {
+      let matched = false;
+      for (const candidate of hashList) {
+        if (constantTimeHexEquals(targetHex, candidate)) {
+          matched = true;
+        }
+      }
+      return matched;
+    }
+
+    // 驗證使用者 Email 加鹽 PBKDF2 雜湊是否存在於 whitelist.json
     async function verifyWhitelist(email) {
       try {
+        if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+          return false;
+        }
         const cleanEmail = email.trim().toLowerCase();
-        const emailHash = await sha256(cleanEmail);
 
-        // 讀取 whitelist.json（帶時間戳避免快取）
-        const response = await fetch('./whitelist.json?t=' + Date.now());
+        const response = await fetch('./whitelist.json?t=' + Date.now(), { cache: 'no-store' });
         if (!response.ok) {
           throw new Error('無法讀取白名單檔案');
         }
-        const whitelist = await response.json();
+        const data = await response.json();
 
-        return whitelist.includes(emailHash);
-      } catch (error) {
-        console.error("Whitelist Verification Error:", error);
+        if (
+          !data ||
+          typeof data !== 'object' ||
+          data.version !== 2 ||
+          data.kdf !== 'PBKDF2-HMAC-SHA256' ||
+          typeof data.iterations !== 'number' ||
+          !Number.isInteger(data.iterations) ||
+          data.iterations < 100000 ||
+          data.iterations > 2000000 ||
+          typeof data.salt !== 'string' ||
+          !/^[a-f0-9]{64}$/i.test(data.salt) ||
+          !Array.isArray(data.hashes)
+        ) {
+          throw new Error('白名單格式無效');
+        }
+
+        const saltHex = data.salt.toLowerCase();
+        const validHashes = data.hashes
+          .filter(item => typeof item === 'string' && /^[a-f0-9]{64}$/i.test(item.trim()))
+          .map(item => item.trim().toLowerCase());
+
+        const emailDerived = await pbkdf2Sha256(cleanEmail, saltHex, data.iterations);
+        if (hasMatchingHash(emailDerived, validHashes)) {
+          return true;
+        }
+
+        // 相容保留由舊版 SHA-256 升級加鹽保護的條目
+        if (Array.isArray(data.legacyHashes) && data.legacyHashes.length > 0) {
+          const validLegacy = data.legacyHashes
+            .filter(item => typeof item === 'string' && /^[a-f0-9]{64}$/i.test(item.trim()))
+            .map(item => item.trim().toLowerCase());
+          if (validLegacy.length > 0) {
+            const legacySha = await sha256(cleanEmail);
+            const legacyDerived = await pbkdf2Sha256(legacySha, saltHex, data.iterations);
+            if (hasMatchingHash(legacyDerived, validLegacy)) {
+              return true;
+            }
+          }
+        }
+
+        return false;
+      } catch (_) {
         return false;
       }
     }
 
+    // 切換小工具頁面（強制驗證登入狀態與 URL 白名單）
+    window.loadTool = function (url, buttonEl) {
+      if (!isAuthenticated) return;
+      if (!ALLOWED_TOOLS.has(url)) {
+        console.warn('Blocked attempt to load non-whitelisted tool URL:', url);
+        return;
+      }
+
+      activeToolUrl = url;
+      toolLoading.classList.remove('hidden');
+      iframe.src = url;
+
+      document.querySelectorAll('.menu-item').forEach(el => {
+        el.classList.remove('active');
+        el.classList.add('text-gray-300');
+      });
+
+      const targetBtn = buttonEl || document.querySelector(`.menu-item[data-tool="${url}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        targetBtn.classList.remove('text-gray-300');
+      }
+
+      toggleMobileSidebar(false);
+    };
+
     // 監聽 Firebase 登入身分狀態變更
     onAuthStateChanged(auth, async (user) => {
-      const loginGateway = document.getElementById('login-gateway');
-      const appWorkspace = document.getElementById('app-workspace');
-      const spinner = document.getElementById('auth-spinner');
-
       if (user) {
+        clearAuthError();
+        btnLogin.disabled = true;
         spinner.classList.remove('hidden');
-        const isAuthorized = await verifyWhitelist(user.email);
+
+        const isVerifiedEmail = user.emailVerified === true && Boolean(user.email);
+        const isAuthorized = isVerifiedEmail ? await verifyWhitelist(user.email) : false;
 
         if (isAuthorized) {
-          // 驗證成功：隱藏登入頁，顯示工作區
+          isAuthenticated = true;
           loginGateway.classList.add('hidden');
           appWorkspace.classList.remove('hidden');
 
-          // 更新使用者 UI 資訊
           document.getElementById('user-name').textContent = user.displayName || '冒險者';
-          document.getElementById('user-email').textContent = user.email;
-          if (user.photoURL) {
-            document.getElementById('user-avatar-desktop').src = user.photoURL;
-            document.getElementById('user-avatar-mobile').src = user.photoURL;
+          document.getElementById('user-email').textContent = maskEmail(user.email);
+          setAvatarSafely(document.getElementById('user-avatar-desktop'), user.photoURL);
+          setAvatarSafely(document.getElementById('user-avatar-mobile'), user.photoURL);
+
+          // 驗證通過後才首次載入預設工具頁
+          if (!iframe.getAttribute('src') || iframe.getAttribute('src') === 'about:blank') {
+            window.loadTool(activeToolUrl);
           }
         } else {
-          // 驗證失敗：跳出提示並強制登出
-          alert(`存取被拒：帳號 (${user.email}) 未在團友白名單中。`);
+          isAuthenticated = false;
+          iframe.src = 'about:blank';
+          const reason = !isVerifiedEmail
+            ? '您的 Google 帳號信箱尚未完成驗證，無法存取本站。'
+            : `存取被拒：帳號 (${maskEmail(user.email)}) 尚未列入團友白名單，請聯繫團長開通權限。`;
           await signOut(auth);
           loginGateway.classList.remove('hidden');
           appWorkspace.classList.add('hidden');
+          showAuthError(reason);
         }
       } else {
-        // 未登入狀態
+        isAuthenticated = false;
+        iframe.src = 'about:blank';
         loginGateway.classList.remove('hidden');
         appWorkspace.classList.add('hidden');
       }
       spinner.classList.add('hidden');
+      btnLogin.disabled = false;
     });
   </script>
 
-  <!-- 全域 UI 操作邏輯 -->
+  <!-- 手機側邊欄 UI 控制 -->
   <script>
-    // 切換小工具頁面
-    function loadTool(url, buttonEl) {
-      const iframe = document.getElementById('tool-viewport');
-      iframe.src = url;
-
-      // 切換按鈕 active 樣式
-      document.querySelectorAll('.menu-item').forEach(el => {
-        el.classList.remove('bg-[#25252d]', 'text-gold');
-        el.classList.add('text-gray-300');
-      });
-      if (buttonEl) {
-        buttonEl.classList.add('bg-[#25252d]', 'text-gold');
-        buttonEl.classList.remove('text-gray-300');
-      }
-
-      // 若為行動端，點擊工具後自動收起側邊欄
-      toggleMobileSidebar(false);
-    }
-
-    // 手機端側邊欄開關控制
     function toggleMobileSidebar(show) {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebar-overlay');
-      
+
       if (show) {
         sidebar.classList.remove('-translate-x-full');
         overlay.classList.remove('hidden');

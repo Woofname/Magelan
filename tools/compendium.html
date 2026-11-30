@@ -3,26 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>道具與商店圖鑑 | D&D × Monster Hunter</title>
-    <!-- Pre-load theme before Tailwind & paint to avoid flash -->
+    <meta name="referrer" content="no-referrer">
+    <title>魔物獵人 D&amp;D 資料百科 | TRPG 跑團工具入口網</title>
+    <style id="portal-guard-style">html:not([data-portal-auth="ok"]) { visibility: hidden !important; background: #121214 !important; }</style>
     <script>
         (function () {
-            try {
-                const saved = localStorage.getItem("dnd_mh_theme") || "light";
-                if (saved === "light") {
-                    document.documentElement.classList.remove("dark");
-                    document.documentElement.classList.add("light-theme");
-                } else {
-                    document.documentElement.classList.add("dark");
-                    document.documentElement.classList.remove("light-theme");
+            const unlock = () => document.documentElement.setAttribute('data-portal-auth', 'ok');
+            const block = () => {
+                document.documentElement.setAttribute('data-portal-auth', 'ok');
+                const renderLock = () => {
+                    document.body.innerHTML =
+                        '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#121214;color:#e2e8f0;padding:1.5rem;font-family:\'Segoe UI\',\'Noto Sans TC\',sans-serif;">' +
+                        '<div style="max-width:420px;width:100%;background:#1e1e24;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+                        '<div style="font-size:2.2rem;margin-bottom:0.75rem;color:#d4af37;">🔒</div>' +
+                        '<h1 style="font-size:1.25rem;font-weight:700;color:#d4af37;margin-bottom:0.5rem;">需透過入口網站驗證存取</h1>' +
+                        '<p style="font-size:0.875rem;color:#9ca3af;margin-bottom:1.25rem;">此工具頁面僅限團友登入入口網站後開啟，請返回入口網站完成 Google 帳號驗證。</p>' +
+                        '<a href="../index.html" style="display:inline-block;padding:0.65rem 1.4rem;border-radius:8px;background:linear-gradient(90deg,#d4af37,#b8860b);color:#0a0a0c;font-weight:700;text-decoration:none;">返回跑團大廳登入</a>' +
+                        '</div></div>';
+                };
+                if (document.body) renderLock();
+                else document.addEventListener('DOMContentLoaded', renderLock);
+            };
+
+            if (window.self === window.top) {
+                try { window.location.replace('../index.html'); } catch (_) {}
+                block();
+                return;
+            }
+
+            let verified = false;
+            const origin = window.location.origin;
+
+            window.addEventListener('message', function (event) {
+                if (origin !== 'null' && event.origin !== origin) return;
+                if (event.source !== window.parent) return;
+                if (event.data && event.data.type === 'portal:auth-ok') {
+                    verified = true;
+                    unlock();
+                } else if (event.data && event.data.type === 'portal:auth-denied') {
+                    block();
                 }
-            } catch (_) {}
+            });
+
+            const requestCheck = () => {
+                if (verified) return;
+                try {
+                    window.parent.postMessage({ type: 'portal:auth-check' }, origin !== 'null' ? origin : '*');
+                } catch (_) {
+                    block();
+                }
+            };
+
+            requestCheck();
+            document.addEventListener('DOMContentLoaded', requestCheck);
+            setTimeout(() => { if (!verified) block(); }, 2500);
+
+            window.navigatePortalTool = function (toolPath, fallbackHref) {
+                if (window.parent && window.parent !== window && origin !== 'null') {
+                    window.parent.postMessage({ type: 'portal:navigate', tool: toolPath }, origin);
+                    return false;
+                }
+                if (fallbackHref) window.location.href = fallbackHref;
+                return false;
+            };
         })();
     </script>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- FontAwesome 6 Free Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
@@ -31,14 +80,14 @@
                 extend: {
                     colors: {
                         mh: {
-                            dark: '#120f0d',
-                            panel: '#1d1714',
-                            card: '#261e1a',
-                            border: '#4a3a2d',
+                            dark: '#141418',
+                            panel: '#1e1e24',
+                            card: '#25252d',
+                            border: '#2e2e3a',
                             gold: '#d4af37',
-                            goldLight: '#f3d289',
-                            amber: '#f59e0b',
-                            crimson: '#8c2318'
+                            goldLight: '#f3e5ab',
+                            amber: '#d4af37',
+                            crimson: '#991b1b'
                         }
                     }
                 }
@@ -46,502 +95,150 @@
         };
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
         :root {
-            --mm-bg: #120f0d;
-            --mm-bg-grad: radial-gradient(circle at top right, #231813 0%, #120f0d 65%);
-            --mm-panel: #1d1714;
-            --mm-card: #241c18;
-            --mm-inset: #15110e;
-            --mm-border: #4a3a2d;
-            --mm-crimson: #a82c20;
+            --mm-bg: #121214;
+            --mm-bg-grad: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06) 0%, #121214 55%);
+            --mm-panel: #1e1e24;
+            --mm-card: #25252d;
+            --mm-inset: #141418;
+            --mm-border: rgba(212, 175, 55, 0.25);
+            --mm-border-subtle: #2e2e3a;
             --mm-brass: #d4af37;
-            --mm-ink: #ebe2d3;
-            --mm-ink-muted: #b3a492;
-        }
-
-        html.light-theme {
-            --mm-bg: #efe3c8;
-            --mm-bg-grad: radial-gradient(circle at top center, #f7eed9 0%, #eadbc0 65%, #e3d0af 100%);
-            --mm-panel: #faf3e1;
-            --mm-card: #f5ebd4;
-            --mm-inset: #ede0c2;
-            --mm-border: #cbb78e;
-            --mm-crimson: #822000;
-            --mm-brass: #9a6c1a;
-            --mm-ink: #261b14;
-            --mm-ink-muted: #5c4838;
+            --mm-gold-hover: #f3e5ab;
+            --mm-ink: #e2e8f0;
+            --mm-ink-muted: #9ca3af;
         }
 
         body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            font-family: 'Segoe UI', 'Inter', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--mm-bg);
             background-image: var(--mm-bg-grad);
             background-attachment: fixed;
             color: var(--mm-ink);
-            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .mh-title, .font-serif-title {
-            font-family: 'Cinzel', 'Noto Serif TC', serif;
-            letter-spacing: 0.02em;
+            font-family: 'Cinzel', 'Noto Sans TC', sans-serif;
+            letter-spacing: 0.03em;
         }
 
-        /* Unified Top Portal Navigation Bar */
-        .portal-header {
-            background-color: var(--mm-panel);
-            border-bottom: 3px solid var(--mm-crimson);
-        }
-        html.light-theme .portal-header .portal-link {
-            background-color: #f3e8ce;
-            color: #2b1f17;
-            border-color: #cbb78e;
-        }
-        html.light-theme .portal-header .portal-link:hover {
-            background-color: #e8d8b5;
-            border-color: #822000;
-        }
-        html.light-theme .portal-header .portal-title {
-            color: #822000;
-        }
-        html.light-theme .portal-header .portal-subtitle {
-            color: #614d3d;
+        .gold-shimmer-bar {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
         }
 
-        /* ================= Light Parchment D&D 5e Monster Manual Overrides ================= */
-        html.light-theme body {
-            color: #261b14 !important;
+        .compendium-panel {
+            border-color: rgba(212, 175, 55, 0.24) !important;
         }
-        html.light-theme .bg-mh-dark {
-            background-color: #ede0c2 !important;
+        .compendium-card {
+            border-color: #2e2e3a;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
         }
-        html.light-theme .bg-mh-dark\/70,
-        html.light-theme .bg-mh-dark\/50,
-        html.light-theme .bg-mh-dark\/40,
-        html.light-theme .bg-mh-dark\/30 {
-            background-color: #f6ecd5 !important;
-        }
-        html.light-theme .bg-mh-panel {
-            background-color: #fbf6e8 !important;
-        }
-        html.light-theme .bg-mh-card {
-            background-color: #f3e8ce !important;
-        }
-        html.light-theme .border-mh-border,
-        html.light-theme .border-mh-border\/50 {
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .divide-mh-border > :not([hidden]) ~ :not([hidden]) {
-            border-color: #d8c6a1 !important;
-        }
-        html.light-theme .text-slate-200,
-        html.light-theme .text-stone-200 {
-            color: #231912 !important;
-        }
-        html.light-theme .text-slate-300,
-        html.light-theme .text-stone-300 {
-            color: #3b2b20 !important;
-        }
-        html.light-theme .text-slate-400,
-        html.light-theme .text-stone-400 {
-            color: #5c4838 !important;
-        }
-        html.light-theme .text-slate-500 {
-            color: #705a47 !important;
-        }
-        html.light-theme .text-mh-gold {
-            color: #822000 !important;
-        }
-        html.light-theme .border-mh-gold {
-            border-color: #822000 !important;
-        }
-        html.light-theme .border-mh-gold\/30 {
-            border-color: rgba(130, 32, 0, 0.35) !important;
-        }
-        html.light-theme .bg-mh-gold {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-        }
-        html.light-theme .bg-mh-gold.text-mh-dark {
-            color: #fffaf0 !important;
+        .compendium-card:hover {
+            border-color: rgba(212, 175, 55, 0.5) !important;
         }
 
-        /* Semantic accent colors with strong contrast on parchment */
-        html.light-theme .text-amber-400,
-        html.light-theme .text-amber-300 {
-            color: #9a5400 !important;
-        }
-        html.light-theme .text-amber-500 {
-            color: #8a4b00 !important;
-        }
-        html.light-theme .text-emerald-400,
-        html.light-theme .text-emerald-300 {
-            color: #166534 !important;
-        }
-        html.light-theme .text-sky-400,
-        html.light-theme .text-sky-300 {
-            color: #075985 !important;
-        }
-        html.light-theme .text-blue-300,
-        html.light-theme .text-blue-200 {
-            color: #1d4ed8 !important;
-        }
-        html.light-theme .text-purple-400,
-        html.light-theme .text-purple-300,
-        html.light-theme .text-purple-200 {
-            color: #6b21a8 !important;
-        }
-        html.light-theme .text-orange-400,
-        html.light-theme .text-orange-300,
-        html.light-theme .text-orange-200 {
-            color: #9a3412 !important;
-        }
-        html.light-theme .text-red-400 {
-            color: #991b1b !important;
-        }
-        html.light-theme .text-cyan-300 {
-            color: #0e7490 !important;
-        }
-
-        /* Cards, Panels & Tables in Light Parchment */
-        html.light-theme .compendium-panel {
-            background-color: #faf3e1 !important;
-            border-color: #cbb78e !important;
-            box-shadow: 0 4px 18px rgba(92, 60, 20, 0.12) !important;
-        }
-        html.light-theme .compendium-card {
-            background-color: #fbf6e8 !important;
-            border-color: #cbb78e !important;
-            box-shadow: 0 2px 8px rgba(92, 60, 20, 0.08);
-        }
-        html.light-theme .compendium-card:hover {
-            border-color: #822000 !important;
-        }
-        html.light-theme table thead tr {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-        }
-        html.light-theme table thead th {
-            color: #fffaf0 !important;
-        }
-        html.light-theme table tbody tr:nth-child(even) {
-            background-color: #f4ebd4;
-        }
-        html.light-theme table tbody tr:hover {
-            background-color: #eadbc0 !important;
-        }
-
-        /* Inputs & Selects in Light Parchment */
-        html.light-theme input[type="text"],
-        html.light-theme select {
-            background-color: #fffdf7 !important;
-            color: #231912 !important;
-            border-color: #bfa574 !important;
-        }
-        html.light-theme input[type="text"]::placeholder {
-            color: #806a55 !important;
-        }
-        html.light-theme input[type="text"]:focus,
-        html.light-theme select:focus {
-            border-color: #822000 !important;
-            box-shadow: 0 0 0 2px rgba(130, 32, 0, 0.15);
-        }
-
-        /* Tabs & Filter Buttons in Light Parchment */
-        html.light-theme .tab-btn-inactive {
-            color: #614d3d !important;
-            background-color: transparent;
-        }
-        html.light-theme .tab-btn-inactive:hover {
-            color: #822000 !important;
-            background-color: rgba(130, 32, 0, 0.06);
-        }
-        html.light-theme .tab-btn-active {
-            background-color: #faf3e1 !important;
-            color: #822000 !important;
-            border-top-color: #822000 !important;
-            box-shadow: 0 -2px 8px rgba(130, 32, 0, 0.08);
-        }
-        html.light-theme .subtab-inactive {
-            background-color: #f3e8ce !important;
-            color: #3b2b20 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .subtab-inactive:hover {
-            background-color: #e6d4ae !important;
-            border-color: #822000 !important;
-        }
-        html.light-theme .subtab-active {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #822000 !important;
-        }
-
-        /* Badges in Light Parchment */
-        html.light-theme .badge-item {
-            background-color: #e8dab9 !important;
-            color: #4a3728 !important;
-            border: 1px solid #cbb78e;
-        }
-        html.light-theme .badge-magic-common {
-            background-color: #e2e8f0 !important;
-            color: #334155 !important;
-            border: 1px solid #94a3b8;
-        }
-        html.light-theme .badge-magic-uncommon {
-            background-color: #dcfce7 !important;
-            color: #166534 !important;
-            border: 1px solid #86efac;
-        }
-        html.light-theme .badge-magic-rare {
-            background-color: #dbeafe !important;
-            color: #1e40af !important;
-            border: 1px solid #93c5fd;
-        }
-        html.light-theme .badge-magic-very-rare {
-            background-color: #f3e8ff !important;
-            color: #6b21a8 !important;
-            border: 1px solid #d8b4fe;
-        }
-        html.light-theme .badge-res-common {
-            background-color: #e7dfd0 !important;
-            color: #3b2b20 !important;
-            border: 1px solid #cbb78e;
-        }
-        html.light-theme .badge-res-uncommon {
-            background-color: #dbeafe !important;
-            color: #1e40af !important;
-            border: 1px solid #93c5fd;
-        }
-        html.light-theme .badge-res-rare {
-            background-color: #f3e8ff !important;
-            color: #6b21a8 !important;
-            border: 1px solid #d8b4fe;
-        }
-        html.light-theme .badge-res-very-rare {
-            background-color: #ffedd5 !important;
-            color: #9a3412 !important;
-            border: 1px solid #fdba74;
-        }
-        html.light-theme .badge-res-legendary {
-            background-color: #cffafe !important;
-            color: #155e75 !important;
-            border: 1px solid #67e8f9;
-        }
-        html.light-theme .badge-variant {
-            background-color: #fef3c7 !important;
-            color: #92400e !important;
-            border-color: #f59e0b !important;
-        }
-        html.light-theme .badge-craftonly {
-            background-color: #fef3c7 !important;
-            color: #92400e !important;
-            border-color: #d97706 !important;
-        }
-        html.light-theme .badge-ammo-tag {
-            background-color: #ede0c2 !important;
-            color: #5c2a0a !important;
-            border-color: #c29e65 !important;
-        }
-        html.light-theme .callout-box {
-            background-color: #f3e6c8 !important;
-            border-color: #c29e65 !important;
-        }
-        html.light-theme .callout-crimson {
-            background-color: #f9ebe4 !important;
-            border-color: #c47e6b !important;
-        }
-        html.light-theme .callout-emerald {
-            background-color: #e6f2e8 !important;
-            border-color: #84b38e !important;
-        }
-        html.light-theme .level-pill-common { background-color: #e2d5bc !important; color: #2b1f17 !important; }
-        html.light-theme .level-pill-uncommon { background-color: #dbeafe !important; color: #1e3a8a !important; }
-        html.light-theme .level-pill-rare { background-color: #f3e8ff !important; color: #581c87 !important; }
-        html.light-theme .level-pill-veryrare { background-color: #ffedd5 !important; color: #9a3412 !important; }
-        html.light-theme .icon-box-amber { background-color: #fef3c7 !important; }
-        html.light-theme .icon-box-emerald { background-color: #dcfce7 !important; }
-
-        /* ================= Redesigned Shop & Resource Controls (Dark + Light Parchment) ================= */
+        /* ================= Redesigned Shop & Resource Controls ================= */
         .view-switch-btn {
-            color: #b3a492;
+            color: #9ca3af;
             background: transparent;
         }
         .view-switch-btn:hover {
-            color: #f3d289;
+            color: #f3e5ab;
         }
         .view-switch-active {
-            background-color: #d4af37;
-            color: #120f0d;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(90deg, #d4af37, #b8860b);
+            color: #0a0a0c;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.28);
         }
         .view-switch-active:hover {
-            color: #120f0d;
-        }
-        html.light-theme .view-switch-wrap {
-            background-color: #eadbc0 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .view-switch-btn {
-            color: #5c4838 !important;
-        }
-        html.light-theme .view-switch-btn:hover {
-            color: #822000 !important;
-        }
-        html.light-theme .view-switch-active {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            box-shadow: 0 1px 4px rgba(130, 32, 0, 0.25);
+            color: #0a0a0c;
         }
 
         /* Sub-filter pills (Smithy / Ammo / Resource Rarity) */
         .subfilter-pill-inactive {
-            background-color: #1d1714;
+            background-color: #141418;
             color: #cbd5e1;
-            border: 1px solid #4a3a2d;
+            border: 1px solid #2e2e3a;
         }
         .subfilter-pill-inactive:hover {
-            border-color: #d4af37;
-            color: #f3d289;
+            border-color: rgba(212, 175, 55, 0.55);
+            color: #f3e5ab;
+            background-color: #25252d;
         }
         .subfilter-pill-active {
-            background-color: rgba(212, 175, 55, 0.2);
-            color: #f3d289;
+            background-color: rgba(212, 175, 55, 0.18);
+            color: #f3e5ab;
             border: 1px solid #d4af37;
-        }
-        html.light-theme .subfilter-pill-inactive {
-            background-color: #fbf6e8 !important;
-            color: #4a3728 !important;
-            border-color: #cbb78e !important;
-        }
-        html.light-theme .subfilter-pill-inactive:hover {
-            background-color: #f0e2c2 !important;
-            border-color: #822000 !important;
-            color: #822000 !important;
-        }
-        html.light-theme .subfilter-pill-active {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #822000 !important;
         }
 
         /* Shop & Resource Cards */
         .shop-card, .resource-card {
-            background-color: #1f1915;
-            border: 1px solid #4a3a2d;
+            background-color: #18181c;
+            border: 1px solid #2e2e3a;
             transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
         }
         .shop-card:hover, .resource-card:hover {
-            border-color: #d4af37;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
             transform: translateY(-1px);
-        }
-        html.light-theme .shop-card,
-        html.light-theme .resource-card {
-            background-color: #fffdf7 !important;
-            border-color: #d0bc95 !important;
-            box-shadow: 0 2px 8px rgba(92, 60, 20, 0.08);
-        }
-        html.light-theme .shop-card:hover,
-        html.light-theme .resource-card:hover {
-            border-color: #822000 !important;
-            box-shadow: 0 6px 18px rgba(130, 32, 0, 0.13);
         }
 
         /* High-contrast Price Pill */
         .price-pill {
             background-color: rgba(212, 175, 55, 0.16);
-            color: #f3d289;
-            border: 1px solid rgba(212, 175, 55, 0.55);
-        }
-        html.light-theme .price-pill {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #6b1a00 !important;
+            color: #f3e5ab;
+            border: 1px solid rgba(212, 175, 55, 0.5);
         }
         .price-pill-rare {
-            background-color: rgba(185, 28, 28, 0.22);
-            color: #fca5a5;
-            border: 1px solid rgba(248, 113, 113, 0.5);
-        }
-        html.light-theme .price-pill-rare {
-            background-color: #fef2f2 !important;
-            color: #991b1b !important;
-            border-color: #dc2626 !important;
+            background-color: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(251, 113, 133, 0.45);
         }
 
         /* Weight / Capacity / Category Meta Pills */
         .meta-pill {
-            background-color: #15110e;
+            background-color: #121214;
             color: #cbd5e1;
-            border: 1px solid #3f3126;
-        }
-        html.light-theme .meta-pill {
-            background-color: #f3e8ce !important;
-            color: #4a3728 !important;
-            border-color: #cbb78e !important;
+            border: 1px solid #2e2e3a;
         }
         .cap-pill {
-            background-color: rgba(245, 158, 11, 0.18);
-            color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.55);
-        }
-        html.light-theme .cap-pill {
-            background-color: #fef3c7 !important;
-            color: #92400e !important;
-            border-color: #d97706 !important;
+            background-color: rgba(212, 175, 55, 0.16);
+            color: #f3e5ab;
+            border: 1px solid rgba(212, 175, 55, 0.45);
         }
         .tag-pill-tools {
             background-color: rgba(16, 185, 129, 0.16);
             color: #6ee7b7;
             border: 1px solid rgba(16, 185, 129, 0.45);
         }
-        html.light-theme .tag-pill-tools {
-            background-color: #dcfce7 !important;
-            color: #166534 !important;
-            border-color: #4ade80 !important;
-        }
         .tag-pill-gear {
             background-color: rgba(56, 189, 248, 0.14);
             color: #7dd3fc;
             border: 1px solid rgba(56, 189, 248, 0.4);
-        }
-        html.light-theme .tag-pill-gear {
-            background-color: #e0f2fe !important;
-            color: #075985 !important;
-            border-color: #7dd3fc !important;
         }
         .res-craft-yes {
             background-color: rgba(16, 185, 129, 0.18);
             color: #6ee7b7;
             border: 1px solid rgba(16, 185, 129, 0.45);
         }
-        html.light-theme .res-craft-yes {
-            background-color: #dcfce7 !important;
-            color: #166534 !important;
-            border-color: #4ade80 !important;
-        }
         .res-craft-no {
             background-color: rgba(148, 163, 184, 0.12);
             color: #94a3b8;
             border: 1px solid rgba(148, 163, 184, 0.25);
         }
-        html.light-theme .res-craft-no {
-            background-color: #f1e7d0 !important;
-            color: #705a47 !important;
-            border-color: #d0bc95 !important;
-        }
 
         /* Add to Cart Button & Shop Cart Bar */
         .add-cart-btn {
-            background-color: #2b221c;
-            color: #f3d289;
+            background-color: #25252d;
+            color: #f3e5ab;
             border: 1px solid rgba(212, 175, 55, 0.45);
         }
         .add-cart-btn:hover {
-            background-color: #d4af37;
-            color: #120f0d;
+            background: linear-gradient(90deg, #d4af37, #b8860b);
+            color: #0a0a0c;
             border-color: #d4af37;
         }
         .add-cart-btn.in-cart {
@@ -554,176 +251,70 @@
             color: #052e16;
             border-color: #10b981;
         }
-        html.light-theme .add-cart-btn {
-            background-color: #f5ebd4 !important;
-            color: #822000 !important;
-            border-color: #c29e65 !important;
-        }
-        html.light-theme .add-cart-btn:hover {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
-            border-color: #822000 !important;
-        }
-        html.light-theme .add-cart-btn.in-cart {
-            background-color: #dcfce7 !important;
-            color: #166534 !important;
-            border-color: #4ade80 !important;
-        }
-        html.light-theme .add-cart-btn.in-cart:hover {
-            background-color: #166534 !important;
-            color: #ffffff !important;
-            border-color: #166534 !important;
-        }
-
-        html.light-theme .cart-bar {
-            background-color: #f6ecd5 !important;
-            border-color: #b88b4a !important;
-            box-shadow: 0 3px 12px rgba(130, 32, 0, 0.1);
-        }
-        html.light-theme .cart-stat-pill {
-            background-color: #fffdf7 !important;
-            border-color: #d0bc95 !important;
-            color: #3b2b20 !important;
-        }
-        html.light-theme .cart-action-btn {
-            background-color: #fffdf7 !important;
-            color: #261b14 !important;
-            border-color: #bfa574 !important;
-        }
-        html.light-theme .cart-action-btn:hover {
-            background-color: #eadbc0 !important;
-            border-color: #822000 !important;
-        }
-        html.light-theme .cart-clear-btn {
-            background-color: #fef2f2 !important;
-            color: #991b1b !important;
-            border-color: #fca5a5 !important;
-        }
-        html.light-theme .cart-clear-btn:hover {
-            background-color: #fee2e2 !important;
-        }
-        html.light-theme #shop-cart-drawer {
-            background-color: #fffdf7 !important;
-            border-color: #d0bc95 !important;
-        }
-        html.light-theme .cart-row-item {
-            background-color: #faf3e1 !important;
-            border-color: #d8c6a1 !important;
-        }
-        html.light-theme .craft-filter-label {
-            background-color: #fffdf7 !important;
-            border-color: #bfa574 !important;
-            color: #261b14 !important;
-        }
-        html.light-theme .craft-filter-label:hover {
-            border-color: #822000 !important;
-        }
 
         /* Sticky Spacious Table Header + Section Divider */
         .table-sticky-head thead th {
             position: sticky;
             top: 0;
             z-index: 10;
-            background-color: #15110e;
-        }
-        html.light-theme .table-sticky-head thead th {
-            background-color: #822000 !important;
-            color: #fffaf0 !important;
+            background-color: #18181c;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
         }
         .spacious-table tbody tr:nth-child(even) {
-            background-color: rgba(18, 15, 13, 0.35);
+            background-color: rgba(18, 18, 20, 0.45);
         }
         .section-divider-row td {
             background-color: rgba(212, 175, 55, 0.12) !important;
         }
-        html.light-theme .section-divider-row td {
-            background-color: #eadbc0 !important;
-            color: #822000 !important;
-        }
 
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--mm-inset); }
-        ::-webkit-scrollbar-thumb { background: var(--mm-border); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--mm-crimson); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #121214; }
+        ::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
     </style>
 </head>
 <body class="text-slate-200 min-h-screen pb-14 antialiased">
 
-    <!-- ================= 統一入口導覽列 (Unified 5-Page Top Portal Bar) ================= -->
-    <header class="portal-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-lg">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-600 to-red-900 flex items-center justify-center border border-amber-400/50 shadow">
-                <span class="font-serif-title font-extrabold text-white text-sm">MH</span>
-            </div>
-            <div>
-                <div class="portal-title font-serif-title font-bold text-base sm:text-lg tracking-wide text-amber-400 leading-none">
-                    D&amp;D × MONSTER HUNTER
-                </div>
-                <div class="portal-subtitle text-[11px] text-stone-400 mt-0.5">Monster Manual &amp; Hunting Compendium</div>
-            </div>
-        </a>
-
-        <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-            <a href="index.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🏠</span> <span>首頁</span>
-            </a>
-            <a href="index.html?view=monsters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🐉</span> <span>魔物圖鑑</span>
-            </a>
-            <a href="compendium.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-stone-950 shadow transition flex items-center gap-1.5">
-                <span>🎒</span> <span>道具與商店圖鑑</span>
-            </a>
-            <a href="gatherer.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🌿</span> <span>採集圖鑑</span>
-            </a>
-            <a href="weapons.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>⚔️</span> <span>武器圖鑑</span>
-            </a>
-            <a href="status.html" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🧪</span> <span>異常狀態速查</span>
-            </a>
-            <a href="index.html?view=encounters" class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-mh-card hover:bg-stone-800 text-stone-200 border border-mh-border hover:border-amber-500/50 transition flex items-center gap-1.5">
-                <span>🎲</span> <span>隨機遭遇</span>
-            </a>
-            <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="切換明亮羊皮紙模式 / 暗黑典籍模式"
-                class="portal-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-mh-card hover:bg-stone-800 text-amber-300 border border-mh-border hover:border-amber-500/60 transition flex items-center gap-1.5 shadow">
-                <span id="themeToggleIcon">🌙</span> <span id="themeToggleLabel">暗黑模式</span>
-            </button>
-        </nav>
-    </header>
-
-    <main class="max-w-[1440px] mx-auto px-4 mt-6">
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 mt-5">
 
         <!-- Page Title Banner -->
-        <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-black text-mh-gold tracking-wide mh-title">🎒 獵人道具、商店與調合百科</h1>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">依據 <em>Amellwind's Guide to Monster Hunting (Ch. 3, pp. 75–101)</em> 完整校訂</p>
+        <section class="relative overflow-hidden bg-[#1e1e24] border border-[#d4af37]/30 rounded-xl p-5 sm:p-6 shadow-2xl mb-5">
+            <div class="gold-shimmer-bar absolute top-0 left-0 right-0"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#121214] border border-[#d4af37]/40 text-sky-400 flex items-center justify-center text-lg shadow-lg shrink-0">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-[#d4af37] tracking-wide">魔物獵人 D&amp;D 資料百科</h1>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">獵人道具、商店市場、調合配方與艾路農場 — 依據 <em class="text-gray-300">Amellwind's Guide to Monster Hunting (Ch. 3, pp. 75–101)</em> 完整校訂</p>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <!-- Tab Navigation -->
-        <nav class="flex flex-wrap gap-1.5 sm:gap-2 mb-6 border-b border-mh-border pb-px">
-            <button onclick="window.switchTab('weapons')" id="tab-weapons" class="tab-btn tab-btn-active px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all bg-mh-panel text-mh-gold border-t-2 border-mh-gold">
-                <i class="fa-solid fa-khanda text-base"></i> 武器與防具
-            </button>
-            <button onclick="window.switchTab('items')" id="tab-items" class="tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
-                <i class="fa-solid fa-flask text-base"></i> 道具與魔法庫
-            </button>
-            <button onclick="window.switchTab('shops')" id="tab-shops" class="tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
-                <i class="fa-solid fa-shop text-base"></i> 商店與市場清單
-            </button>
-            <button onclick="window.switchTab('crafting')" id="tab-crafting" class="tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
-                <i class="fa-solid fa-hammer text-base"></i> 萬物調合配方表
-            </button>
-            <button onclick="window.switchTab('resources')" id="tab-resources" class="tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
-                <i class="fa-solid fa-compass text-base"></i> 採集與資源一覽
-            </button>
-            <button onclick="window.switchTab('bastion')" id="tab-bastion" class="tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent">
-                <i class="fa-solid fa-seedling text-base"></i> 艾路農場與據點
-            </button>
-        </nav>
+            <!-- Tab Navigation -->
+            <nav class="flex flex-wrap gap-1.5 sm:gap-2" aria-label="百科分類">
+                <button type="button" onclick="window.switchTab('weapons')" id="tab-weapons" class="tab-btn tab-btn-active px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all bg-[#25252d] text-[#d4af37] border border-[#d4af37]/50">
+                    <i class="fa-solid fa-khanda text-sm"></i> 武器與防具
+                </button>
+                <button type="button" onclick="window.switchTab('items')" id="tab-items" class="tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent">
+                    <i class="fa-solid fa-flask text-sm"></i> 道具與魔法庫
+                </button>
+                <button type="button" onclick="window.switchTab('shops')" id="tab-shops" class="tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent">
+                    <i class="fa-solid fa-shop text-sm"></i> 商店與市場清單
+                </button>
+                <button type="button" onclick="window.switchTab('crafting')" id="tab-crafting" class="tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent">
+                    <i class="fa-solid fa-hammer text-sm"></i> 萬物調合配方表
+                </button>
+                <button type="button" onclick="window.switchTab('resources')" id="tab-resources" class="tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent">
+                    <i class="fa-solid fa-compass text-sm"></i> 採集與資源一覽
+                </button>
+                <button type="button" onclick="window.switchTab('bastion')" id="tab-bastion" class="tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent">
+                    <i class="fa-solid fa-seedling text-sm"></i> 艾路農場與據點
+                </button>
+            </nav>
+        </section>
 
         <div class="w-full">
 
@@ -736,8 +327,8 @@
                             <p class="text-sm text-slate-400 mt-0.5">查詢所有獵人專屬武器基礎數值與防具護甲表（原書 21 種武器 + 1 種擴充變體）</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <a href="weapons.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-500 text-stone-950 shadow transition inline-flex items-center gap-1.5">
-                                <span>⚔️ 查看完整武器稀有度與動作表</span> <span>↗</span>
+                            <a href="weapons.html" onclick="return window.navigatePortalTool('./tools/weapons.html', 'weapons.html')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#f3e5ab] hover:to-[#d4af37] text-gray-950 shadow transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved"></i> <span>查看完整武器稀有度與動作表</span> <span>↗</span>
                             </a>
                             <input type="text" id="gear-search" oninput="window.filterGear()" placeholder="搜尋裝備..." class="bg-mh-dark text-slate-200 border border-mh-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-mh-gold w-52">
                             <select id="gear-type-filter" onchange="window.filterGear()" class="bg-mh-dark text-slate-200 border border-mh-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-mh-gold">
@@ -1113,8 +704,8 @@
                             <h2 class="text-xl font-bold text-mh-gold mh-title">🐾 艾路農場 (Palico Farm — 休整期採集活動)</h2>
                             <p class="text-sm text-slate-400 mt-1">在冒險間隙的休整期間，支付報酬委託艾路管理農場並收集指定區域的自然資源。</p>
                         </div>
-                        <a href="gatherer.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-500 text-stone-950 shadow transition inline-flex items-center gap-1.5">
-                            <span>🌿 前往地區採集表查表</span> <span>↗</span>
+                        <a href="gatherer.html" onclick="return window.navigatePortalTool('./tools/gatherer.html', 'gatherer.html')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#f3e5ab] hover:to-[#d4af37] text-gray-950 shadow transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-compass"></i> <span>前往地區採集表查表</span> <span>↗</span>
                         </a>
                     </div>
 
@@ -1317,30 +908,6 @@
     </main>
 
     <script>
-        // === THEME SYNC (dnd_mh_theme) ===
-        function applyTheme(theme) {
-            const isLight = theme === "light";
-            document.documentElement.classList.toggle("light-theme", isLight);
-            document.documentElement.classList.toggle("dark", !isLight);
-            const icon = document.getElementById("themeToggleIcon");
-            const label = document.getElementById("themeToggleLabel");
-            if (icon && label) {
-                if (isLight) {
-                    icon.textContent = "🌙";
-                    label.textContent = "暗黑模式";
-                } else {
-                    icon.textContent = "📜";
-                    label.textContent = "羊皮紙模式";
-                }
-            }
-        }
-
-        function toggleTheme() {
-            const next = document.documentElement.classList.contains("light-theme") ? "dark" : "light";
-            try { localStorage.setItem("dnd_mh_theme", next); } catch (_) {}
-            applyTheme(next);
-        }
-
         // === ULTIMATE FULL DATABASE INTEGRATION (VERIFIED AGAINST AGtMH Ch. 3 pp. 75-101) ===
         const DATABASE = {
             weapons: [
@@ -2217,12 +1784,12 @@
         window.switchTab = function(tabId) {
             document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn tab-btn-inactive px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all text-slate-400 hover:text-slate-200 border-t-2 border-transparent";
+                btn.className = "tab-btn tab-btn-inactive px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all text-gray-400 hover:text-[#f3e5ab] hover:bg-[#25252d] border border-transparent";
             });
 
             document.getElementById("pane-" + tabId).classList.remove('hidden');
             const activeBtn = document.getElementById("tab-" + tabId);
-            activeBtn.className = "tab-btn tab-btn-active px-4 sm:px-5 py-3 rounded-t-lg font-bold text-sm flex items-center gap-2 transition-all bg-mh-panel text-mh-gold border-t-2 border-mh-gold";
+            activeBtn.className = "tab-btn tab-btn-active px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-gray-950 border border-[#d4af37] shadow";
 
             if (tabId === 'weapons') window.filterGear();
             if (tabId === 'items') window.filterItems();
@@ -3319,11 +2886,6 @@
         };
 
         window.addEventListener('DOMContentLoaded', function() {
-            try {
-                applyTheme(localStorage.getItem("dnd_mh_theme") || "light");
-            } catch (_) {
-                applyTheme("light");
-            }
             window.switchTab('weapons');
         });
     </script>
