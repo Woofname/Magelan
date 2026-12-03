@@ -1,0 +1,3615 @@
+{
+  "meta": {
+    "title": "魔物獵人 D&D 資料百科",
+    "subtitle": "獵人道具、商店市場、調合配方與艾路農場",
+    "source": "Amellwind's Guide to Monster Hunting (Ch. 3, pp. 75–101)"
+  },
+  "weapons": [
+    {
+      "name": "加速斧 (Accel Axe)",
+      "cost": 50,
+      "damage": "1d12 slashing",
+      "weight": "8 lb.",
+      "props": "heavy, two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "盾斧/充能斧 (Charge Blade)",
+      "cost": 30,
+      "damage": "Varies (Appendix B)",
+      "weight": "7 lb.",
+      "props": "heavy, two-handed, switch mode",
+      "type": "melee"
+    },
+    {
+      "name": "雙劍 (Dual Blades)",
+      "cost": 30,
+      "damage": "1d6 slashing",
+      "weight": "4 lb.",
+      "props": "finesse, light, comes with main & offhand",
+      "type": "melee"
+    },
+    {
+      "name": "大劍 (Great Sword)",
+      "cost": 50,
+      "damage": "2d6 slashing",
+      "weight": "6 lb.",
+      "props": "heavy, two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "銃槍 (Gunlance)",
+      "cost": 50,
+      "damage": "1d8 piercing",
+      "weight": "12 lb.",
+      "props": "reach, reload, comes with a shield (AC+2)",
+      "type": "melee"
+    },
+    {
+      "name": "大錘 (Hammer)",
+      "cost": 35,
+      "damage": "2d6 bludgeoning",
+      "weight": "10 lb.",
+      "props": "heavy, two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "狩獵笛 (Hunting Horn)",
+      "cost": 50,
+      "damage": "1d12 bludgeoning",
+      "weight": "8 lb.",
+      "props": "heavy, two-handed, chord length: 2",
+      "type": "melee"
+    },
+    {
+      "name": "操蟲棍 (Insect Glaive)",
+      "cost": 35,
+      "damage": "1d10 slashing",
+      "weight": "5 lb.",
+      "props": "two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "長槍 (Lance)",
+      "cost": 40,
+      "damage": "1d8 piercing",
+      "weight": "12 lb.",
+      "props": "reach, versatile(1d10), comes with a shield (AC+2)",
+      "type": "melee"
+    },
+    {
+      "name": "太刀 (Longsword)",
+      "cost": 25,
+      "damage": "1d10 slashing",
+      "weight": "3 lb.",
+      "props": "two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "磁力斬擊斧 (Magnet Spike)",
+      "cost": 35,
+      "damage": "Varies (Appendix B)",
+      "weight": "7 lb.",
+      "props": "heavy, two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "魔導法杖 (Magus Staff)",
+      "cost": 20,
+      "damage": "1d6 bludgeoning",
+      "weight": "4 lb.",
+      "props": "versatile (1d8)",
+      "type": "melee"
+    },
+    {
+      "name": "雙手細劍 (Splint Rapier)",
+      "cost": 30,
+      "damage": "Varies (Appendix B)",
+      "weight": "4 lb.",
+      "props": "finesse, light",
+      "type": "melee"
+    },
+    {
+      "name": "斬擊斧 (Switch Axe)",
+      "cost": 30,
+      "damage": "Varies (Appendix B)",
+      "weight": "7 lb.",
+      "props": "heavy, two-handed",
+      "type": "melee"
+    },
+    {
+      "name": "片手劍 (Sword & Shield)",
+      "cost": 20,
+      "damage": "1d6 slashing",
+      "weight": "8 lb.",
+      "props": "finesse, light (AC+2)",
+      "type": "melee"
+    },
+    {
+      "name": "穿龍棍 (Tonfas)",
+      "cost": 25,
+      "damage": "1d6 bludgeoning",
+      "weight": "6 lb.",
+      "props": "light, comes with main & offhand",
+      "type": "melee"
+    },
+    {
+      "name": "鐵線拳套 (Wired Knuckles)",
+      "cost": 30,
+      "damage": "1d4 bludgeoning",
+      "weight": "2 lb.",
+      "props": "light, comes with main & offhand",
+      "type": "melee",
+      "isVariant": true
+    },
+    {
+      "name": "飛龍迴力鏢 (Wyvern Boomerang)",
+      "cost": 40,
+      "damage": "1d10 slashing",
+      "weight": "8 lb.",
+      "props": "two-handed, thrown (60/180)",
+      "type": "melee"
+    },
+    {
+      "name": "弓 (Bow)",
+      "cost": 24,
+      "damage": "1d8 piercing",
+      "weight": "2 lb.",
+      "props": "ammunition (150/600), two-handed",
+      "type": "ranged"
+    },
+    {
+      "name": "雙重連射弩 (Dual Repeaters)",
+      "cost": 25,
+      "damage": "2d4 piercing",
+      "weight": "5 lb.",
+      "props": "ammunition (30/120), finesse, loading(6), light, special",
+      "type": "ranged"
+    },
+    {
+      "name": "重弩 (Heavy Bowgun)",
+      "cost": 50,
+      "damage": "1d10 piercing",
+      "weight": "18 lb.",
+      "props": "ammunition (100/400), heavy, two-handed",
+      "type": "ranged"
+    },
+    {
+      "name": "輕弩 (Light Bowgun)",
+      "cost": 24,
+      "damage": "1d4 piercing",
+      "weight": "5 lb.",
+      "props": "ammunition (80/320), two-handed, rapid fire",
+      "type": "ranged"
+    }
+  ],
+  "armors": [
+    {
+      "category": "Light Armor",
+      "name": "襯墊防具 (Padded)",
+      "cost": 5,
+      "ac": "11 + Dex",
+      "strength": "—",
+      "stealth": "劣勢",
+      "weight": "8 lb."
+    },
+    {
+      "category": "Light Armor",
+      "name": "皮革防具 (Leather)",
+      "cost": 10,
+      "ac": "11 + Dex",
+      "strength": "—",
+      "stealth": "—",
+      "weight": "10 lb."
+    },
+    {
+      "category": "Light Armor",
+      "name": "鑲嵌皮革 (Studded Leather)",
+      "cost": 45,
+      "ac": "12 + Dex",
+      "strength": "—",
+      "stealth": "—",
+      "weight": "13 lb."
+    },
+    {
+      "category": "Medium Armor",
+      "name": "獸皮防具 (Hide)",
+      "cost": 10,
+      "ac": "12 + Dex (max 2)",
+      "strength": "—",
+      "stealth": "—",
+      "weight": "12 lb."
+    },
+    {
+      "category": "Medium Armor",
+      "name": "鎖子甲襯衫 (Chain Shirt)",
+      "cost": 50,
+      "ac": "13 + Dex (max 2)",
+      "strength": "—",
+      "stealth": "—",
+      "weight": "20 lb."
+    },
+    {
+      "category": "Medium Armor",
+      "name": "鱗甲 (Scale Mail)",
+      "cost": 50,
+      "ac": "14 + Dex (max 2)",
+      "strength": "—",
+      "stealth": "劣勢",
+      "weight": "45 lb."
+    },
+    {
+      "category": "Medium Armor",
+      "name": "胸甲 (Breastplate)",
+      "cost": 400,
+      "ac": "14 + Dex (max 2)",
+      "strength": "—",
+      "stealth": "—",
+      "weight": "20 lb."
+    },
+    {
+      "category": "Medium Armor",
+      "name": "半板甲 (Half Plate)",
+      "cost": 700,
+      "ac": "15 + Dex (max 2)",
+      "strength": "—",
+      "stealth": "劣勢",
+      "weight": "40 lb."
+    },
+    {
+      "category": "Heavy Armor",
+      "name": "環甲 (Ring Mail)",
+      "cost": 30,
+      "ac": "14",
+      "strength": "—",
+      "stealth": "劣勢",
+      "weight": "40 lb."
+    },
+    {
+      "category": "Heavy Armor",
+      "name": "鎖子甲 (Chain Mail)",
+      "cost": 75,
+      "ac": "16",
+      "strength": "Str 13",
+      "stealth": "劣勢",
+      "weight": "55 lb."
+    },
+    {
+      "category": "Heavy Armor",
+      "name": "條帶甲 (Splint)",
+      "cost": 200,
+      "ac": "17",
+      "strength": "Str 15",
+      "stealth": "劣勢",
+      "weight": "60 lb."
+    },
+    {
+      "category": "Heavy Armor",
+      "name": "全身板甲 (Plate)",
+      "cost": 1500,
+      "ac": "18",
+      "strength": "Str 15",
+      "stealth": "劣勢",
+      "weight": "65 lb."
+    }
+  ],
+  "items": [
+    {
+      "name": "解毒藥 (Antidote)",
+      "cost": 75,
+      "weight": "—",
+      "desc": "中和身上受到的毒狀態（如果中有多個毒，隨機中和一個）。",
+      "rarity": "item"
+    },
+    {
+      "name": "解毒笛 (Antidote Horn)",
+      "cost": 300,
+      "weight": "2 lb.",
+      "desc": "（取代一個獵人飾品欄位）具有 3 格充能，每日黎明回復 1d4-1 格充能。消耗 1 格使 60 呎內一名生物於 1 小時內對毒素豁免具優勢（對不死與構裝生物無效）。耗盡最後一格時擲 d20，擲出 1 則毀壞。",
+      "rarity": "item"
+    },
+    {
+      "name": "解毒石 (Antiseptic Stone)",
+      "cost": 50,
+      "weight": "1 lb.",
+      "desc": "捏碎它可使自己在接下來的 1 小時內對疾病的豁免檢定獲得優勢。",
+      "rarity": "item"
+    },
+    {
+      "name": "硬化笛 (Armor Horn)",
+      "cost": 1200,
+      "weight": "2 lb.",
+      "desc": "（取代一個獵人飾品欄位）具有 3 格充能，每日黎明回復 1d4-1 格充能。消耗 1 格可施展「信仰之盾 (Shield of Faith)」（須專注）。耗盡最後一格時擲 d20，擲出 1 則毀壞。",
+      "rarity": "item"
+    },
+    {
+      "name": "烤肉架 (BBQ Spit)",
+      "cost": 1,
+      "weight": "4 lb.",
+      "desc": "烤製美味肉食的必備道具。任何飢餓獵人的不二之選。",
+      "rarity": "item"
+    },
+    {
+      "name": "素材彈殼 (Bomb Casing)",
+      "cost": 10,
+      "weight": "0 lb.",
+      "desc": "用於調合各式手擲炸彈（如閃光彈、糞便彈等）的基礎容器材料。",
+      "rarity": "item"
+    },
+    {
+      "name": "噴氣爆彈 (Bounce Bomb)",
+      "cost": 50,
+      "weight": "5 lb.",
+      "desc": "點燃後直衝 100 呎高空並爆炸。對 10 呎內生物造成 3d6 火焰傷害（DC 12 敏捷豁免成功減半）。",
+      "rarity": "item"
+    },
+    {
+      "name": "捕蟲網 (Bug Net)",
+      "cost": 2,
+      "weight": "1 lb.",
+      "desc": "用於在野外捕捉珍貴昆蟲的必備網子。",
+      "rarity": "item"
+    },
+    {
+      "name": "剝取用小刀 (Carving Knife)",
+      "cost": 50,
+      "weight": "1 lb.",
+      "desc": "進行魔物剝取檢定時，若原本沒有「求生 (Survival)」熟練，可以加上熟練加成。",
+      "rarity": "item"
+    },
+    {
+      "name": "增強劑/催化劑 (Catalyst)",
+      "cost": 50,
+      "weight": "1 lb.",
+      "desc": "與其他材料混合，用以催化、增幅成品的效果。無法單獨使用。",
+      "rarity": "item"
+    },
+    {
+      "name": "除冰洗劑 (Cleanser)",
+      "cost": 300,
+      "weight": "0.5 lb.",
+      "desc": "以動作使用，可以立刻清除你盔甲或衣服上的冰、泥沙或蛛網。",
+      "rarity": "item"
+    },
+    {
+      "name": "冷飲 (Cool Drink)",
+      "cost": 90,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 24 小時內免受高達 120 華氏度（49°C）的高溫熱害影響。",
+      "rarity": "item"
+    },
+    {
+      "name": "除臭劑 (Deodorant)",
+      "cost": 200,
+      "weight": "0.5 lb.",
+      "desc": "釋放除臭煙霧清除異味，使依賴嗅覺追蹤你的魔物在察覺檢定具劣勢（持續 1 小時）。",
+      "rarity": "item"
+    },
+    {
+      "name": "一次性耳塞 (Disposable Earplugs)",
+      "cost": 10,
+      "weight": "—",
+      "desc": "使用時處於「耳聾」狀態，但對雷鳴傷害豁免獲優勢。取下後即溶解。",
+      "rarity": "item"
+    },
+    {
+      "name": "糞便彈 (Dung Bomb)",
+      "cost": 100,
+      "weight": "0.5 lb.",
+      "desc": "作為簡易遠程武器投擲（射程 60 呎）。命中使目標 1 小時內嗅覺察覺具劣勢，且 1 分鐘內維持專注之體質豁免具劣勢；智力 8 或以下的魔物須通過 DC 15 體質豁免，失敗須立即消耗反應逃離。",
+      "rarity": "item"
+    },
+    {
+      "name": "屬性桶裝爆彈 (Elemental Barrel Bomb)",
+      "cost": null,
+      "craftOnly": true,
+      "costLabel": "調合規則 (—)",
+      "weight": "依原爆彈",
+      "desc": "調合規則：調合任意桶裝爆彈（小桶／大桶／噴氣）時額外加入 1 份植物／菇類／魚類素材，調合 DC +2，可轉化爆彈傷害類型並依素材稀有度附加 +1d6（常見）至 +5d6（傳說）傷害。無固定市售價格。",
+      "rarity": "item"
+    },
+    {
+      "name": "挑釁笛 (Field Horn)",
+      "cost": 400,
+      "weight": "2 lb.",
+      "desc": "（取代一個獵人飾品欄位）使 60 呎內敵對生物進行 DC 14 感知豁免，失敗者會竭盡全力接近並攻擊你。使用後擲 d20，擲出 5 以下則毀壞。",
+      "rarity": "item"
+    },
+    {
+      "name": "魚餌 - 破裂赤甲魚 (Fishing Lure Arrowana)",
+      "cost": 1,
+      "weight": "0.25 lb.",
+      "desc": "釣魚檢定成功時，擲 1d4：1–2 釣到破裂赤甲魚，3–4 釣到爆裂赤甲魚。釣魚檢定擲出自然 1 時釣線斷裂並損失魚餌。",
+      "rarity": "item"
+    },
+    {
+      "name": "魚餌 - 爆彈魚 (Fishing Lure Popfish)",
+      "cost": 1,
+      "weight": "0.25 lb.",
+      "desc": "釣魚檢定成功時，保證釣起爆彈魚。釣魚檢定擲出自然 1 時釣線斷裂並損失魚餌。",
+      "rarity": "item"
+    },
+    {
+      "name": "魚餌 - 刺身魚 (Fishing Lure Sushifish)",
+      "cost": 1,
+      "weight": "0.25 lb.",
+      "desc": "釣魚檢定成功時，保證釣起刺身魚。釣魚檢定擲出自然 1 時釣線斷裂並損失魚餌。",
+      "rarity": "item"
+    },
+    {
+      "name": "魚餌 - 金槍魚 (Fishing Lure Pin Tuna)",
+      "cost": 1,
+      "weight": "0.25 lb.",
+      "desc": "釣魚檢定成功時，保證釣起刺班金槍魚。釣魚檢定擲出自然 1 時釣線斷裂並損失魚餌。",
+      "rarity": "item"
+    },
+    {
+      "name": "魚餌 - 磨刀魚 (Fishing Lure Whetfish)",
+      "cost": 1,
+      "weight": "0.25 lb.",
+      "desc": "釣魚檢定成功時，保證釣起磨刀魚。釣魚檢定擲出自然 1 時釣線斷裂並損失魚餌。",
+      "rarity": "item"
+    },
+    {
+      "name": "閃光彈 (Flash Bomb)",
+      "cost": 100,
+      "weight": "0.5 lb.",
+      "desc": "投擲至 60 呎內一點引爆，使落點 5 呎內生物進行 DC 13 體質豁免，失敗者「致盲」1 分鐘；受影響生物於其每回合結束時可重複進行體質豁免，成功則解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "凍結漿果 (Frozen Berry)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "—",
+      "desc": "吃下後，你獲得火焰傷害抗性 (Resistance to Fire)，持續 1 小時。",
+      "rarity": "item"
+    },
+    {
+      "name": "火藥 (Gunpowder, 10 oz)",
+      "cost": 3,
+      "weight": "—",
+      "desc": "危險物質（每份 10 oz，市價 3 GP）。點燃一盎司火藥會劇烈燃燒 1 輪，散發 30 呎明亮光線與額外 30 呎微光；亦可作為爆彈調合原料。",
+      "rarity": "item"
+    },
+    {
+      "name": "回復笛 (Health Horn)",
+      "cost": 500,
+      "weight": "2 lb.",
+      "desc": "（取代一個獵人飾品欄位）短休時吹奏。能聽見此演奏的你或友方生物花費生命骰回復 HP 時，額外回復 1d4 點。",
+      "rarity": "item"
+    },
+    {
+      "name": "熱飲 (Hot Drink)",
+      "cost": 90,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 24 小時內可忍受低至 -45°C 的極寒；穿厚衣可耐受 -73°C。",
+      "rarity": "item"
+    },
+    {
+      "name": "增強劑/免疫劑 (Immunizer)",
+      "cost": 180,
+      "weight": "0.5 lb.",
+      "desc": "飲用後，在接下來的 1 小時內對疾病的豁免檢定獲得優勢。對不死與構裝生物無效。",
+      "rarity": "item"
+    },
+    {
+      "name": "大空桶 (Large Barrel)",
+      "cost": 2,
+      "weight": "2 lb.",
+      "desc": "可於城鎮購買（2 GP），用於調合大桶裝爆彈 (Lg Barrel-bomb) 的基礎空桶容器。",
+      "rarity": "item"
+    },
+    {
+      "name": "小空桶 (Small Barrel)",
+      "cost": 1,
+      "weight": "1 lb.",
+      "desc": "可於城鎮購買（1 GP），用於調合小桶裝爆彈 (Sm Barrel-bomb) 的基礎空桶容器。",
+      "rarity": "item"
+    },
+    {
+      "name": "大桶裝爆彈 (Lg Barrel-bomb)",
+      "cost": 250,
+      "weight": "20 lb.",
+      "desc": "點燃引爆，對 10 呎內所有生物造成 7d6 火焰傷害（DC 15 敏捷豁免成功減半）。",
+      "rarity": "item"
+    },
+    {
+      "name": "小桶裝爆彈 (Sm Barrel-bomb)",
+      "cost": 35,
+      "weight": "5 lb.",
+      "desc": "引爆後對 10 呎內所有生物造成 3d6 火焰傷害（DC 12 敏捷豁免成功減半）。",
+      "rarity": "item"
+    },
+    {
+      "name": "冰鎮熟肉 (Meat, Chilled)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "吃下後，24 小時內免受高達 49°C 的高溫熱害影響。",
+      "rarity": "item"
+    },
+    {
+      "name": "麻醉生肉 (Meat, Drugged)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "吃下此肉的生物須通過 DC 15 體質豁免，否則「昏迷」5 分鐘；若受到傷害或由他人以動作搖醒，昏迷立即解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "暖胃熱肉 (Meat, Hot)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "吃下後，24 小時內可忍受低至 -45°C 的極寒氣候。",
+      "rarity": "item"
+    },
+    {
+      "name": "毒生肉 (Meat, Poisoned)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "吃下此肉的生物須通過 DC 10 體質豁免，失敗承受 1d12 毒素傷害並中毒 24 小時（豁免成功傷害減半且不中毒）。",
+      "rarity": "item"
+    },
+    {
+      "name": "麻痺生肉 (Meat, Tainted)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "吃下此肉的生物須通過 DC 13 體質豁免，否則中毒 1 分鐘並同時陷入「麻痺」；受影響生物於其每回合結束時可重複進行體質豁免，成功則解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "網格捕蟲網 (Mega Bug Net)",
+      "cost": 1500,
+      "weight": "1 lb.",
+      "desc": "使用此網捕捉昆蟲時，你的敏捷（巧手）或感知（自然）檢定具有優勢；若檢定超過難度 4 點以上，額外獲得一隻昆蟲。檢定失敗時此工具會損毀。",
+      "rarity": "item"
+    },
+    {
+      "name": "精緻釣竿 (Mega Fishing Pole)",
+      "cost": 1500,
+      "weight": "3 lb.",
+      "desc": "使用此竿釣魚時，你的力量（運動）或敏捷（巧手）檢定具有優勢；若檢定超過難度 4 點以上，額外釣起一條魚。檢定失敗時此工具會損毀。",
+      "rarity": "item"
+    },
+    {
+      "name": "精鋼鐵鎬 (Mega Pickaxe)",
+      "cost": 1500,
+      "weight": "10 lb.",
+      "desc": "使用此鎬挖礦時，你的力量（運動）檢定具有優勢；若檢定超過難度 4 點以上，額外挖到一塊礦石。檢定失敗時此工具會損毀。",
+      "rarity": "item"
+    },
+    {
+      "name": "營養劑 (Nutrients)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "0.5 lb.",
+      "desc": "飲用後，最大生命值上限提高 5 點，並回復相應生命值。持續 8 小時。",
+      "rarity": "item"
+    },
+    {
+      "name": "大營養劑 (Mega Nutrients)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "飲用後，最大生命值上限提高 10 點，並回復相應生命值。持續 8 小時。",
+      "rarity": "item"
+    },
+    {
+      "name": "氧氣球 (Oxygen Supply)",
+      "cost": 15,
+      "weight": "1 lb.",
+      "desc": "充滿氧氣的球囊。提供長達 10 分鐘的可呼吸空氣。",
+      "rarity": "item"
+    },
+    {
+      "name": "染色彈 (Paintball)",
+      "cost": 20,
+      "weight": "0.5 lb.",
+      "desc": "命中目標將其標記 1 小時。追蹤被標記生物的察覺與求生檢定具有優勢。",
+      "rarity": "item"
+    },
+    {
+      "name": "落穴陷阱 (Pitfall Trap)",
+      "cost": 700,
+      "weight": "10 lb.",
+      "desc": "具 2 呎踏板與 10 呎立方深坑。當重量超過 20 磅且體型為巨型或更小 (Huge or smaller) 的生物踩踏時墜入坑洞，須通過 DC 14 力量豁免否則被「束縛」；受束縛者於其每回合結束時可重複進行力量豁免脫困。",
+      "rarity": "item"
+    },
+    {
+      "name": "落穴陷阱+ (Pitfall Trap+)",
+      "cost": 1500,
+      "weight": "10 lb.",
+      "desc": "與落穴陷阱相同（2 呎踏板、10 呎立方深坑，對象為 >20 磅且巨型或更小 (Huge or smaller) 生物），但力量豁免難度提升至 DC 18（回合結束可重複力量豁免脫困）。",
+      "rarity": "item"
+    },
+    {
+      "name": "毒煙霧彈 (Poison Smoke Bomb)",
+      "cost": 50,
+      "weight": "0.5 lb.",
+      "desc": "投擲至 40 呎內一點，1 輪後散發半徑 20 呎且造成重度遮蔽的毒煙（微風 4 輪吹散、強風 1 輪吹散）。在煙霧中開始回合的生物須通過 DC 13 體質豁免否則中毒 1 小時；中毒者於其每回合結束時可重複進行體質豁免解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "麻痺陷阱 (Shock Trap)",
+      "cost": 1000,
+      "weight": "10 lb.",
+      "desc": "大型以上生物踩入時，須通過 DC 14 體質豁免，否則「失能」且移動速度歸零 1 分鐘；受影響生物於其每回合結束時可重複進行體質豁免，成功則解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "麻痺陷阱+ (Shock Trap+)",
+      "cost": 2000,
+      "weight": "10 lb.",
+      "desc": "與麻痺陷阱相同（大型以上觸發，失能且速度歸零 1 分鐘），但體質豁免難度提升至 DC 18（回合結束可重複體質豁免解除）。",
+      "rarity": "item"
+    },
+    {
+      "name": "煙霧彈 (Smoke Bomb)",
+      "cost": 50,
+      "weight": "0.5 lb.",
+      "desc": "1 輪後散發 20 呎半徑煙霧，造成重度遮蔽（微風 4 輪吹散，強風 1 輪吹散）。",
+      "rarity": "item"
+    },
+    {
+      "name": "音爆彈 (Sonic Bomb)",
+      "cost": 100,
+      "weight": "0.5 lb.",
+      "desc": "投擲至 60 呎內一點引爆，使 30 呎內所有生物進行 DC 13 體質豁免，失敗者「耳聾」1 分鐘（對潛地魔物具奇效）；受影響生物於其每回合結束時可重複進行體質豁免解除。",
+      "rarity": "item"
+    },
+    {
+      "name": "麻醉彈 (Tranq Bomb)",
+      "cost": 50,
+      "weight": "0.5 lb.",
+      "desc": "投擲至 40 呎內命中目標。若目標 HP 低於 25% 且剩餘生命值 ≤ 5d8，將陷入「昏迷」24 小時。最多可疊加 3 顆（若第 3 顆仍未使其昏迷，目標接下來 24 小時內免疫麻醉彈）；無捕獲表魔物免疫。",
+      "rarity": "item"
+    },
+    {
+      "name": "陷阱機關 (Trap Tool)",
+      "cost": 500,
+      "weight": "10 lb.",
+      "desc": "必備的機械套件。用於將素材組裝成落穴陷阱或麻痺陷阱的核心組件。",
+      "rarity": "item"
+    },
+    {
+      "name": "烤得完美的肉 (Well-done Steak)",
+      "cost": null,
+      "craftOnly": true,
+      "weight": "1 lb.",
+      "desc": "當作一日口糧，接下來 8 小時內任意一項自選技能檢定獲得 +1 獎勵。",
+      "rarity": "item"
+    },
+    {
+      "name": "硬化藥丸 (Adamant Pill)",
+      "cost": 200,
+      "weight": "—",
+      "desc": "服用後在接下來的 10 分鐘內獲得 +2 AC 加成。不疊加數值，重複服用僅延長時間。",
+      "rarity": "magic",
+      "magicRarity": "uncommon",
+      "magicType": "Potion"
+    },
+    {
+      "name": "空氣藥水 (Air Philter)",
+      "cost": 75,
+      "weight": "1 lb.",
+      "desc": "1 小時內可在缺氧環境呼吸，且對有害氣體、煙霧及氣體／蒸氣類龍息的豁免檢定具有優勢。",
+      "rarity": "magic",
+      "magicRarity": "uncommon",
+      "magicType": "Potion"
+    },
+    {
+      "name": "古代秘藥 (Ancient Potion)",
+      "cost": 10000,
+      "weight": "1 lb.",
+      "desc": "飲用後立即回復 45 點生命值，並移除所有力竭 (Exhaustion) 等級。【家規】每日限飲用 1 次。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "硬化藥 (Armorskin)",
+      "cost": 375,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 8 小時內，你的 AC 基礎值變為 13 + 敏捷修正值。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "強走藥 (Dash Juice)",
+      "cost": 75,
+      "weight": "0.5 lb.",
+      "desc": "飲用後移動速度增加 10 呎，持續 1 小時。",
+      "rarity": "magic",
+      "magicRarity": "uncommon",
+      "magicType": "Potion"
+    },
+    {
+      "name": "鬼人藥 (Demondrug)",
+      "cost": 1500,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 1 小時內，你的力量屬性數值獲得 +2 加成。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "生命大粉塵 (Dust of Life)",
+      "cost": 1000,
+      "weight": "1 lb.",
+      "desc": "使 30 呎內你與最近的 7 個生物（不限友方），立即回復 1d6+2 點生命值。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Wondrous item"
+    },
+    {
+      "name": "能量飲料 (Energy Drink)",
+      "cost": 2000,
+      "weight": "0.5 lb.",
+      "desc": "飲用後，能立即減少一級力竭 (Exhaustion) 層數。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "漢方藥 (Herbal Medicine)",
+      "cost": 75,
+      "weight": "0.5 lb.",
+      "desc": "1 小時內對毒素豁免具優勢，並立即回復 1d4 HP。對不死與構裝生物無效。",
+      "rarity": "magic",
+      "magicRarity": "uncommon",
+      "magicType": "Potion"
+    },
+    {
+      "name": "生命粉塵 (Lifepowder)",
+      "cost": 300,
+      "weight": "1 lb.",
+      "desc": "使 30 呎內你與最近的 7 個生物（不限友方），立即回復 1d4+2 點生命值。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Wondrous item"
+    },
+    {
+      "name": "秘藥 (Max Potion)",
+      "cost": 10000,
+      "weight": "1 lb.",
+      "desc": "飲用後移除所有降低你最大生命值的效應，並立即回復 70 點生命值。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "強效空氣藥水 (Mega Air Philter)",
+      "cost": 180,
+      "weight": "1 lb.",
+      "desc": "24 小時內可在任何缺氧環境下呼吸，並對有害氣體、煙霧及氣體／蒸氣類龍息的豁免檢定具有優勢。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "硬化藥·大 (Mega Armorskin)",
+      "cost": 750,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 8 小時內，你的 AC 基礎值變為 15 + 敏捷修正值。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "強走藥·大 (Mega Dash Juice)",
+      "cost": 375,
+      "weight": "0.5 lb.",
+      "desc": "飲用後移動速度增加 20 呎，持續 1 小時。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "鬼人藥·大 (Mega Demondrug)",
+      "cost": 4000,
+      "weight": "0.5 lb.",
+      "desc": "飲用後 1 小時內，你的力量屬性數值獲得 +4 的極大加成。",
+      "rarity": "magic",
+      "magicRarity": "very rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "怪力藥丸 (Might Pill)",
+      "cost": 1500,
+      "weight": "—",
+      "desc": "1 分鐘內力量增加 +4（不與其他提升力量數值的效應疊加）；藥效結束後獲得一級力竭。",
+      "rarity": "magic",
+      "magicRarity": "common",
+      "magicType": "Potion"
+    },
+    {
+      "name": "精力劑 (Power Juice)",
+      "cost": 400,
+      "weight": "0.5 lb.",
+      "desc": "獲得法術「加速術 (Haste)」效果，持續 1 分鐘（需維持專注）。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    },
+    {
+      "name": "千里眼藥水 (Psychoserum)",
+      "cost": 500,
+      "weight": "0.5 lb.",
+      "desc": "暫時極度放大第六感。24 小時內，追蹤魔物的求生檢定獲優勢。",
+      "rarity": "magic",
+      "magicRarity": "rare",
+      "magicType": "Potion"
+    }
+  ],
+  "shops": {
+    "provision": [
+      {
+        "name": "解毒藥 (Antidote)",
+        "cost": 75,
+        "weight": "—"
+      },
+      {
+        "name": "硬化藥丸 (Adamant Pill)",
+        "cost": 200,
+        "weight": "—"
+      },
+      {
+        "name": "解毒石 (Antiseptic Stone)",
+        "cost": 50,
+        "weight": "1 lb."
+      },
+      {
+        "name": "硬化藥 (Armorskin)",
+        "cost": 375,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "噴氣爆彈 (Bounce Bomb)",
+        "cost": 50,
+        "weight": "5 lb."
+      },
+      {
+        "name": "大桶裝爆彈 (Lg Barrel-bomb)",
+        "cost": 250,
+        "weight": "20 lb."
+      },
+      {
+        "name": "小桶裝爆彈 (Sm Barrel-bomb)",
+        "cost": 35,
+        "weight": "5 lb."
+      },
+      {
+        "name": "烤肉架 (BBQ Spit)",
+        "cost": 1,
+        "weight": "4 lb."
+      },
+      {
+        "name": "素材彈殼 (Bomb Casing)",
+        "cost": 10,
+        "weight": "0 lb."
+      },
+      {
+        "name": "捕蟲網 (Bug Net)",
+        "cost": 2,
+        "weight": "1 lb."
+      },
+      {
+        "name": "剝取用小刀 (Carving Knife)",
+        "cost": 50,
+        "weight": "1 lb."
+      },
+      {
+        "name": "除冰洗劑 (Cleanser)",
+        "cost": 300,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "冷飲 (Cool Drink)",
+        "cost": 90,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "強走藥 (Dash Juice)",
+        "cost": 75,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "鬼人藥 (Demondrug)",
+        "cost": 1500,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "除臭劑 (Deodorant)",
+        "cost": 200,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "一次性耳塞 (Disposable Earplugs)",
+        "cost": 10,
+        "weight": "—"
+      },
+      {
+        "name": "生命大粉塵 (Dust of Life)",
+        "cost": 1000,
+        "weight": "1 lb."
+      },
+      {
+        "name": "能量飲料 (Energy Drink)",
+        "cost": 2000,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "糞便彈 (Dung Bomb)",
+        "cost": 100,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "閃光彈 (Flash Bomb)",
+        "cost": 100,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "毒煙霧彈 (Poison Smoke Bomb)",
+        "cost": 50,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "煙霧彈 (Smoke Bomb)",
+        "cost": 50,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "音爆彈 (Sonic Bomb)",
+        "cost": 100,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "麻醉彈 (Tranq Bomb)",
+        "cost": 50,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "漢方藥 (Herbal Medicine)",
+        "cost": 75,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "硬化笛 (Armor Horn)",
+        "cost": 1200,
+        "weight": "2 lb."
+      },
+      {
+        "name": "解毒笛 (Antidote Horn)",
+        "cost": 300,
+        "weight": "2 lb."
+      },
+      {
+        "name": "挑釁笛 (Field Horn)",
+        "cost": 400,
+        "weight": "2 lb."
+      },
+      {
+        "name": "回復笛 (Health Horn)",
+        "cost": 500,
+        "weight": "2 lb."
+      },
+      {
+        "name": "熱飲 (Hot Drink)",
+        "cost": 90,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "增強劑 (Immunizer)",
+        "cost": 180,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "生命粉塵 (Lifepowder)",
+        "cost": 300,
+        "weight": "1 lb."
+      },
+      {
+        "name": "硬化藥·大 (Mega Armorskin)",
+        "cost": 750,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "網格捕蟲網 (Mega Bug Net)",
+        "cost": 1500,
+        "weight": "1 lb."
+      },
+      {
+        "name": "強走藥·大 (Mega Dash Juice)",
+        "cost": 375,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "鬼人藥·大 (Mega Demondrug)",
+        "cost": 4000,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "精緻釣竿 (Mega Fishing Pole)",
+        "cost": 1500,
+        "weight": "3 lb."
+      },
+      {
+        "name": "精鋼鐵鎬 (Mega Pickaxe)",
+        "cost": 1500,
+        "weight": "10 lb."
+      },
+      {
+        "name": "怪力藥丸 (Might Pill)",
+        "cost": 1500,
+        "weight": "—"
+      },
+      {
+        "name": "染色彈 (Paintball)",
+        "cost": 20,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "千里眼藥水 (Psychoserum)",
+        "cost": 500,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "落穴陷阱 (Pitfall Trap)",
+        "cost": 700,
+        "weight": "10 lb."
+      },
+      {
+        "name": "落穴陷阱+ (Pitfall Trap+)",
+        "cost": 1500,
+        "weight": "10 lb."
+      },
+      {
+        "name": "麻痺陷阱 (Shock Trap)",
+        "cost": 1000,
+        "weight": "10 lb."
+      },
+      {
+        "name": "麻痺陷阱+ (Shock Trap+)",
+        "cost": 2000,
+        "weight": "10 lb."
+      }
+    ],
+    "general": [
+      {
+        "name": "算盤 (Abacus)",
+        "cost": 2,
+        "weight": "2 lb."
+      },
+      {
+        "name": "強酸瓶 (Acid, vial)",
+        "cost": 25,
+        "weight": "1 lb."
+      },
+      {
+        "name": "煉金術士之火 (Alchemist's fire, flask)",
+        "cost": 50,
+        "weight": "1 lb."
+      },
+      {
+        "name": "煉金工具組 (Alchemist's supplies)",
+        "cost": 50,
+        "weight": "8 lb."
+      },
+      {
+        "name": "萬能解毒劑 (Antitoxin, vial)",
+        "cost": 50,
+        "weight": "—"
+      },
+      {
+        "name": "旅行背包 (Backpack)",
+        "cost": 2,
+        "weight": "5 lb."
+      },
+      {
+        "name": "睡袋 (Bedroll)",
+        "cost": 1,
+        "weight": "7 lb."
+      },
+      {
+        "name": "玻璃空瓶 (Bottle, glass)",
+        "cost": 2,
+        "weight": "2 lb."
+      },
+      {
+        "name": "釀造工具包 (Brewer's supplies)",
+        "cost": 20,
+        "weight": "9 lb."
+      },
+      {
+        "name": "水桶 (Bucket)",
+        "cost": 0.05,
+        "costText": "5 cp",
+        "weight": "2 lb."
+      },
+      {
+        "name": "捕蟲網 (Bug net)",
+        "cost": 0.1,
+        "costText": "1 sp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "蠟燭 (Candle)",
+        "cost": 0.01,
+        "costText": "1 cp",
+        "weight": "—"
+      },
+      {
+        "name": "木箱 (Chest)",
+        "cost": 5,
+        "weight": "25 lb."
+      },
+      {
+        "name": "攀爬工具包 (Climber's kit)",
+        "cost": 25,
+        "weight": "12 lb."
+      },
+      {
+        "name": "旅行者便服 (Clothes, traveler's)",
+        "cost": 2,
+        "weight": "4 lb."
+      },
+      {
+        "name": "除臭劑 (Deodorant)",
+        "cost": 200,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "隨身瓶或酒杯 (Flask or tankard)",
+        "cost": 0.02,
+        "costText": "2 cp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "魚餌 - 破裂赤甲魚 (Fishing Lure, Arrowana)",
+        "cost": 1,
+        "weight": "0.25 lb."
+      },
+      {
+        "name": "魚餌 - 爆彈魚 (Fishing Lure, Popfish)",
+        "cost": 1,
+        "weight": "0.25 lb."
+      },
+      {
+        "name": "魚餌 - 刺身魚 (Fishing Lure, Sushifish)",
+        "cost": 1,
+        "weight": "0.25 lb."
+      },
+      {
+        "name": "魚餌 - 刺班金槍魚 (Fishing Lure, Tuna)",
+        "cost": 1,
+        "weight": "0.25 lb."
+      },
+      {
+        "name": "魚餌 - 磨刀魚 (Fishing Lure, Whetfish)",
+        "cost": 1,
+        "weight": "0.25 lb."
+      },
+      {
+        "name": "釣魚用具 (Fishing tackle)",
+        "cost": 1,
+        "weight": "4 lb."
+      },
+      {
+        "name": "攀爬用爪鉤 (Grappling hook)",
+        "cost": 2,
+        "weight": "4 lb."
+      },
+      {
+        "name": "治療工具包 (Healer's kit)",
+        "cost": 5,
+        "weight": "3 lb."
+      },
+      {
+        "name": "草藥師工具包 (Herbalism kit)",
+        "cost": 5,
+        "weight": "3 lb."
+      },
+      {
+        "name": "普通號角 (Horn)",
+        "cost": 3,
+        "weight": "2 lb."
+      },
+      {
+        "name": "墨水 (Ink, 1 ounce bottle)",
+        "cost": 10,
+        "weight": "—"
+      },
+      {
+        "name": "墨水筆 (Ink pen)",
+        "cost": 0.02,
+        "costText": "2 cp",
+        "weight": "—"
+      },
+      {
+        "name": "放大鏡 (Magnifying glass)",
+        "cost": 100,
+        "weight": "—"
+      },
+      {
+        "name": "野炊用具包 (Mess kit)",
+        "cost": 0.2,
+        "costText": "2 sp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "燈油 (Oil, flask)",
+        "cost": 0.1,
+        "costText": "1 sp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "毒藥工具包 (Poisoner's Kit)",
+        "cost": 50,
+        "weight": "2 lb."
+      },
+      {
+        "name": "治療藥水 (Potion of healing)",
+        "cost": 50,
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "野外口糧1天份 (Rations, 1 day)",
+        "cost": 0.5,
+        "costText": "5 sp",
+        "weight": "2 lb."
+      },
+      {
+        "name": "麻繩50尺 (Rope, hempen, 50 feet)",
+        "cost": 1,
+        "weight": "10 lb."
+      },
+      {
+        "name": "絲繩50尺 (Rope, silk, 50 feet)",
+        "cost": 10,
+        "weight": "5 lb."
+      },
+      {
+        "name": "布袋 (Sack)",
+        "cost": 0.01,
+        "costText": "1 cp",
+        "weight": "0.5 lb."
+      },
+      {
+        "name": "雙人帳篷 (Tent, two-person)",
+        "cost": 2,
+        "weight": "20 lb."
+      },
+      {
+        "name": "打火匣 (Tinderbox)",
+        "cost": 0.5,
+        "costText": "5 sp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "火把 (Torch)",
+        "cost": 0.01,
+        "costText": "1 cp",
+        "weight": "1 lb."
+      },
+      {
+        "name": "空藥水瓶 (Vial)",
+        "cost": 1,
+        "weight": "—"
+      },
+      {
+        "name": "裝滿的水袋 (Waterskin, full)",
+        "cost": 0.2,
+        "costText": "2 sp",
+        "weight": "5 lb."
+      }
+    ],
+    "smithy": [
+      {
+        "name": "滾珠袋 (Ball Bearings)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "2 lb.",
+        "tag": "冒險裝備",
+        "desc": "以動作撒於 10 呎見方地面，經過生物須通過 DC 10 敏捷豁免否則倒地（半速移動無須豁免）。"
+      },
+      {
+        "name": "鈴鐺 (Bell)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "—",
+        "tag": "冒險裝備",
+        "desc": "小型金屬鈴鐺，可作警報線或訊號道具使用。"
+      },
+      {
+        "name": "滑輪組 (Block and Tackle)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "5 lb.",
+        "tag": "冒險裝備",
+        "desc": "含滑輪與纜索機構，能舉起相當於你正常負重上限 4 倍的重量。"
+      },
+      {
+        "name": "鐵鍊 10 呎 (Chain, 10 ft)",
+        "cost": 5,
+        "costText": "5 gp",
+        "weight": "10 lb.",
+        "tag": "冒險裝備",
+        "desc": "堅固鐵鍊，具 10 點生命值，須通過 DC 20 力量檢定方可掙斷。"
+      },
+      {
+        "name": "撬棍 (Crowbar)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "5 lb.",
+        "tag": "冒險裝備",
+        "desc": "撬開門箱或施展槓桿力量時，力量檢定獲得優勢。"
+      },
+      {
+        "name": "攀爬爪鉤 (Grappling Hook)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "4 lb.",
+        "tag": "冒險裝備",
+        "desc": "綁上繩索投擲勾住岩壁或建築邊緣，用於攀爬高處或魔物巢穴。"
+      },
+      {
+        "name": "基本鐵錘 (Basic Hammer)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "3 lb.",
+        "tag": "冒險裝備",
+        "desc": "釘入岩釘、鐵釘或簡易敲擊修繕的標準手錘。"
+      },
+      {
+        "name": "長柄大錘 (Hammer, sledge)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "10 lb.",
+        "tag": "冒險裝備",
+        "desc": "雙手重型破拆大錘，適用於破壞鎖具、岩石或木門。"
+      },
+      {
+        "name": "捕獸夾 (Hunting trap)",
+        "cost": 5,
+        "costText": "5 gp",
+        "weight": "25 lb.",
+        "tag": "冒險裝備",
+        "desc": "以動作佈設於地面；踩踏生物須通過 DC 13 敏捷豁免，否則受 1d4 穿刺傷害並被夾住無法移動（DC 13 力量檢定脫困）。"
+      },
+      {
+        "name": "油燈 (Lamp)",
+        "cost": 0.5,
+        "costText": "5 sp",
+        "weight": "1 lb.",
+        "tag": "冒險裝備",
+        "desc": "散發 15 呎明亮光照與額外 30 呎微光，1 瓶燈油可燃燒 6 小時。"
+      },
+      {
+        "name": "牛眼提燈 (Lantern, bullseye)",
+        "cost": 10,
+        "costText": "10 gp",
+        "weight": "2 lb.",
+        "tag": "冒險裝備",
+        "desc": "投射 60 呎錐形明亮光照與額外 60 呎微光，1 瓶燈油可燃燒 6 小時。"
+      },
+      {
+        "name": "附蓋提燈 (Lantern, hooded)",
+        "cost": 5,
+        "costText": "5 gp",
+        "weight": "2 lb.",
+        "tag": "冒險裝備",
+        "desc": "散發 30 呎明亮光照與額外 30 呎微光，可降下燈罩縮減為 5 呎微光；1 瓶油燃燒 6 小時。"
+      },
+      {
+        "name": "鎖頭 (Lock)",
+        "cost": 10,
+        "costText": "10 gp",
+        "weight": "1 lb.",
+        "tag": "冒險裝備",
+        "desc": "附帶鑰匙的金屬鎖；無鑰匙者須以盜賊工具通過 DC 15 敏捷檢定方可開鎖。"
+      },
+      {
+        "name": "手銬 (Manacles)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "6 lb.",
+        "tag": "冒險裝備",
+        "desc": "可束縛小型或中型生物；逃脫須 DC 20 敏捷檢定，掙斷須 DC 20 力量檢定（開鎖 DC 15）。"
+      },
+      {
+        "name": "鋼鏡 (Mirror, steel)",
+        "cost": 5,
+        "costText": "5 gp",
+        "weight": "1/2 lb.",
+        "tag": "冒險裝備",
+        "desc": "拋光鋼製小鏡，適合窺視轉角或反射光線訊號。"
+      },
+      {
+        "name": "礦工十字鎬 (Pick, miner's)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "10 lb.",
+        "tag": "冒險裝備",
+        "desc": "在野外礦脈進行力量（運動）採礦檢定時必備的基礎挖掘工具。"
+      },
+      {
+        "name": "岩釘 (Piton)",
+        "cost": 0.05,
+        "costText": "5 cp",
+        "weight": "1/4 lb.",
+        "tag": "冒險裝備",
+        "desc": "可釘入岩縫以固定繩索，或楔入門縫阻擋開門。"
+      },
+      {
+        "name": "鐵鍋 (Pot, iron)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "10 lb.",
+        "tag": "冒險裝備",
+        "desc": "可盛裝約 1 加侖液體的厚重鑄鐵炊鍋。"
+      },
+      {
+        "name": "鐵鏟 (Shovel)",
+        "cost": 2,
+        "costText": "2 gp",
+        "weight": "5 lb.",
+        "tag": "冒險裝備",
+        "desc": "挖掘營地壕溝、掩埋陷阱或開掘鬆土的常用工具。"
+      },
+      {
+        "name": "鐵釘 10 根 (Spikes, iron (10))",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "5 lb.",
+        "tag": "冒險裝備",
+        "desc": "10 根粗鐵釘，可固定營帳、楔緊門框或搭建簡易支架。"
+      },
+      {
+        "name": "烹飪用具 (Cook's Utensils)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "8 lb.",
+        "tag": "工匠工具",
+        "desc": "調合各式熟肉、凍結漿果與料理（如貪食鮪魚英雄宴）的專用工匠工具。"
+      },
+      {
+        "name": "吹玻璃工具 (Glassblower's tools)",
+        "cost": 30,
+        "costText": "30 gp",
+        "weight": "5 lb.",
+        "tag": "工匠工具",
+        "desc": "用於製作弓用空瓶 (Empty Phial) 等玻璃容器的工匠工具。"
+      },
+      {
+        "name": "鐵匠工具 (Smith's tools)",
+        "cost": 20,
+        "costText": "20 gp",
+        "weight": "8 lb.",
+        "tag": "工匠工具",
+        "desc": "鍛造修繕金屬裝備，並調合各式輕／重弩彈藥的必備工匠工具。"
+      },
+      {
+        "name": "修補工具 (Tinker's tools)",
+        "cost": 50,
+        "costText": "50 gp",
+        "weight": "10 lb.",
+        "tag": "工匠工具",
+        "desc": "組裝陷阱、桶裝爆彈、投擲彈藥、狩獵笛飾品與精緻採集工具的核心工匠工具。"
+      },
+      {
+        "name": "木雕工具 (Woodcarver's tools)",
+        "cost": 1,
+        "costText": "1 gp",
+        "weight": "5 lb.",
+        "tag": "工匠工具",
+        "desc": "製作各類專用魚餌與骨製號角（解毒笛／硬化笛／挑釁笛／回復笛）的工匠工具。"
+      }
+    ],
+    "ammo": [
+      {
+        "name": "通常彈 Normal Ammo (20發)",
+        "cost": 1,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 80",
+        "desc": "輕／重弩通用基礎彈藥。最大攜帶上限：80 發。"
+      },
+      {
+        "name": "麻痺彈 Paralysis Ammo (1發)",
+        "cost": 4,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 4",
+        "desc": "輕／重弩通用異常彈藥，命中使目標進行體質豁免否則麻痺。最大攜帶上限：4 發。"
+      },
+      {
+        "name": "毒彈 Poison Ammo (1發)",
+        "cost": 4,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 8",
+        "desc": "輕／重弩通用異常彈藥，命中施加中毒效應。最大攜帶上限：8 發。"
+      },
+      {
+        "name": "回復彈 Lvl 1 Recover (1發)",
+        "cost": 5,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 4",
+        "desc": "輕／重弩通用輔助彈藥，命中友軍可為其回復生命值。最大攜帶上限：4 發。"
+      },
+      {
+        "name": "大回復彈 Lvl 2 Recover (1發)",
+        "cost": 7,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 4",
+        "desc": "輕／重弩通用高階輔助彈藥，提供更強治療量。最大攜帶上限：4 發。"
+      },
+      {
+        "name": "散彈 Spread Ammo (20發)",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕／重弩通用近距離霰彈，對錐形範圍造成傷害。最大攜帶上限：40 發。"
+      },
+      {
+        "name": "徹甲榴彈 Sticky Ammo (1發)",
+        "cost": 1,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 10",
+        "desc": "輕／重弩通用延時爆破彈，附著目標後引爆並造成暈眩／火焰傷害。最大攜帶上限：10 發。"
+      },
+      {
+        "name": "捕獲用麻醉彈 Tranq Ammo (1發)",
+        "cost": 50,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 20",
+        "desc": "輕／重弩通用捕獲彈藥，對瀕死且落入陷阱的魔物具麻醉彈效果。最大攜帶上限：20 發。"
+      },
+      {
+        "name": "貫通彈 Lvl 1 (20發) [重弩專用]",
+        "cost": 2,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 20",
+        "desc": "重弩專用線性穿透彈藥（Lvl 1）。最大攜帶上限：20 發。"
+      },
+      {
+        "name": "貫通彈 Lvl 2 (20發) [重弩專用]",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 20",
+        "desc": "重弩專用進階穿透彈藥（Lvl 2）。最大攜帶上限：20 發。"
+      },
+      {
+        "name": "貫通彈 Lvl 3 (20發) [重弩專用]",
+        "cost": 4,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 20",
+        "desc": "重弩專用最高階穿透彈藥（Lvl 3）。最大攜帶上限：20 發。"
+      },
+      {
+        "name": "擴散彈 Cluster Ammo (1發) [重弩專用]",
+        "cost": 5,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 5",
+        "desc": "重弩專用高爆分裂炮彈，分裂成多顆子彈炸裂大範圍區域。最大攜帶上限：5 發。"
+      },
+      {
+        "name": "斬裂彈 Slicing Ammo (1發) [重弩專用]",
+        "cost": 5,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 5",
+        "desc": "重弩專用附著切割彈，延遲爆發造成揮砍傷害（適合斷尾）。最大攜帶上限：5 發。"
+      },
+      {
+        "name": "龍擊彈 Wyvern Ammo (1發) [重弩專用]",
+        "cost": 10,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 3",
+        "desc": "重弩專用蓄力超高威力爆破彈，近距離錐形爆發。最大攜帶上限：3 發。"
+      },
+      {
+        "name": "硬化彈 Armor Ammo (1發) [輕弩專用]",
+        "cost": 8,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 5",
+        "desc": "輕弩專用輔助彈，命中友軍提升其 AC 防禦力。最大攜帶上限：5 發。"
+      },
+      {
+        "name": "鬼人彈 Demon Ammo (1發) [輕弩專用]",
+        "cost": 8,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 5",
+        "desc": "輕弩專用輔助彈，命中友軍強化其攻擊傷害。最大攜帶上限：5 發。"
+      },
+      {
+        "name": "滅龍彈 Dragon Ammo (20發) [輕弩專用]",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕弩專用屬性彈，造成龍屬性／力場或黯蝕對應傷害。屬性彈上限：40 發。"
+      },
+      {
+        "name": "火焰彈 Flaming Ammo (20發) [輕弩專用]",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕弩專用屬性彈，造成火焰傷害。屬性彈上限：40 發。"
+      },
+      {
+        "name": "貫通彈 Pierce Ammo (20發) [輕弩專用]",
+        "cost": 2,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕弩專用穿透彈藥。最大攜帶上限：40 發。"
+      },
+      {
+        "name": "睡眠彈 Sleep Ammo (1發) [輕弩專用]",
+        "cost": 5,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 5",
+        "desc": "輕弩專用異常彈藥，命中使目標進行豁免否則陷入睡眠狀態。最大攜帶上限：5 發。"
+      },
+      {
+        "name": "雷光彈 Thunder Ammo (20發) [輕弩專用]",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕弩專用屬性彈，造成閃電傷害。屬性彈上限：40 發。"
+      },
+      {
+        "name": "水冷彈 Water Ammo (20發) [輕弩專用]",
+        "cost": 3,
+        "weight": "1.5 lb.",
+        "maxCap": "上限 40",
+        "desc": "輕弩專用屬性彈，造成寒冷／水流對應傷害。屬性彈上限：40 發。"
+      },
+      {
+        "name": "箭矢 Arrows (20發)",
+        "cost": 1,
+        "weight": "1 lb.",
+        "maxCap": "依箭袋",
+        "desc": "標準弓箭用箭矢，一組 20 支，可搭配各類弓箭瓶料 (Coatings) 使用。"
+      },
+      {
+        "name": "強擊瓶 Power Coating (1發) [弓專用]",
+        "cost": 1,
+        "weight": "0.25 lb.",
+        "maxCap": "單發計價",
+        "desc": "塗抹於弓箭箭頭以強化箭矢威力（每 1 GP 對應 1 發／單次塗抹；進階強擊瓶+2/+3 與異常瓶多透過調合取得）。"
+      },
+      {
+        "name": "接擊瓶 Close Range Coating (1發) [弓專用]",
+        "cost": 1,
+        "weight": "0.25 lb.",
+        "maxCap": "單發計價",
+        "desc": "消除近身 5 呎內射擊弓箭的劣勢並強化近戰射擊（每 1 GP 對應 1 發塗抹）。"
+      },
+      {
+        "name": "雙連發通常彈 Normal Ammo (18發) [雙重連射弩]",
+        "cost": 1,
+        "weight": "1 lb.",
+        "maxCap": "依彈匣",
+        "desc": "雙重連射弩 (Dual Repeaters) 專用通常彈藥（18 發一組，其餘特種 DR 彈藥於草藥包調合）。"
+      }
+    ]
+  },
+  "crafting": {
+    "Alchemist": [
+      {
+        "name": "解毒石 (Antiseptic Stone)",
+        "item1": "地球結晶 (Earth Crystal)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "增強劑/催化劑 (Catalyst)",
+        "item1": "蜂蜜 (Honey)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "除冰洗劑 (Cleanser)",
+        "item1": "暖暖辣椒 (Hot Pepper)",
+        "item2": "破裂赤甲魚 (Burst Arrowana)",
+        "dc": 15,
+        "qty": "1d4"
+      },
+      {
+        "name": "火藥 (Gunpowder, 30 oz)",
+        "item1": "火焰草 (Fire Herb)",
+        "item2": "硝化傘菇 (Nitroshroom)",
+        "dc": 10,
+        "qty": "30 oz"
+      },
+      {
+        "name": "免疫劑 (Immunizer)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "捆綁菇 (Bindshroom)",
+        "dc": 15,
+        "qty": "10"
+      },
+      {
+        "name": "生命結晶 (Lifecrystals)",
+        "item1": "神仙蟲 (Godbug)",
+        "item2": "鳥龍種牙齒 (Bird Wyvern Fang)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "古代秘藥 (Ancient Potion)",
+        "item1": "大營養劑 (Mega Nutrients)",
+        "item2": "雪鹿角 (Kelbi Horn)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "秘藥 (Max Potion)",
+        "item1": "大營養劑 (Mega Nutrients)",
+        "item2": "心之毒菇 (Dragon Toadstool)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "治療藥水 (Potion of Healing)",
+        "item1": "藥草 (Herb)",
+        "item2": "藍色香菇 (Blue Mushroom)",
+        "dc": 10,
+        "qty": "1"
+      },
+      {
+        "name": "大治療藥水 (Potion of Greater Healing)",
+        "item1": "治療藥水 (Potion of Healing)",
+        "item2": "蜂蜜 (Honey)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "硬化藥丸 (Adamant Pill)",
+        "item1": "免疫劑 (Immunizer)",
+        "item2": "忍耐種子 (Adamant Seed)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "硬化藥 (Armorskin)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "忍耐種子 (Adamant Seed)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "硬化藥·大 (Mega Armorskin)",
+        "item1": "硬化藥 (Armorskin)",
+        "item2": "白濁精華 (Pale Extract)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "鬼人藥 (Demondrug)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "怪力種子 (Might Seed)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "鬼人藥·大 (Mega Demondrug)",
+        "item1": "鬼人藥 (Demondrug)",
+        "item2": "白濁精華 (Pale Extract)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "怪力藥丸 (Might Pill)",
+        "item1": "免疫劑 (Immunizer)",
+        "item2": "怪力種子 (Might Seed)",
+        "dc": 15,
+        "qty": "1"
+      }
+    ],
+    "Brewer": [
+      {
+        "name": "冷飲 (Cool Drink)",
+        "item1": "雪山草 (Snow Herb)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "冷飲 (Cool Drink)",
+        "item1": "苦蟲 (Bitterbug)",
+        "item2": "冰結晶 (Ice Crystal)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "強走藥 (Dash Juice)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "生肉 (Raw Meat)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "能量飲料 (Energy Drink)",
+        "item1": "硝化傘菇 (Nitroshroom)",
+        "item2": "蜂蜜 (Honey)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "熱飲 (Hot Drink)",
+        "item1": "暖暖辣椒 (Hot Pepper)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "強走藥·大 (Mega Dash Juice)",
+        "item1": "狂奔精華 (Dash Extract)",
+        "item2": "烤得完美的肉 (Well-done Steak)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "精力劑 (Power Juice)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "生肉 (Raw Meat)",
+        "dc": 15,
+        "qty": "1"
+      }
+    ],
+    "Cook": [
+      {
+        "name": "凍結漿果 (Frozen Berry)",
+        "item1": "熱帶漿果 (Tropical Berry)",
+        "item2": "冰結晶 (Ice Crystal)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "冰鎮熟肉 (Meat, Chilled)",
+        "item1": "烤得完美的肉 (Well-done Steak)",
+        "item2": "雪山草 (Snow Herb)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "麻醉生肉 (Meat, Drugged)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "眠草 (Sleep Herb)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "暖胃熱肉 (Meat, Hot)",
+        "item1": "烤得完美的肉 (Well-done Steak)",
+        "item2": "暖暖辣椒 (Hot Pepper)",
+        "dc": 10,
+        "qty": "1"
+      },
+      {
+        "name": "毒生肉 (Meat, Poisoned)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "毒傘菇 (Toadstool)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "麻痺生肉 (Meat, Tainted)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "麻痺香菇 (Parashroom)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "烤得完美的肉 (Well-done Steak)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "—",
+        "dc": 15,
+        "qty": "1"
+      }
+    ],
+    "Glassblower": [
+      {
+        "name": "空瓶 (Empty Phial)",
+        "item1": "小型骨殼 (Sm Bone Husk)",
+        "item2": "磨刀魚 (Whetfish)",
+        "dc": 12,
+        "qty": "10"
+      }
+    ],
+    "Herbalism": [
+      {
+        "name": "解毒藥 (Antidote)",
+        "item1": "解毒草 (Antidote Herb)",
+        "item2": "藍色香菇 (Blue Mushroom)",
+        "dc": 10,
+        "qty": "1"
+      },
+      {
+        "name": "漢方藥 (Herbal Medicine)",
+        "item1": "仙人掌花 (Cactus Flower)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "漢方藥 (Herbal Medicine)",
+        "item1": "昏暗草根 (Gloamgrass Root)",
+        "item2": "苦蟲 (Bitterbug)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "生命粉塵 (Lifepowder)",
+        "item1": "生命結晶 (Lifecrystals)",
+        "item2": "鳥龍種牙齒 (Bird Wyvern Fang)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "營養劑 (Nutrients)",
+        "item1": "神仙蟲 (Godbug)",
+        "item2": "藍色香菇 (Blue Mushroom)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "大營養劑 (Mega Nutrients)",
+        "item1": "營養劑 (Nutrients)",
+        "item2": "蜂蜜 (Honey)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "爆破瓶 (Blast Coating)",
+        "item1": "爆裂赤甲魚 (Bomb Arrowana)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "接擊瓶 (Close Range Coating)",
+        "item1": "磨刀魚 (Whetfish)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "麻痺瓶 (Paralysis Coating)",
+        "item1": "麻痺香菇 (Parashroom)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "毒瓶 (Poison Coating)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "強擊瓶 (Power Coating)",
+        "item1": "火焰草 (Fire Herb)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "強擊瓶 (Power Coating)",
+        "item1": "硝化傘菇 (Nitroshroom)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "強擊瓶+2 (Power Coating+2)",
+        "item1": "硝化傘菇 (Nitroshroom)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 14,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "強擊瓶+3 (Power Coating+3)",
+        "item1": "硝化傘菇 (Nitroshroom)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 16,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "睡眠瓶 (Sleep Coating)",
+        "item1": "眠草 (Sleep Herb)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "火焰彈 (Blaze Ammo)",
+        "item1": "硝化傘菇 (Nitroshroom)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "5",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "冰結彈 (Cryo Ammo)",
+        "item1": "雪山草 (Snow Herb)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "10",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "晨星彈 (Dawnstar Ammo)",
+        "item1": "興奮菇 (Exciteshroom)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "5",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "全口徑彈 (Full-Bore Ammo)",
+        "item1": "針果 (Needleberry)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "5",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "神射手彈 (Marksman Ammo)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "5",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "通常彈 (Normal Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "10",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "風暴彈 (Storm Ammo)",
+        "item1": "雷光蟲 (Thunderbug)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "黏菌彈 (Slime Ammo)",
+        "item1": "黏著草 (Sap Plant)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "麻醉彈 (Tranq Ammo)",
+        "item1": "眠草 (Sleep Herb)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "雙連發弩 (DR Ammo)"
+      },
+      {
+        "name": "暮光彈 (Twilight Ammo)",
+        "item1": "昏暗草根 (Gloamgrass Root)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "雙連發弩 (DR Ammo)"
+      }
+    ],
+    "Poisoner": [
+      {
+        "name": "麻醉生肉 (Meat, Drugged)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "眠草 (Sleep Herb)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "毒生肉 (Meat, Poisoned)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "毒傘菇 (Toadstool)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "麻痺生肉 (Meat, Tainted)",
+        "item1": "生肉 (Raw Meat)",
+        "item2": "麻痺香菇 (Parashroom)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "毒子彈 (Poison Ammo)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1d4",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "毒子彈 (Poison Ammo)",
+        "item1": "小型骨殼 (Sm Bone Husk)",
+        "item2": "紅速龍毒牙 (Ioprey Fang)",
+        "dc": 15,
+        "qty": "1d4+1",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "毒瓶 (Poison Coating)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "弓用瓶料"
+      },
+      {
+        "name": "毒藥劑瓶 (Poison Phial)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "空瓶 (Empty Phial)",
+        "dc": 12,
+        "qty": "5"
+      }
+    ],
+    "Smith": [
+      {
+        "name": "通常彈 (Normal Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "針果 (Needleberry)",
+        "dc": 10,
+        "qty": "20",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "麻痺彈 (Paralysis Ammo)",
+        "item1": "黃速龍毒牙 (Genprey Fang)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "麻痺彈 (Paralysis Ammo)",
+        "item1": "麻痺香菇 (Parashroom)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "毒子彈 (Poison Ammo)",
+        "item1": "毒傘菇 (Toadstool)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1d4",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "毒子彈 (Poison Ammo)",
+        "item1": "小型骨殼 (Sm Bone Husk)",
+        "item2": "紅速龍毒牙 (Ioprey Fang)",
+        "dc": 15,
+        "qty": "1d4+1",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "回復彈 Lvl 1 (Recover Lvl 1)",
+        "item1": "藥草 (Herb)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1d2",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "回復彈 Lvl 2 (Recover Lvl 2)",
+        "item1": "回復彈 Lvl 1 (Recovery Lvl 1)",
+        "item2": "蜂蜜 (Honey)",
+        "dc": 12,
+        "qty": "1",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "散彈 (Spread Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "散彈果 (Scatternut)",
+        "dc": 12,
+        "qty": "20",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "散彈 (Spread Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "鳥龍種牙齒 (Bird Wyvern Fang)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "徹甲榴彈 (Sticky Ammo)",
+        "item1": "散彈果 (Scatternut)",
+        "item2": "—",
+        "dc": 12,
+        "qty": "1d6",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "麻醉彈 (Tranq Ammo)",
+        "item1": "眠草 (Sleep Herb)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "1d4",
+        "tag": "輕／重弩通用"
+      },
+      {
+        "name": "硬化彈 (Armor Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "忍耐種子 (Adamant Seed)",
+        "dc": 15,
+        "qty": "1d4",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "鬼人彈 (Demon Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "怪力種子 (Might Seed)",
+        "dc": 15,
+        "qty": "1d4",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "滅龍彈 (Dragon Ammo)",
+        "item1": "大型骨殼 (Lg Bone Husk)",
+        "item2": "龍殺果 (Dragon Seed)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "火焰彈 (Flaming Ammo)",
+        "item1": "火焰草 (Fire Herb)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 12,
+        "qty": "20",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "貫通彈 (Pierce Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "藍速龍毒牙 (Velociprey Fang)",
+        "dc": 12,
+        "qty": "20",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "睡眠彈 (Sleep Ammo)",
+        "item1": "眠草 (Sleep Herb)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 15,
+        "qty": "1d2",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "睡眠彈 (Sleep Ammo)",
+        "item1": "睡眠魚 (Sleepyfish)",
+        "item2": "小型骨殼 (Sm Bone Husk)",
+        "dc": 15,
+        "qty": "1d2",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "雷光彈 (Thunder Ammo)",
+        "item1": "雷光蟲 (Thunderbug)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "水冷彈 (Water Ammo)",
+        "item1": "磨刀魚 (Whetfish)",
+        "item2": "空心果 (Huskberry)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "輕弩專用 (LBG)"
+      },
+      {
+        "name": "擴散彈 (Cluster Ammo)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "爆裂果 (Bomberry)",
+        "dc": 12,
+        "qty": "2",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "擴散彈 (Cluster Ammo)",
+        "item1": "小型骨殼 (Sm Bone Husk)",
+        "item2": "鳥龍種牙齒 (Bird Wyvern Fang)",
+        "dc": 15,
+        "qty": "1d4",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "貫通彈 Lvl 1 (Pierce Lvl 1)",
+        "item1": "空心果 (Huskberry)",
+        "item2": "藍速龍毒牙 (Velociprey Fang)",
+        "dc": 12,
+        "qty": "20",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "貫通彈 Lvl 2 (Pierce Lvl 2)",
+        "item1": "小型骨殼 (Sm Bone Husk)",
+        "item2": "刺班金槍魚 (Pin Tuna)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "貫通彈 Lvl 3 (Pierce Lvl 3)",
+        "item1": "大型骨殼 (Lg Bone Husk)",
+        "item2": "刺班金槍魚 (Pin Tuna)",
+        "dc": 15,
+        "qty": "20",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "斬裂彈 (Slicing Ammo)",
+        "item1": "大型骨殼 (Lg Bone Husk)",
+        "item2": "磨刀魚 (Whetfish)",
+        "dc": 15,
+        "qty": "1d4",
+        "tag": "重弩專用 (HBG)"
+      },
+      {
+        "name": "龍擊彈 (Wyvern Ammo)",
+        "item1": "爆裂果 (Bomberry)",
+        "item2": "—",
+        "dc": 12,
+        "qty": "1",
+        "tag": "重弩專用 (HBG)"
+      }
+    ],
+    "Tinker": [
+      {
+        "name": "空氣藥水 (Air Philter)",
+        "item1": "催化劑 (Catalyst)",
+        "item2": "空氣草 (Airweed)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "強效空氣藥水 (Mega Air Philter)",
+        "item1": "空氣草 (Airweed)",
+        "item2": "狂奔精華 (Dash Extract)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "捕獸網 (Net)",
+        "item1": "蜘蛛網 (Spiderweb)",
+        "item2": "常春藤 (Ivy)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "染色彈 (Paintball)",
+        "item1": "黏著草 (Sap Plant)",
+        "item2": "染色果 (Paintberry)",
+        "dc": 10,
+        "qty": "1d4"
+      },
+      {
+        "name": "氧氣球 (Oxygen Supply)",
+        "item1": "素材彈殼 (Bomb Casing)",
+        "item2": "空氣草 (Airweed)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "解毒笛 (Antidote Horn)",
+        "item1": "號角 (Horn)",
+        "item2": "解毒石 (Antiseptic Stone)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "硬化笛 (Armor Horn)",
+        "item1": "強效硬化藥 (Mega Armorskin)",
+        "item2": "中型魔物骨 (Med Monster Bone)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "挑釁笛 (Field Horn)",
+        "item1": "小型魔物骨 (Sm Monster Bone)",
+        "item2": "—",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "回復笛 (Health Horn)",
+        "item1": "生命粉塵 (Lifepowder)",
+        "item2": "號角 (Horn)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "素材彈殼 (Bomb Casing)",
+        "item1": "黏著草 (Sap Plant)",
+        "item2": "小石子 (Stone)",
+        "dc": 10,
+        "qty": "10"
+      },
+      {
+        "name": "糞便彈 (Dung Bomb)",
+        "item1": "素材彈殼 (Bomb Casing)",
+        "item2": "魔物糞便 (Dung)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "閃光彈 (Flash Bomb)",
+        "item1": "素材彈殼 (Bomb Casing)",
+        "item2": "閃光蟲 (Flashbug)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "毒煙霧彈 (Poison Smoke Bomb)",
+        "item1": "素材彈殼 (Bomb Casing)",
+        "item2": "毒傘菇 (Toadstool)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "煙霧彈 (Smoke Bomb)",
+        "item1": "素材彈殼 (Bomb Casing)",
+        "item2": "常春藤 (Ivy)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "音爆彈 (Sonic Bomb)",
+        "item1": "火藥 10 oz (Gunpowder)",
+        "item2": "鳴袋 (Screamer Sac)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "麻醉彈 (Tranq Bomb)",
+        "item1": "眠草 (Sleep Herb)",
+        "item2": "素材彈殼 (Bomb Casing)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "噴氣爆彈 (Bounce Bomb)",
+        "item1": "小桶裝爆彈 (Sm Barrel Bomb)",
+        "item2": "火藥 80 oz (Gunpowder)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "小桶裝爆彈 (Sm Barrel-bomb)",
+        "item1": "小空桶 (Small Barrel)",
+        "item2": "火藥 80 oz (Gunpowder)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "大桶裝爆彈 (Lg Barrel-bomb)",
+        "item1": "火藥 160 oz (Gunpowder)",
+        "item2": "大空桶 (Large Barrel)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "網格捕蟲網 (Mega Bug Net)",
+        "item1": "捕獸網 (Net)",
+        "item2": "任意高階獸骨 (Rare+ bone)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "精緻釣竿 (Mega Fishing Pole)",
+        "item1": "常春藤 (Ivy)",
+        "item2": "任意高階獸骨 (Rare+ bone)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "精鋼鐵鎬 (Mega Pickaxe)",
+        "item1": "任意高階礦石 (Rare+ mineral)",
+        "item2": "任意高階獸骨 (Rare+ bone)",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "落穴陷阱 (Pitfall Trap)",
+        "item1": "捕獸網 (Net)",
+        "item2": "陷阱機關 (Trap Tool)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "落穴陷阱+ (Pitfall Trap+)",
+        "item1": "捕獸網 (Net)",
+        "item2": "陷阱機關 (Trap Tool)",
+        "dc": 23,
+        "qty": "1"
+      },
+      {
+        "name": "麻痺陷阱 (Shock Trap)",
+        "item1": "雷光蟲 (Thunderbug)",
+        "item2": "陷阱機關 (Trap Tool)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "麻痺陷阱+ (Shock Trap+)",
+        "item1": "雷光蟲 (Thunderbug)",
+        "item2": "陷阱機關 (Trap Tool)",
+        "dc": 23,
+        "qty": "1"
+      }
+    ],
+    "Woodcarver": [
+      {
+        "name": "魚餌 - 破裂赤甲魚 (Arrowana)",
+        "item1": "蟋蟀 (Cricket)",
+        "item2": "蒼蠅 (Bughopper)",
+        "dc": 10,
+        "qty": "1"
+      },
+      {
+        "name": "魚餌 - 爆彈魚 (Popfish)",
+        "item1": "螢火蟲 (Firefly)",
+        "item2": "蒼蠅 (Bughopper)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "魚餌 - 刺身魚 (Sushifish)",
+        "item1": "蚯蚓 (Worm)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "魚餌 - 刺班金槍魚 (Tuna)",
+        "item1": "蚯蚓 (Worm)",
+        "item2": "木匠蟲／黏著蟲 (Carpenterbug)",
+        "dc": 10,
+        "qty": "1"
+      },
+      {
+        "name": "魚餌 - 磨刀魚 (Whetfish)",
+        "item1": "木匠蟲／黏著蟲 (Carpenterbug)",
+        "item2": "昆蟲空殼 (Insect Husk)",
+        "dc": 12,
+        "qty": "1"
+      },
+      {
+        "name": "解毒笛 (Antidote Horn)",
+        "item1": "任意獸骨 (Any Bone)",
+        "item2": "解毒石 (Antiseptic Stone)",
+        "dc": 17,
+        "qty": "1"
+      },
+      {
+        "name": "硬化笛 (Armor Horn)",
+        "item1": "中型魔物骨 (Med Monster Bone)",
+        "item2": "強效硬化藥 (Mega Armorskin)",
+        "dc": 20,
+        "qty": "1"
+      },
+      {
+        "name": "挑釁笛 (Field Horn)",
+        "item1": "任意獸骨 (Any Bone)",
+        "item2": "—",
+        "dc": 15,
+        "qty": "1"
+      },
+      {
+        "name": "回復笛 (Health Horn)",
+        "item1": "任意獸骨 (Any Bone)",
+        "item2": "生命粉塵 (Lifepowder)",
+        "dc": 17,
+        "qty": "1"
+      }
+    ]
+  },
+  "resources": {
+    "bonepile": [
+      {
+        "rarity": "Common",
+        "name": "普通獸骨 (Bone)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "常見的骨頭，磨損嚴重且無法辨識原屬魔物。"
+      },
+      {
+        "rarity": "Common",
+        "name": "小型骨殼 (Sm Bone Husk)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "骨製彈藥外殼，適合製造高等彈藥。"
+      },
+      {
+        "rarity": "Common",
+        "name": "大型骨殼 (Lg Bone Husk)",
+        "val": "2 cp",
+        "craft": "Y",
+        "desc": "能承受高壓爆炸的重弩彈藥外殼。"
+      },
+      {
+        "rarity": "Common",
+        "name": "小型魔物骨 (Sm Monster Bone)",
+        "val": "10 gp",
+        "craft": "Y",
+        "desc": "升級武器至「非凡 (Uncommon)」品質必備。"
+      },
+      {
+        "rarity": "Common",
+        "name": "鳥龍種獸骨 (Bird Wyvern Bone)",
+        "val": "10 gp",
+        "craft": "N",
+        "desc": "升級防具至「非凡 (Uncommon)」品質必備。"
+      },
+      {
+        "rarity": "Common",
+        "name": "巨大獸骨 (Jumbo Bone)",
+        "val": "10 gp",
+        "craft": "N",
+        "desc": "升級防具至「非凡 (Uncommon)」品質必備。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "獸龍種獸骨 (Brute Bone)",
+        "val": "40 gp",
+        "craft": "N",
+        "desc": "升級防具至「珍稀 (Rare)」品質必備。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "中型魔物骨 (Med Monster Bone)",
+        "val": "40 gp",
+        "craft": "Y",
+        "desc": "升級防具至「珍稀 (Rare)」品質。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "堅龍骨 (Monster Bone+)",
+        "val": "40 gp",
+        "craft": "N",
+        "desc": "升級武器至「珍稀 (Rare)」品質。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "大型魔物骨 (Lg Monster Bone)",
+        "val": "250 gp",
+        "craft": "N",
+        "desc": "升級防具至「極珍稀 (Very Rare)」品質。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "重龍骨 (Monster Toughbone)",
+        "val": "250 gp",
+        "craft": "N",
+        "desc": "升級武器至「極珍稀 (Very Rare)」品質。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "古龍骨 (Elder Dragon Bone)",
+        "val": "900 gp",
+        "craft": "N",
+        "desc": "遠古龍族身上不朽的骨頭。可將防具強化至任意稀有度。"
+      }
+    ],
+    "fish": [
+      {
+        "rarity": "Common",
+        "name": "爆裂赤甲魚 (Bomb Arrowana)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "死亡時會引發小型火藥級別爆炸的魚類。"
+      },
+      {
+        "rarity": "Common",
+        "name": "破裂赤甲魚 (Burst Arrowana)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "死亡時體內多重氣囊會猛烈破裂的熱帶魚。"
+      },
+      {
+        "rarity": "Common",
+        "name": "刺班金槍魚 (Pin Tuna)",
+        "val": "2 sp",
+        "craft": "Y",
+        "desc": "下顎覆蓋細密針刺，常用於貫通彈的製造。"
+      },
+      {
+        "rarity": "Common",
+        "name": "睡眠魚 (Sleepyfish)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "富含強烈催眠成分的魚類，用於調合睡眠彈與睡眠瓶。"
+      },
+      {
+        "rarity": "Common",
+        "name": "刺身魚 (Sushifish)",
+        "val": "1 gp",
+        "craft": "N",
+        "desc": "極其美味，生吃可立即回復 1d4 HP，並作為 1 日份口糧。"
+      },
+      {
+        "rarity": "Common",
+        "name": "磨刀魚 (Whetfish)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "背鰭硬度宛如天然砥石，極適合用於打磨利刃與製作彈瓶。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "爆彈魚 (Popfish)",
+        "val": "20 gp",
+        "craft": "N",
+        "desc": "死亡時會發出清脆爆鳴聲的珍貴亮色魚類。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "疲勞魚 (Wanchovy)",
+        "val": "20 gp",
+        "craft": "N",
+        "desc": "攝入此魚的生物必須通過 DC 12 體質豁免，否則增加一級力竭。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "深藍割喉魚 (Blue Cutthroat)",
+        "val": "550 gp",
+        "craft": "N",
+        "desc": "散發藍光的魚。採集時受 1 點穿刺傷害。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "貪吃鮪魚 (Glutton Tuna)",
+        "val": "2 gp",
+        "craft": "N",
+        "desc": "會吞噬一切。剖開魚腹有機會獲得隨機額外的素材或道具。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "小黃金魚 (Small Goldenfish)",
+        "val": "500 gp",
+        "craft": "N",
+        "desc": "不可思議地小且全身閃耀金光的魚類。能賣出極高價錢。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "古代魚 (Ancient Fish)",
+        "val": "850 gp",
+        "craft": "N",
+        "desc": "活化石。可作為升級任何武器或防具至任何品質的萬用素材。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "長槍鮪魚 (Speartuna)",
+        "val": "600 gp",
+        "craft": "N",
+        "desc": "巨大且珍貴的巨型長槍魚類。"
+      },
+      {
+        "rarity": "Legendary",
+        "name": "貪食鮪魚 (Gastronome Tuna)",
+        "val": "1000 gp",
+        "craft": "N",
+        "desc": "需進行 DC 20 烹飪檢定：成功後具有法術「英雄宴 (Heroes' Feast)」等同神效；若檢定失敗則烤焦且完全無法食用。"
+      }
+    ],
+    "insect": [
+      {
+        "rarity": "Common",
+        "name": "苦蟲 (Bitterbug)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "生吞有 50% 機率直接解除中毒狀態。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蒼蠅 (Bughopper)",
+        "val": "5 cp",
+        "craft": "Y",
+        "desc": "散發出讓魚類瘋狂的氣味。當作釣餌時，釣魚檢定 +1。"
+      },
+      {
+        "rarity": "Common",
+        "name": "木匠蟲／黏著蟲 (Carpenterbug)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "體內黏液與銳利下顎使其被當作工匠與魚餌調合材料。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蟋蟀 (Cricket)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "精力充沛的蟲子。當作釣餌時，釣魚檢定 +2。"
+      },
+      {
+        "rarity": "Common",
+        "name": "螢火蟲 (Firefly)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "總是發著微光的蟲。當作釣餌時，釣魚檢定 +1。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蜂蜜 (Honey)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "透過煉金工具檢定（DC 10）加入任意治療藥水中，可使藥水治療效果額外提升 1d4（每瓶藥水限加入 1 份）。"
+      },
+      {
+        "rarity": "Common",
+        "name": "昆蟲空殼 (Insect Husk)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "死亡昆蟲的遺骸。可當雙連發弩特種彈藥的彈殼。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蛇蜂幼蟲 (Snakebee Larva)",
+        "val": "3 sp",
+        "craft": "N",
+        "desc": "蛇形幼蟲。當作釣餌時，釣魚檢定 +3。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蜘蛛網 (Spiderweb)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "極具延展性與黏性的網子，是調合捕獸網的原料。"
+      },
+      {
+        "rarity": "Common",
+        "name": "蚯蚓 (Worm)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "當作釣餌時，釣魚檢定 +1。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "閃光蟲 (Flashbug)",
+        "val": "20 gp",
+        "craft": "Y",
+        "desc": "受到衝擊會散發刺眼強光，調合閃光彈的核心材料。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "神仙蟲 (Godbug)",
+        "val": "30 gp",
+        "craft": "Y",
+        "desc": "壽命千年的神奇昆蟲，常作為營養劑與生命結晶原料。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "雷光蟲 (Thunderbug)",
+        "val": "40 gp",
+        "craft": "Y",
+        "desc": "受到打擊向外放射劇烈電能，調合麻痺陷阱的主料。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "櫻花鈴蟲 (Blossom Cricket)",
+        "val": "200 gp",
+        "craft": "N",
+        "desc": "如同花朵般美麗的鈴蟲，其清脆鳴叫聲能敞開最冷酷的心扉。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "毒蜘蛛 (Toxic Kumori)",
+        "val": "100 gp",
+        "craft": "N",
+        "desc": "通過 DC 10 毒藥包檢定可榨取成毒液，效力等同「巨蛇毒液 (Serpent Venom)」。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "帝王蝗蟲 (Emperor Locust)",
+        "val": "900 gp",
+        "craft": "N",
+        "desc": "擁有極其堅硬外殼的巨大蝗蟲王者。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "大毒蜘蛛 (Large Toxic Kumori)",
+        "val": "600 gp",
+        "craft": "N",
+        "desc": "通過 DC 15 毒藥包檢定可榨取成劇毒，效力等同「飛龍毒液 (Wyvern Poison)」。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "大角鳳蝶 (Great Hornfly)",
+        "val": "750 gp",
+        "craft": "N",
+        "desc": "擁有巨大巨角與厚重甲殼，卻帶有如蝴蝶般優雅的獨特昆蟲。"
+      },
+      {
+        "rarity": "Legendary",
+        "name": "王族馬陸/國王金龜 (King Scarab)",
+        "val": "1750 gp",
+        "craft": "N",
+        "desc": "甲蟲中的皇室階級，擁有光彩奪目的翅膀與最堅硬的外殼。"
+      },
+      {
+        "rarity": "Legendary",
+        "name": "幻影蝴蝶 (Phantom Butterfly)",
+        "val": "2000 gp",
+        "craft": "N",
+        "desc": "極少被目擊。其翅膀閃耀著如同璀璨寶石般的光澤。"
+      }
+    ],
+    "mineral": [
+      {
+        "rarity": "Common",
+        "name": "鎧玉 (Armor Sphere)",
+        "val": "10 gp",
+        "craft": "N",
+        "desc": "將防具強化至 Uncommon 的奇特礦石。"
+      },
+      {
+        "rarity": "Common",
+        "name": "地球結晶 (Earth Crystal)",
+        "val": "10 gp",
+        "craft": "N",
+        "desc": "地脈深處高壓形成的結晶，可用於將武器強化至 Uncommon。"
+      },
+      {
+        "rarity": "Common",
+        "name": "冰結晶 (Ice Crystal)",
+        "val": "6 sp",
+        "craft": "Y",
+        "desc": "在常溫下也絕不融化的深山堅冰，調合冷飲與凍結漿果的絕佳原物料。"
+      },
+      {
+        "rarity": "Common",
+        "name": "小石子 (Stone)",
+        "val": "1 cp",
+        "craft": "Y",
+        "desc": "隨處可見的石頭。可當作投擲武器，造成 1 點傷害。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "堅鎧玉 (Hard Armor Sphere)",
+        "val": "40 gp",
+        "craft": "N",
+        "desc": "將防具升級到 Rare (珍稀) 品質。可於鐵匠鋪兌換 2 顆鎧玉。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "燕雀石 (Machalite Ore)",
+        "val": "40 gp",
+        "craft": "N",
+        "desc": "可用於將武器升級至珍稀 (Rare) 品質。可於鐵匠鋪兌換 2 顆地球結晶。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "輝龍石 (Dragonite Ore)",
+        "val": "250 gp",
+        "craft": "N",
+        "desc": "蘊含微弱古龍抗性的稀有赤色金屬礦。將武器升級至極珍稀 (Very Rare) 品質，亦可於鐵匠鋪兌換 2 個燕雀石。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "重鎧玉 (Heavy Armor Sphere)",
+        "val": "250 gp",
+        "craft": "N",
+        "desc": "將防具升級到極珍稀 (Very Rare) 品質。可於鐵匠鋪兌換 2 顆堅鎧玉。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "生命結晶 (Lifecrystals)",
+        "val": "150 gp",
+        "craft": "Y",
+        "desc": "可用動作激發，散發「照明術」光芒長達一小時後碎裂。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "光水晶 (Lightcrystal)",
+        "val": "250 gp",
+        "craft": "N",
+        "desc": "蘊含極亮光輝的水晶，其效果等同毒怪鳥 (Gypceros) 頭上的閃光礦物。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "靈鶴石 (Carbalite Ore)",
+        "val": "900 gp",
+        "craft": "N",
+        "desc": "極致硬度亮銀礦石。將武器升級到傳說 (Legendary) 級別核心。可於鐵匠鋪兌換 2 顆輝龍石。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "王鎧玉 (Royal Armor Sphere)",
+        "val": "900 gp",
+        "craft": "N",
+        "desc": "將防具升級到傳說 (Legendary) 品質的至寶。可於鐵匠鋪兌換 2 顆重鎧玉。"
+      }
+    ],
+    "mushroom": [
+      {
+        "rarity": "Common",
+        "name": "藍色香菇 (Blue Mushroom)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "具備活血增強體力效果，調合治療藥水與解毒藥的核心。"
+      },
+      {
+        "rarity": "Common",
+        "name": "毒傘菇 (Toadstool)",
+        "val": "5 cp",
+        "craft": "Y",
+        "desc": "生吃能當口糧，但須通過 DC 10 體質豁免否則中毒 24 小時。"
+      },
+      {
+        "rarity": "Common",
+        "name": "硝化傘菇 (Nitroshroom)",
+        "val": "4 gp",
+        "craft": "Y",
+        "desc": "揉碎灑在地上可作為無煙無光營火維持燃燒 8 小時。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "麻痺香菇 (Parashroom)",
+        "val": "20 gp",
+        "craft": "Y",
+        "desc": "含有神經毒素。與生肉共同烹調可做成麻痺生肉誘餌。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "捆綁菇 (Bindshroom)",
+        "val": "100 gp",
+        "craft": "Y",
+        "desc": "採集時防護不當須通過 DC 15 體質豁免，否則麻痺 1 分鐘。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "興奮菇 (Exciteshroom)",
+        "val": "100 gp",
+        "craft": "Y",
+        "desc": "帶有奇特氣味的蘑菇；於調合表中可用於製作晨星彈 (Dawnstar Ammo)。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "混亂妖菇 (Chaos Mushroom)",
+        "val": "700 gp",
+        "craft": "N",
+        "desc": "散發致幻孢子。捏碎使 5 呎內目標進行 DC 15 感知豁免，否則陷入「混亂」持續 1 分鐘；受影響者於其每回合結束時可重複進行感知豁免解除。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "心之毒菇 (Dragon Toadstool)",
+        "val": "600 gp",
+        "craft": "Y",
+        "desc": "會汲取人魂的血紅色死寂菌類，調合秘藥的無價之寶。採摘承受 1d6 黯蝕傷害。"
+      }
+    ],
+    "plant": [
+      {
+        "rarity": "Common",
+        "name": "解毒草 (Antidote Herb)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "富含解毒素，以動作吃下可以直接解除身上的中毒狀態。"
+      },
+      {
+        "rarity": "Common",
+        "name": "爆裂果 (Bomberry)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "受到衝擊會爆炸的小漿果，發出鞭炮般的巨響。"
+      },
+      {
+        "rarity": "Common",
+        "name": "仙人掌花 (Cactus Flower)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "富含解毒劑成分，但無法單獨使用，必須配合調合。"
+      },
+      {
+        "rarity": "Common",
+        "name": "龍殺果 (Dragon Seed)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "神祕的種子，傳聞中所有的龍族都極度厭惡這股味道。"
+      },
+      {
+        "rarity": "Common",
+        "name": "木天蓼 (Felvine)",
+        "val": "1 sp",
+        "craft": "N",
+        "desc": "獸人族 (Lynian) 必然察覺攜帶者，若不主動給予可能引發敵對；將其交給獸人族時，對方會受到「魅惑人類」效應影響 1 小時。"
+      },
+      {
+        "rarity": "Common",
+        "name": "火焰草 (Fire Herb)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "葉片帶有天然油脂極易起火，壓碎丟入營火即可點燃；亦為強擊瓶與火焰彈之核心材料。"
+      },
+      {
+        "rarity": "Common",
+        "name": "藥草 (Herb)",
+        "val": "1 gp",
+        "craft": "Y",
+        "desc": "止血生肌的鋸齒野草。以動作吃下可恢復 1d4 生命值。"
+      },
+      {
+        "rarity": "Common",
+        "name": "空心果 (Huskberry)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "中空硬漿果皮，製造輕重弩通常彈最不可或缺的材料。"
+      },
+      {
+        "rarity": "Common",
+        "name": "常春藤 (Ivy)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "質地極輕但韌性極度驚人的藤蔓，用於編織高強度繩索網具。"
+      },
+      {
+        "rarity": "Common",
+        "name": "針果 (Needleberry)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "滿布細小尖刺的果實，採摘時會受到 1 點穿刺傷害。"
+      },
+      {
+        "rarity": "Common",
+        "name": "打消果實 (Nullberry)",
+        "val": "10 gp",
+        "craft": "N",
+        "desc": "吃下這顆果實，能立即治癒身上的任何屬性異常狀態或屬性災厄。"
+      },
+      {
+        "rarity": "Common",
+        "name": "染色果 (Paintberry)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "破裂時會釋放出濃烈且帶有強烈臭味的顏料汁液。"
+      },
+      {
+        "rarity": "Common",
+        "name": "黏著草 (Sap Plant)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "葉片上覆蓋著極具黏性樹脂的植物。其汁液可用作簡易強力膠。"
+      },
+      {
+        "rarity": "Common",
+        "name": "散彈果 (Scatternut)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "一旦受到外力敲擊就會劇烈噴發出內部硬殼的奇異堅果。"
+      },
+      {
+        "rarity": "Common",
+        "name": "眠草 (Sleep Herb)",
+        "val": "1 sp",
+        "craft": "Y",
+        "desc": "散發出微弱催眠香氣的植物。大量用於睡眠彈與麻醉彈的調合。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "空氣草 (Airweed)",
+        "val": "20 gp",
+        "craft": "Y",
+        "desc": "咀嚼它會釋放大量氧氣，允許你在水下正常呼吸長達 1 分鐘。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "昏暗草根 (Gloamgrass Root)",
+        "val": "35 gp",
+        "craft": "Y",
+        "desc": "富含強效解毒成分的草根，但無法單獨使用，必須配合調合萃取。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "暖暖辣椒 (Hot Pepper)",
+        "val": "20 gp",
+        "craft": "Y",
+        "desc": "嚼食效果等同「熱飲」，但未經精煉僅能維持 1 小時抗寒效力。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "雪山草 (Snow Herb)",
+        "val": "20 gp",
+        "craft": "Y",
+        "desc": "嚼食效果等同「冷飲」，但僅能維持 1 小時抗熱效力。"
+      },
+      {
+        "rarity": "Uncommon",
+        "name": "熱帶漿果 (Tropical Berry)",
+        "val": "40 gp",
+        "craft": "Y",
+        "desc": "來自焦熱地帶的鮮紅色漿果，具有在極端氣候中生存的特質。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "忍耐種子 (Adamant Seed)",
+        "val": "100 gp",
+        "craft": "Y",
+        "desc": "吃下後，你的 AC 提升 +1，持續 1 分鐘。每次短休或長休僅能使用一次。"
+      },
+      {
+        "rarity": "Rare",
+        "name": "怪力種子 (Might Seed)",
+        "val": "125 gp",
+        "craft": "Y",
+        "desc": "吃下後你的力量 (Str) 增加 +2，持續 1 分鐘。藥效結束後獲得一級力竭。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "大王花 (Dosbiscus)",
+        "val": "500 gp",
+        "craft": "N",
+        "desc": "巨大且色彩斑斕、極度艷麗的罕見開花植物。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "國王仙人掌 (King Cactus)",
+        "val": "650 gp",
+        "craft": "N",
+        "desc": "採集此植物的生物必須通過 DC 15 體質豁免，否則中毒 24 小時。"
+      },
+      {
+        "rarity": "Very Rare",
+        "name": "占星花/落星草 (Stargazer Flower)",
+        "val": "800 gp",
+        "craft": "N",
+        "desc": "開花時花瓣總是仰望星空的奇特植物。其花瓣常用來製作昂貴的染料。"
+      }
+    ]
+  },
+  "gearSpecialRules": [
+    {
+      "title": "服裝 (Clothing — 無甲職業防具)",
+      "icon": "👘",
+      "accent": "sky",
+      "body": "不穿戴傳統護甲的職業（如法師、術士、武僧、野蠻人等）仍可透過鐵匠鍛造或強化「服裝」作為防具槽位載體，藉此獲得魔物防具技能與額外素材槽位。服裝不提供額外基礎 AC，亦不會妨礙無甲防禦（Unarmored Defense）或施法，並比照一般防具使用鎧玉／魔物骨材升級稀有度。"
+    },
+    {
+      "title": "徒手打擊 (Unarmed Strikes — 稀有度素材槽位)",
+      "icon": "🥊",
+      "accent": "amber",
+      "body": "以徒手打擊為主的獵人（如武僧）可透過鍛造強化專用護腕／纏布來提升徒手打擊的武器稀有度。與一般武器相同，徒手打擊每提升 1 個稀有度即額外獲得 +1 素材槽位（Uncommon 1 槽 → Rare 2 槽 → Very Rare 3 槽 → Legendary 4 槽），同時套用該稀有度的武器命中與傷害強化規則。"
+    }
+  ],
+  "magicRarityMeta": {
+    "common": {
+      "zh": "普通",
+      "en": "common",
+      "badgeClass": "badge-magic-common bg-slate-700/80 text-slate-200 border border-slate-500/50"
+    },
+    "uncommon": {
+      "zh": "非凡",
+      "en": "uncommon",
+      "badgeClass": "badge-magic-uncommon bg-emerald-900/50 text-emerald-300 border border-emerald-500/40"
+    },
+    "rare": {
+      "zh": "珍稀",
+      "en": "rare",
+      "badgeClass": "badge-magic-rare bg-blue-900/50 text-blue-300 border border-blue-500/40"
+    },
+    "very rare": {
+      "zh": "極珍稀",
+      "en": "very rare",
+      "badgeClass": "badge-magic-very-rare bg-purple-900/50 text-purple-300 border border-purple-500/40"
+    }
+  },
+  "magicTypeZh": {
+    "Potion": "藥水",
+    "Wondrous item": "奇物"
+  },
+  "toolLabels": {
+    "Alchemist": "🧪 煉金工具",
+    "Brewer": "🍺 釀造工具",
+    "Cook": "🍳 烹飪用具",
+    "Glassblower": "🏺 吹玻璃工具",
+    "Herbalism": "🌿 草藥包",
+    "Poisoner": "☠️ 毒藥包",
+    "Smith": "🔨 鐵匠工具",
+    "Tinker": "⚙️ 修補工具",
+    "Woodcarver": "🪓 木雕工具"
+  },
+  "gatherSkillInfo": {
+    "all": {
+      "icon": "🌐",
+      "title": "全 6 大類野外採集技能速查 (All 91 Resources)",
+      "check": "🦴骨堆：調查/求生 ｜ 🐟魚類：運動/巧手 ｜ 🦋昆蟲：巧手/自然 ｜ ⛏️礦石：運動 ｜ 🍄菇類・🌱植物：自然/求生",
+      "note": "跨分類一次搜尋全部 91 種官方素材；點擊個別分類分頁可檢視詳細工具需求。",
+      "footnote": "📌 魚類通用規則（AGtMH）：所有魚類皆可生食作為 1 日份口糧（具特殊效果之魚種如刺身魚、疲勞魚等，食用時亦會觸發各自效果）。"
+    },
+    "bonepile": {
+      "icon": "🦴",
+      "title": "骨堆採集檢定 (Bonepiles)",
+      "check": "智力（調查）或感知（求生）",
+      "note": "無須特定工具；檢定 DC 依所處地區等級採集表決定。"
+    },
+    "fish": {
+      "icon": "🐟",
+      "title": "釣魚採集檢定 (Fishing)",
+      "check": "力量（運動）或敏捷（巧手）",
+      "note": "需具備釣魚用具；搭配專用魚餌或蟲餌可獲得檢定加值或指定魚種。",
+      "footnote": "📌 魚類通用規則（AGtMH）：所有魚類皆可生食作為 1 日份口糧（具特殊效果之魚種如刺身魚、疲勞魚等，食用時亦會觸發各自效果）。"
+    },
+    "insect": {
+      "icon": "🦋",
+      "title": "捕蟲採集檢定 (Insects)",
+      "check": "敏捷（巧手）或感知（自然）",
+      "note": "需具備捕蟲網（網格捕蟲網可提供優勢，但檢定失敗會損毀）。"
+    },
+    "mineral": {
+      "icon": "⛏️",
+      "title": "採礦採集檢定 (Minerals / Mining Outcrops)",
+      "check": "力量（運動）",
+      "note": "需具備礦工十字鎬（精鋼鐵鎬可提供優勢，但檢定失敗會損毀）。"
+    },
+    "mushroom": {
+      "icon": "🍄",
+      "title": "採菇採集檢定 (Mushrooms)",
+      "check": "智力（自然）或感知（求生）",
+      "note": "無須特定工具；採集捆綁菇或心之毒菇時須留意額外檢定與傷害。"
+    },
+    "plant": {
+      "icon": "🌱",
+      "title": "植物採集檢定 (Plants & Herbs)",
+      "check": "智力（自然）或感知（求生）",
+      "note": "無須特定工具；採集針果或國王仙人掌時須留意穿刺／中毒風險。"
+    }
+  },
+  "resourceCatMeta": {
+    "bonepile": {
+      "icon": "🦴",
+      "label": "骨堆",
+      "en": "Bonepile"
+    },
+    "fish": {
+      "icon": "🐟",
+      "label": "魚類",
+      "en": "Fish"
+    },
+    "insect": {
+      "icon": "🦋",
+      "label": "昆蟲",
+      "en": "Insect"
+    },
+    "mineral": {
+      "icon": "⛏️",
+      "label": "礦石",
+      "en": "Mineral"
+    },
+    "mushroom": {
+      "icon": "🍄",
+      "label": "菇類",
+      "en": "Mushroom"
+    },
+    "plant": {
+      "icon": "🌱",
+      "label": "植物",
+      "en": "Plant"
+    }
+  },
+  "shopLabels": {
+    "provision": "公會補給所",
+    "general": "萬能雜貨鋪",
+    "smithy": "鐵匠鋪",
+    "ammo": "彈藥專賣商",
+    "traveling": "流浪商人"
+  },
+  "travelingTiers": [
+    {
+      "id": "cr0_3",
+      "tier": "CR 0–3",
+      "title": "低階魔物素材",
+      "normalCost": 100,
+      "rareCost": 200,
+      "accentClass": "border-l-emerald-500",
+      "badgeClass": "badge-res-common bg-slate-700 text-slate-200",
+      "examples": "大凶豺龍、藍速龍、野豬王等初階魔物",
+      "desc": "一般素材 100 GP（最劣等常見部位可折半 50 GP）；若為剝取／捕獲表 <strong>17–20 稀有素材</strong>則價格翻倍為 <strong>200 GP</strong>。"
+    },
+    {
+      "id": "cr4_8",
+      "tier": "CR 4–8",
+      "title": "中階魔物素材",
+      "normalCost": 400,
+      "rareCost": 800,
+      "accentClass": "border-l-sky-500",
+      "badgeClass": "badge-res-uncommon bg-blue-900 text-blue-200",
+      "examples": "雌火龍、土砂龍、毒妖鳥、蠻顎龍等級",
+      "desc": "中階狩獵目標素材 400 GP；若為剝取／捕獲表 <strong>17–20 稀有素材</strong>（如逆鱗／紅玉）價格翻倍為 <strong>800 GP</strong>。"
+    },
+    {
+      "id": "cr9_13",
+      "tier": "CR 9–13",
+      "title": "高階魔物素材",
+      "normalCost": 2000,
+      "rareCost": 4000,
+      "accentClass": "border-l-purple-500",
+      "badgeClass": "badge-res-rare bg-purple-900 text-purple-200 border border-purple-500/30",
+      "examples": "雷狼龍、火龍、迅龍、角龍等級",
+      "desc": "高階強敵素材 2,000 GP；若為剝取／捕獲表 <strong>17–20 稀有素材</strong>價格翻倍為 <strong>4,000 GP</strong>。"
+    },
+    {
+      "id": "cr14_19",
+      "tier": "CR 14–19",
+      "title": "危險魔物素材",
+      "normalCost": 8000,
+      "rareCost": 16000,
+      "accentClass": "border-l-orange-500",
+      "badgeClass": "badge-res-very-rare bg-orange-950 text-orange-400 border border-orange-500/30",
+      "examples": "滅盡龍、轟龍、恐暴龍、金獅子等頂尖掠食者",
+      "desc": "極度危險掠食者素材 8,000 GP；若為剝取／捕獲表 <strong>17–20 稀有特化部位</strong>價格翻倍為 <strong>16,000 GP</strong>。"
+    },
+    {
+      "id": "cr20_plus",
+      "tier": "CR 20+",
+      "title": "古龍級素材",
+      "normalCost": 20000,
+      "rareCost": 40000,
+      "accentClass": "border-l-cyan-400",
+      "badgeClass": "badge-res-legendary bg-cyan-950 text-cyan-300 border border-cyan-400/50",
+      "examples": "黑龍、煌黑龍、祖龍等傳說級古龍",
+      "desc": "極罕見於市集的傳說古龍素材 20,000 GP；若為剝取／捕獲表 <strong>17–20 稀有素材</strong>價格翻倍為 <strong>40,000 GP</strong>。"
+    }
+  ],
+  "palicoFarm": {
+    "tag": "AGtMH 官方規則 · PDF p. 79",
+    "title": "艾路農場 (Palico Farm — 休整期採集活動)",
+    "subtitle": "在冒險間隙的休整期間，支付報酬委託艾路管理農場並收集指定區域的自然資源。",
+    "steps": [
+      {
+        "step": 1,
+        "title": "花費時間與費用",
+        "desc": "耗費 1 個工作週 (1 workweek) 與 25 gp 作為農場維護與艾路工資。"
+      },
+      {
+        "step": 2,
+        "title": "選擇地區採集表與 3 項資源",
+        "desc": "從等級 ≤ 角色等級且位於目前所在區域的地區採集表中，挑選 3 項資源（僅限魚類／昆蟲／菇類／植物，不含骨堆與礦石）。"
+      },
+      {
+        "step": 3,
+        "title": "進行 3 次對應官方技能檢定",
+        "desc": "魚類：力量（運動）或敏捷（巧手）；昆蟲：敏捷（巧手）或感知（自然）；菇類／植物：智力（自然）或感知（求生）。"
+      }
+    ],
+    "complicationsChance": "10%",
+    "complications": [
+      {
+        "roll": 1,
+        "icon": "🎣",
+        "title": "釣竿斷裂",
+        "effect": "艾路拉扯大魚時弄斷了釣竿，本週無法取得魚類資源（魚類收成失敗）。"
+      },
+      {
+        "roll": 2,
+        "icon": "🦋",
+        "title": "捕蟲網破損",
+        "effect": "捕蟲網在採集過程中勾破毀損，本週無法取得昆蟲資源（昆蟲收成失敗）。"
+      },
+      {
+        "roll": 3,
+        "icon": "🌱",
+        "title": "剛播種完成",
+        "effect": "田地才剛重新播種尚未發芽，本週無法採集任何植物類資源。"
+      },
+      {
+        "roll": 4,
+        "icon": "🐗",
+        "title": "苔豬吃光蘑菇",
+        "effect": "一隻貪吃的苔豬 (Mosswine) 闖入菌床，將本週培育的蘑菇一掃而空。"
+      }
+    ],
+    "dmTip": "若觸發的併發事件恰好對應玩家本週未挑選的資源類別，DM 可視為虛驚一場，或於下次該類別採集時套用。"
+  },
+  "bastionVariant": {
+    "tag": "[D&D 2024 變體自訂規則]",
+    "title": "獵人公會據點與自動化農場 (Bastion Stronghold Variant)",
+    "subtitle": "結合 D&D 2024 據點 (Bastion) 系統之團隊擴充變體規則，提供隨等級解鎖的自動化素材培育與固定收成產量。",
+    "limits": [
+      {
+        "label": "據點總量限制",
+        "value": "7",
+        "unit": "個據點",
+        "desc": "玩家團隊最多可同時擁有 7 個據點。",
+        "icon": "fa-house-flag",
+        "accent": "amber"
+      },
+      {
+        "label": "農場槽位限制",
+        "value": "4",
+        "unit": "種素材",
+        "desc": "每個據點最多可同時培育 4 種不同的素材。",
+        "icon": "fa-seedling",
+        "accent": "emerald"
+      }
+    ],
+    "yields": [
+      {
+        "rarity": "常見 (Common)",
+        "yield": "1d12",
+        "accent": "slate"
+      },
+      {
+        "rarity": "非常見 (Uncommon)",
+        "yield": "1d6",
+        "accent": "blue"
+      },
+      {
+        "rarity": "稀有 (Rare)",
+        "yield": "1d4",
+        "accent": "purple"
+      },
+      {
+        "rarity": "非常稀有 (Very Rare)",
+        "yield": "1（固定）",
+        "accent": "orange"
+      }
+    ],
+    "progression": [
+      {
+        "level": 5,
+        "title": "解鎖：常見素材培育",
+        "rarity": "常見 (Common)",
+        "yield": "1d12",
+        "desc": "據點建立！開始種植／養殖常見 (Common) 素材。",
+        "accent": "slate"
+      },
+      {
+        "level": 9,
+        "title": "解鎖：非常見素材培育",
+        "rarity": "非常見 (Uncommon)",
+        "yield": "1d6",
+        "desc": "據點升級！現在可培育非常見 (Uncommon) 素材。",
+        "accent": "blue"
+      },
+      {
+        "level": 13,
+        "title": "解鎖：稀有素材培育",
+        "rarity": "稀有 (Rare)",
+        "yield": "1d4",
+        "desc": "據點高度發展！可培育稀有 (Rare) 素材。",
+        "accent": "purple"
+      },
+      {
+        "level": 17,
+        "title": "解鎖：非常稀有素材培育",
+        "rarity": "非常稀有 (Very Rare)",
+        "yield": "固定 1 個",
+        "desc": "據點達到頂點！可培育非常稀有 (Very Rare) 素材。",
+        "accent": "orange"
+      }
+    ]
+  }
+}
